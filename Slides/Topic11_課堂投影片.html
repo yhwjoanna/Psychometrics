@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<title>員工意向調查｜Topic 11 課堂投影片</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF8F2;--cream-2:#F4EEE1;--paper:#FFFEFB;--ink:#1C1815;--ink-2:#44403A;--ink-3:#7A736A;
+  --line:#E6DECE;--line-2:#D9CFB9;--accent:#7A2033;--accent-dark:#5B1424;--accent-tint:#F3E3E4;
+  --a1:#EAD3D6;--a2:#C98F98;--a3:#A25462;--a4:#7A2033;--ok:#4B6B4F;--warn:#8A5A1E;
+  --serif:'Newsreader','Noto Serif TC','Songti TC',Georgia,serif;
+  --sans:'Plus Jakarta Sans','Noto Sans TC','PingFang TC','Microsoft JhengHei UI',sans-serif;
+  --ease:cubic-bezier(.32,.72,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0F0D0B;font-family:var(--sans);color:var(--ink-2);-webkit-font-smoothing:antialiased}
+button{font:inherit}
+
+/* ---------- 外殼：固定畫布縮放 ---------- */
+#stage{position:fixed;inset:0;overflow:hidden}
+#deck{width:1920px;height:1080px;position:absolute;left:0;top:0;transform-origin:0 0;
+  transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--s,1))}
+.slide{position:absolute;inset:0;background:var(--cream);padding:110px 140px 130px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;
+  opacity:0;visibility:hidden;transition:opacity .32s var(--ease),visibility 0s linear .32s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .32s var(--ease)}
+.slide.dark{background:var(--ink);color:#D9D2C6}
+.slide.dark h1,.slide.dark h2,.slide.dark h3{color:var(--cream)}
+
+/* 控制列 */
+#bar{position:fixed;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08);z-index:20}
+#bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .32s var(--ease)}
+#nav{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;z-index:20;transition:opacity .32s var(--ease)}
+#nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(28,24,21,.72);
+  color:#EDE6D8;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;
+  transition:transform .1s ease-out,background .2s var(--ease);backdrop-filter:blur(10px)}
+#nav button:active{transform:scale(.94)}
+#nav button:hover{background:rgba(122,32,51,.85)}
+#pg{position:fixed;left:20px;bottom:16px;font-size:13px;color:rgba(237,230,216,.6);z-index:20;font-variant-numeric:tabular-nums;transition:opacity .32s var(--ease)}
+body.fs.idle #nav,body.fs.idle #pg{opacity:0;pointer-events:none}
+body.fs.idle{cursor:none}
+
+/* ---------- 字級階梯（1920 畫布）---------- */
+h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:600;letter-spacing:-.015em}
+h1{font-size:96px;line-height:1.08}
+h2{font-size:58px;line-height:1.3}
+h3{font-size:36px;line-height:1.35}
+p,li,td,th{font-size:30px;line-height:1.6}
+.kicker{position:absolute;top:100px;left:140px;display:flex;align-items:center;gap:18px;font-size:26px;font-weight:700;letter-spacing:.16em;color:var(--ink);margin:0}
+.slide{padding-top:170px}
+.dark .kicker{color:var(--a2)}
+.kicker .sup{letter-spacing:.04em;font-weight:600;font-size:18px;color:var(--cream);background:var(--accent);padding:5px 12px;border-radius:6px}
+.dark .kicker .sup{background:var(--a2);color:var(--ink)}
+.foot{position:absolute;left:140px;right:140px;bottom:52px;display:flex;justify-content:space-between;gap:40px;
+  font-size:20px;line-height:1.45;color:var(--ink-2);border-top:1px solid var(--line-2);padding-top:16px}
+.dark .foot{color:#8F877B;border-top-color:#33302B}
+.foot .lim{max-width:900px}
+.foot .mid{white-space:nowrap}
+.foot .multi{font-size:13px;line-height:1.35;max-width:1050px}
+.foot>span:last-child{min-width:40px;text-align:right}
+.foot-fig{left:60px;right:60px;bottom:14px;padding-top:10px;align-items:flex-end}
+.foot-fig .ref{font-size:12px!important;line-height:1.35;max-width:1300px}
+.lead{font-size:34px;line-height:1.65;color:var(--ink-2);max-width:32em}
+.dark .lead{color:#D9D2C6}
+.muted{color:var(--ink-2)}
+.acc{color:var(--accent)}
+.def{color:var(--accent);font-weight:600}
+.num{font-family:var(--serif);font-weight:600;letter-spacing:-.04em;color:var(--accent);line-height:.9}
+.dark .num{color:#E3B7BE}
+
+/* 分段揭露 */
+.frag{opacity:0;transform:translateY(14px);transition:opacity .42s var(--ease),transform .42s var(--ease)}
+.frag.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .slide,.frag{transition:opacity .2s ease}
+  .frag{transform:none}
+}
+
+/* ---------- 版型 ---------- */
+/* 封面 */
+.cover{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.cover .sub{font-family:var(--serif);font-size:40px;color:var(--ink-2);margin-top:28px;line-height:1.45}
+.cover .meta{margin-top:56px;font-size:24px;color:var(--ink-2);display:flex;gap:40px}
+
+/* 情境頁 */
+.scene{display:flex;flex-direction:column;justify-content:center;height:100%}
+.scene .who{font-size:24px;letter-spacing:.2em;color:var(--accent);font-weight:700;margin-bottom:34px}
+.scene p{font-family:var(--serif);font-size:52px;line-height:1.5;max-width:26em;color:var(--ink)}
+.scene .q{margin-top:44px;font-family:var(--sans);font-size:34px;color:var(--accent);font-weight:600}
+
+/* 大字頁 */
+.big{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:60px;height:100%}
+.big .num{font-size:360px}
+.big .num small{font-size:140px;letter-spacing:0}
+.big h2{margin-bottom:26px}
+.big p{max-width:22em}
+
+/* 三數並列 */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
+.trio .cell{border-top:3px solid var(--line-2);padding-top:26px}
+.trio .cell.hi{border-top-color:var(--accent)}
+.trio .num{font-size:150px;margin-bottom:14px}
+.trio p{font-size:27px;line-height:1.5;color:var(--ink)}
+
+/* 表格 */
+table{border-collapse:collapse;width:100%}
+th{font-family:var(--serif);font-weight:600;font-size:32px;text-align:left;padding:18px 24px;color:var(--ink);border-bottom:2px solid var(--ink)}
+td{padding:20px 24px;border-top:1px solid var(--line-2);vertical-align:top;font-size:27px;line-height:1.5}
+td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.hi-col{background:var(--paper)}
+th.hi-col{color:var(--accent)}
+table.tight td,table.tight th{padding:13px 20px;font-size:24px}
+table.tight th{font-size:26px;line-height:1.3}
+
+/* 圖文兩欄 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;height:100%}
+.split h2{margin-bottom:26px}
+
+/* 卡片列 */
+.cards{display:grid;gap:26px;margin-top:20px;align-items:start}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c4{grid-template-columns:repeat(4,1fr)}
+.cards.c5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--paper);border:1px solid var(--line-2);border-radius:16px;padding:30px 34px}
+.card .n{font-family:var(--serif);font-size:44px;color:var(--accent);font-weight:600;line-height:1;margin-bottom:16px}
+.card h3{font-size:30px;margin-bottom:12px}
+.card p{font-size:24px;line-height:1.55;color:var(--ink)}
+.card.dark{background:var(--ink);border-color:var(--ink);color:#D9D2C6}
+.card.dark h3{color:var(--cream)}
+.card.dark p{color:#C9C2B7}
+.card.dark .n{color:#E3B7BE}
+
+/* 橫向卡片列 */
+.rows{display:flex;flex-direction:column;gap:18px}
+.rows .row{display:grid;grid-template-columns:110px 300px 1fr;align-items:center;gap:30px;background:var(--paper);border:1px solid var(--line-2);border-radius:16px;padding:26px 40px}
+.rows .n{font-family:var(--serif);font-size:48px;color:var(--accent);font-weight:600;line-height:1}
+.rows .tt{font-family:var(--serif);font-size:34px;color:var(--ink);font-weight:600}
+.rows .dd{font-size:25px;line-height:1.55;color:var(--ink)}
+.rd{display:flex;gap:14px;align-items:flex-start}
+.rd+.rd{margin-top:10px}
+.rd-no{flex:0 0 34px;width:34px;height:34px;line-height:34px;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font-size:19px;font-weight:700;margin-top:3px}
+.lnk{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:6px}
+.tp-grid{gap:24px;margin-top:30px}
+.card.tp{padding:28px 32px 24px}
+.tp-no{font-family:var(--serif);font-size:18px;letter-spacing:.12em;color:var(--accent);font-weight:600;margin-bottom:6px}
+.card.tp h3{font-size:36px;margin-bottom:14px;line-height:1.2}
+.tp-en{display:block;font-family:var(--sans);font-size:20px;font-weight:500;color:var(--ink-3);margin-top:4px}
+.card.tp{display:flex;flex-direction:column}
+.card.tp p{font-size:23px;line-height:1.5}
+.tp-links{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line-2);font-size:19px;color:var(--ink-3)}
+.tp-links .lnk{font-size:19px}
+.cards.eq{align-items:stretch}
+.cards.eq>.card{height:100%}
+.pdf-link{position:absolute;top:100px;right:140px;font-size:20px;color:var(--ink-2);border:1px solid var(--line-2);padding:8px 18px;border-radius:999px;background:var(--paper);text-decoration:none;transition:transform .1s ease-out,border-color .2s var(--ease)}
+.pdf-link:hover{border-color:var(--accent);color:var(--accent)}
+.pdf-link:active{transform:scale(.97)}
+
+/* 光譜 */
+.spec .bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.spec .st{padding:40px 34px;border-radius:8px;min-height:330px;color:var(--cream)}
+.spec .st b{display:block;font-family:var(--serif);font-size:42px;font-weight:600;margin-bottom:16px}
+.spec .st span{font-size:26px;line-height:1.55;display:block}
+.s1{background:var(--a1);color:var(--ink)!important}.s2{background:var(--a2);color:var(--ink)!important}.s3{background:var(--a3)}.s4{background:var(--a4)}
+.spec .pct{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;font-size:24px;color:var(--ink-2)}
+.spec .pct b{color:var(--ink);font-family:var(--serif);font-size:34px;margin-right:8px;font-weight:600}
+
+/* 互動提示頁 */
+.ask{display:flex;flex-direction:column;justify-content:center;height:100%}
+.ask h2{max-width:28em;margin-bottom:56px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1500px;align-items:start}
+.opt{border:1px solid var(--line-2);background:var(--paper);border-radius:14px;padding:16px 30px;font-size:32px;line-height:1.4;display:flex;align-items:center;gap:22px}
+.opt b{font-weight:600;font-family:var(--serif);color:var(--accent);font-size:34px;font-weight:600}
+
+/* 算式 */
+.calc{display:flex;flex-direction:column;gap:22px;margin-top:30px}
+.calc .row{display:grid;grid-template-columns:1fr 360px;align-items:baseline;gap:40px;border-top:1px solid var(--line-2);padding-top:22px}
+.calc .row .lbl{font-size:30px;color:var(--ink-2)}
+.calc .row .val{font-family:var(--serif);font-size:56px;color:var(--ink);text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.calc .row.total .val{color:var(--accent);font-size:72px}
+.calc .row.total .lbl{font-weight:700;color:var(--ink)}
+
+/* 提醒帶 */
+.warnline{display:flex;gap:16px;align-items:flex-start;margin-top:30px;padding:20px 26px;border-left:4px solid var(--warn);background:var(--cream-2);border-radius:0 12px 12px 0;font-size:24px;line-height:1.55;color:var(--ink-2)}
+
+/* 補充頁角標 */
+.plus{position:absolute;top:110px;right:140px;font-size:19px;letter-spacing:.14em;color:var(--ink);border:1px solid var(--line-2);padding:8px 16px;border-radius:999px;background:var(--paper)}
+.dark .plus{color:#B9AFA2;border-color:#3A3631;background:transparent}
+
+/* 章節幕 */
+.act{display:flex;flex-direction:column;justify-content:center;height:100%}
+.act .no{font-family:var(--serif);font-size:200px;color:var(--a1);line-height:1;letter-spacing:-.04em}
+.act h1{margin-top:10px}
+.act .refs{margin-top:34px;list-style:none;display:flex;flex-direction:column;gap:10px;max-width:1500px}
+.act .refs li{font-size:21px;line-height:1.5;color:var(--ink-2);padding-left:2em;text-indent:-2em}
+.act .lead-in{margin-top:30px;font-size:30px;color:var(--ink-2);max-width:28em;line-height:1.6}
+.slide.act-page,.slide.light-scene{background:var(--accent);color:var(--cream)}
+.slide.act-page h1,.slide.act-page h2,.slide.light-scene h1,.slide.light-scene h2,.slide.light-scene p,.slide.light-scene .scene p{color:var(--cream)}
+.slide.act-page .kicker,.slide.light-scene .kicker,.slide.act-page .foot,.slide.light-scene .foot,.slide.act-page .foot span,.slide.light-scene .foot span{color:var(--cream)}
+.slide.act-page .foot,.slide.light-scene .foot{border-top-color:rgba(251,248,242,.35)}
+.slide.act-page .act .no{color:rgba(251,248,242,.28)}
+.act-en{font-size:52px;color:rgba(251,248,242,.8);font-weight:500}
+.slide.act-page .act .refs li,.slide.act-page .act .lead-in{color:rgba(251,248,242,.85)}
+.slide.light-scene .scene .who{color:rgba(251,248,242,.75)}
+.slide.light-scene .scene .q{color:#F6D9DC}
+.slide.light-scene .cover .sub,.slide.light-scene .cover .meta{color:rgba(251,248,242,.85)}
+.slide.light-scene .pdf-link{color:var(--cream);border-color:rgba(251,248,242,.5);background:transparent}
+.slide.light-scene .pdf-link:hover{background:rgba(251,248,242,.12)}
+
+/* ---------- 手機：長頁文件 ---------- */
+@media (max-width:900px){
+  html,body{height:auto;overflow:auto;background:var(--cream)}
+  #stage{position:static;overflow:visible}
+  #deck{position:static;transform:none!important;width:auto;height:auto}
+  .slide{position:relative;inset:auto;width:1920px;height:1080px;transform-origin:0 0;opacity:1;visibility:visible;margin:0 0 var(--mgap,12px);transition:none}
+  .frag{opacity:1;transform:none}
+  #nav,#bar,#pg{display:none}
+}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{background:var(--cream);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #stage{position:static;overflow:visible}
+  #deck{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{position:relative;inset:auto;width:1920px;height:1080px;opacity:1!important;visibility:visible!important;transition:none;page-break-after:always;break-after:page}
+  .frag{opacity:1!important;transform:none!important}
+  #nav,#bar,#pg,.pdf-link{display:none!important}
+}
+
+/* Topic 03 補充樣式 */
+/* Topic 03 字級放大：1920 畫布的閱讀距離 */
+.card{padding:40px 44px}
+.card .n{font-size:54px;margin-bottom:18px}
+.card h3{font-size:36px;margin-bottom:14px}
+.card p{font-size:29px;line-height:1.6}
+.card .en{font-size:22px}
+.card .rel{font-size:26px;margin-top:18px;padding-top:16px}
+.card.defc h3{font-size:38px}
+.card.defc p{font-size:28px}
+.cards{gap:32px}
+table.tight td{font-size:29px;padding:20px 22px}
+table.tight th{font-size:31px;padding:16px 22px}
+td{font-size:30px}
+td .en,th .en{font-size:21px}
+.warnline{font-size:28px;padding:24px 30px;margin-top:36px}
+.calc{gap:30px}
+.calc .row .lbl{font-size:34px}
+.calc .row .val{font-size:64px}
+.calc .row.total .val{font-size:84px}
+.rows .dd{font-size:30px}
+.rows .tt{font-size:36px}
+.opt{font-size:36px;padding:26px 34px}
+.opt b{font-size:40px}
+.ask h2{margin-bottom:64px}
+h2{font-size:62px}
+.cards.eq>.card{min-height:300px}
+.card.defc{min-height:430px;display:flex;flex-direction:column}
+.card.defc p{font-size:31px;line-height:1.6}
+.card.defc h3{font-size:42px}
+.card.defc .rel{margin-top:auto;font-size:28px}
+.calc .row{padding-top:30px}
+.calc{gap:40px;margin-top:44px}
+
+.task{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:start;margin-top:44px}
+.task ol{list-style:none;counter-reset:t;display:flex;flex-direction:column;gap:28px}
+.task ol li{counter-increment:t;position:relative;padding-left:72px;font-size:34px;line-height:1.5;color:var(--ink)}
+.task ol li::before{content:counter(t);position:absolute;left:0;top:4px;width:48px;height:48px;line-height:48px;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font-size:25px;font-weight:700}
+.sheet{background:var(--paper);border:1px dashed var(--a2);border-radius:16px;padding:36px 42px}
+.sheet h3{font-size:36px;margin-bottom:16px;color:var(--accent)}
+.sheet .ln{border-bottom:1px solid var(--line-2);padding:18px 0;font-size:30px;color:var(--ink-2)}
+.timebox{position:absolute;top:96px;right:140px;font-size:22px;font-weight:700;color:var(--cream);background:var(--accent);padding:8px 20px;border-radius:999px;letter-spacing:.06em}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card .en{display:block;font-family:var(--sans);font-size:19px;font-weight:500;color:var(--ink-3);margin-top:4px}
+.card .rel{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line-2);font-size:21px;color:var(--accent);font-weight:600}
+.card.defc h3{font-size:30px;margin-bottom:10px;line-height:1.25}
+.card.defc p{font-size:22px}
+td .en,th .en{display:block;font-family:var(--sans);font-size:18px;font-weight:500;color:var(--ink-3)}
+.bad{color:var(--warn)}
+
+.xt2 tr.r1 td{background:var(--accent-tint)}
+.xt2 tr.r2 td{background:#F6EBDD}
+.xt td{min-width:150px;height:96px;font-size:34px;vertical-align:middle}
+.xt th{font-size:32px;text-align:center}
+.mk{display:inline-block;padding:6px 16px;border-radius:999px;font-weight:700;font-size:28px}
+.mk1{background:var(--accent);color:#fff}
+.mk2{background:var(--warn);color:#fff}
+.big-x td{font-size:44px;height:120px}
+.big-x td.sm{color:var(--ink-3);font-size:34px}
+.kbar{display:flex;flex-direction:column;gap:34px;margin-top:30px}
+.kb-row{display:grid;grid-template-columns:330px 1fr 150px;align-items:center;gap:30px}
+.kb-lb{font-size:34px;font-weight:700;color:var(--ink);line-height:1.3}
+.kb-lb small{font-size:22px;font-weight:500;color:var(--ink-3)}
+.kb-track{position:relative;height:64px;background:var(--cream-2);border-radius:10px;overflow:hidden;display:flex}
+.kb-fill{height:100%;background:var(--ink-2)}
+.kb-fill.chance{background:#C9BFAF}
+.kb-fill.kap{background:var(--accent)}
+.kb-gap{position:absolute;top:0;height:100%;border:3px dashed var(--accent);border-radius:0 10px 10px 0;box-sizing:border-box}
+.kb-v{font-family:var(--serif);font-size:64px;font-weight:600;color:var(--ink);text-align:right}
+.kb-v.acc{color:var(--accent);font-size:80px}
+.kscale .card{min-height:380px}
+.kscale .n{font-size:48px}
+.kscale h3{font-size:44px}
+.kscale p{font-size:30px}
+.ks-pass{border-top:10px solid #2f6b4c}.ks-pass .n,.ks-pass h3{color:#2f6b4c}
+.ks-amber{border-top:10px solid #8a5a12}.ks-amber .n,.ks-amber h3{color:#8a5a12}
+.ks-fail{border-top:10px solid #a33a32}.ks-fail .n,.ks-fail h3{color:#a33a32}
+.ks-severe{background:#8f2a24!important;border-color:#8f2a24!important;border-top:10px solid #5e1915!important}.ks-severe .n,.ks-severe h3,.ks-severe p{color:#fff!important}
+
+/* 問卷模擬畫面 */
+.mockwrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:start;margin-top:10px}
+.mock{background:#fff;border:1px solid var(--line-2);border-radius:16px;box-shadow:0 18px 40px rgba(28,24,21,.10);overflow:hidden}
+.mock-bar{height:44px;background:var(--cream-2);border-bottom:1px solid var(--line-2);display:flex;align-items:center;gap:10px;padding:0 18px}
+.mock-bar i{width:13px;height:13px;border-radius:50%;background:#D9CFB9;display:block}
+.mock-bar span{margin-left:16px;font-size:18px;color:var(--ink-3);background:#fff;border-radius:6px;padding:3px 14px}
+.mock-body{padding:30px 40px 34px}
+.mock-title{font-family:var(--serif);font-size:36px;font-weight:600;color:var(--ink);border-top:8px solid var(--accent);margin:-30px -40px 22px;padding:24px 40px 0}
+.mock-body p{font-size:21px;line-height:1.55;color:var(--ink-2);margin-bottom:9px}
+.mock-q{border:1px solid var(--line);border-radius:10px;padding:10px 20px;margin-top:10px}
+.mock-q b{display:block;font-size:24px;color:var(--ink);margin-bottom:8px}
+.mock-q .hint{font-size:19px;color:var(--ink-3);margin-bottom:2px}
+.mock-in{height:36px;border-bottom:2px solid var(--line-2);font-size:19px;color:#B5AC9E;padding-top:10px}
+.mock-chk{font-size:22px;color:var(--ink);margin-top:10px}
+.mock-chk::before{content:"";display:inline-block;width:22px;height:22px;border:2px solid var(--ink-3);border-radius:4px;vertical-align:-4px;margin-right:12px}
+.notes{display:flex;flex-direction:column;gap:20px}
+.nt{border-left:5px solid var(--accent);background:var(--paper);border-radius:0 12px 12px 0;padding:18px 24px;font-size:26px;line-height:1.5;color:var(--ink)}
+.nt b{display:block;color:var(--accent);font-size:27px;margin-bottom:4px}
+.mock2 .mock-body{padding:18px 34px 20px}
+.mock2 .mock-q{padding:6px 18px;margin-top:7px}
+.mock2 .mock-q b{font-size:22px;margin-bottom:2px}
+.mock2 .mock-q .hint{font-size:17px}
+.mock2 .mock-in{height:26px;padding-top:2px;font-size:17px}
+.mock2 h2{margin-bottom:12px!important}
+.dec td{font-size:27px!important;line-height:1.5;vertical-align:middle}
+.dec td:first-child{font-weight:500;color:var(--ink)}
+.dec td.keep{color:var(--ok);font-weight:700}
+.dec td.drop{color:var(--warn);text-decoration:line-through;text-decoration-thickness:2px}
+.cbx td{font-size:25px!important;vertical-align:top}
+.card .cite{font-size:21px;color:var(--ink-3);margin:2px 0 4px;font-family:var(--sans)}
+.flow td{font-size:25px!important;vertical-align:top}
+.flow td:first-child{font-family:var(--serif);color:var(--accent);font-size:34px!important}
+.flow .rule{display:inline-block;margin-top:6px;font-size:19px;font-weight:700;color:#fff;background:var(--accent);padding:2px 10px;border-radius:6px}
+.xtabs{display:flex;gap:4px;margin:0 0 6px;border-bottom:2px solid var(--line-2)}
+.xtabs span{font-size:19px;padding:6px 16px;border:1px solid var(--line-2);border-bottom:0;border-radius:8px 8px 0 0;background:var(--cream-2);color:var(--ink-2)}
+.xtabs span.on{background:#fff;color:var(--accent);font-weight:700;border-color:var(--accent)}
+.xlt td{font-size:26px!important}
+.xsheet{background:#fff;border:1px solid var(--line-2);border-radius:12px;padding:16px 18px;font-size:22px;box-shadow:0 10px 26px rgba(28,24,21,.08)}
+.xs-h,.xs-r{display:grid;grid-template-columns:70px 1fr 220px;gap:10px;padding:9px 6px;border-bottom:1px solid var(--line)}
+.xs-h{font-weight:700;color:#fff;background:#1C2F52;border-radius:6px}
+.xs-r .dd{background:#FFF4C2;border:1px solid #D9CFB9;border-radius:4px;padding:0 8px}
+.xs-r .dd.open{outline:2px solid var(--accent)}
+.xs-menu{margin:4px 0 0 auto;width:240px;display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:6px;background:#fff}
+.xs-menu span{padding:6px 12px;border-bottom:1px solid var(--line)}
+.xs-menu span.u{color:var(--ink-3)}
+.xsheet.lab .xs-h,.xsheet.lab .xs-r{grid-template-columns:1fr 110px 160px}
+.xs-kv{display:grid;grid-template-columns:220px 1fr;padding:10px 8px;border-bottom:1px solid var(--line);align-items:center}
+.xs-kv b{font-size:26px}
+.xs-kv.pass{background:#EAF4EE;color:#2f6b4c}
+/* 稀疏頁放大 */
+.cards.eq>.card.defc{min-height:470px;padding:42px 44px}
+.card.defc h3{font-size:46px}
+.card.defc .en{font-size:24px;margin-top:8px}
+.card.defc p{font-size:33px;margin-top:10px}
+.card.defc .rel{font-size:30px}
+.xl .card{min-height:400px}
+.xl .card p{font-size:34px}
+.xl .card .n{font-size:64px}
+.xl h2{font-size:72px}
+.xl .lead{font-size:38px}
+.xl .warnline{font-size:32px}
+.xl .task ol li{font-size:37px}
+.xl .sheet p{font-size:32px!important}
+.xl .opt{font-size:40px;padding:36px 40px}
+.xl .opts{gap:36px;max-width:none}
+.xl .calc .row .lbl{font-size:40px}
+.xl .calc .row .val{font-size:84px}
+.xl .calc .row.total .val{font-size:100px}
+.xl .calc .row{padding-top:40px}
+
+.big-t td{font-size:34px;padding:34px 26px}
+table.cmp td{font-size:27px;padding:12px 20px}
+table.cmp th{font-size:28px;padding:12px 20px}
+.card.tp p{font-size:22px}
+.card.tp h3{font-size:36px}
+.big-t th{font-size:34px}
+.xt td,.xt th{text-align:center}
+.xt td:first-child,.xt th:first-child{text-align:left}
+.xt td.dg{background:var(--accent-tint);color:var(--accent);font-weight:700}
+.good{color:var(--ok)}
+
+.t4 td{font-size:27px!important;vertical-align:top}
+.t4 td:first-child{white-space:normal}
+.ico{vertical-align:middle!important;padding:6px 10px!important}
+.nt td{vertical-align:middle;font-size:27px!important;padding:13px 18px!important}
+.nt th{font-size:26px!important}
+.nt td.req{font-weight:700;color:var(--accent)}
+.nt tr.floor td{background:#FBF2E1}
+.t4s td{font-size:24px!important;padding:14px 16px!important}
+.t4s th{font-size:26px!important}
+.wpage{background:#fff;border:1px solid #D9CFB9;box-shadow:0 14px 34px rgba(28,24,21,.12);padding:34px 46px;font-family:"BiauKai","DFKai-SB","標楷體",var(--serif);position:relative}
+.wpage .wh{font-size:34px;font-weight:700;color:#1C2F52;margin-bottom:12px}
+.wpage p{font-size:27px;line-height:1.7;color:#1C1815;margin-bottom:8px}
+.wpage table td,.wpage table th{font-size:26px!important;padding:11px 14px!important;border:1px solid #BFB6A6!important;font-family:inherit;vertical-align:top}
+.wpage table th{background:#E3EAF4;color:#1C2F52;font-weight:700}
+.wpage table td:first-child{font-weight:400;white-space:normal}
+.wstamp{position:absolute;top:18px;right:22px;font-family:var(--sans);font-size:18px;font-weight:700;color:var(--accent);border:2px solid var(--accent);border-radius:6px;padding:2px 10px}
+.wpage table.wsm td,.wpage table.wsm th{font-size:20px!important;padding:7px 10px!important}
+.wpage td.hl{background:#F3E3E4;color:#7A2033;font-weight:700}
+.dmock td.hl2{background:#F3E3E4;color:#7A2033;font-weight:700}
+.xlist table td,.xlist table th{text-align:left!important}
+.xlist td.hl2{text-align:center!important}
+.xcap{font-size:19px;font-weight:700;color:#1C2F52;padding:2px 4px 6px}
+.dmock{background:#fff;border:1px solid var(--line-2);border-radius:12px;padding:10px 14px;box-shadow:0 10px 26px rgba(28,24,21,.08)}
+.dmock table td,.dmock table th{font-size:22px!important;padding:8px 10px!important;text-align:center;border-top:1px solid var(--line)}
+.dmock table th{background:#1C2F52;color:#fff;font-family:var(--sans);font-size:20px!important}
+.dmock td.flag{background:#FBECEB;color:#A33A32;font-weight:700}
+.dmock td.ok{color:#2f6b4c;font-weight:700}
+
+.lt td,.lt th{font-size:22px!important;padding:6px 14px!important;text-align:center;font-family:var(--sans)}
+.lt th{background:#1C2F52;color:#fff;font-size:20px!important}
+.lt td:first-child{text-align:left;font-weight:700}
+.lt td.pm{font-weight:700;color:#1C2F52}
+.lt td.bad{background:#FBECEB;color:#A33A32;font-weight:700}
+.lt tr.del td{background:#FBECEB}
+.lt tr.gap td{border-top:3px solid #1C2F52}
+.itms td{font-size:22px!important;padding:7px 12px!important}
+.itms th{font-size:22px!important}
+.jm{background:#fff;border:1px solid #CFC6B4;border-radius:12px;box-shadow:0 12px 30px rgba(28,24,21,.10);overflow:hidden;font-family:var(--sans)}
+.jm .jbar{background:#EDEFF3;border-bottom:1px solid #CFC6B4;padding:10px 18px;font-size:19px;color:#33568E;display:flex;gap:18px;flex-wrap:nowrap;white-space:nowrap}
+.jm .jbar b{color:#1C2F52}
+.jm .jbody{padding:16px 22px;font-size:21px;line-height:1.55}
+.jm .jsec{font-weight:700;color:#1C2F52;margin-top:10px}
+.jm .jopt{display:flex;gap:10px;align-items:center;padding:2px 0}
+.jm .box{display:inline-block;width:18px;height:18px;border:2px solid #33568E;border-radius:3px;position:relative;flex:none}
+.jm .box.on::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #33568E;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.jm .rad{display:inline-block;width:18px;height:18px;border:2px solid #33568E;border-radius:50%;position:relative;flex:none}
+.jm .rad.on::after{content:"";position:absolute;left:3px;top:3px;width:8px;height:8px;border-radius:50%;background:#33568E}
+.jm .chg{background:#F3E3E4;color:#7A2033;font-weight:700;border-radius:4px;padding:0 6px}
+.jm .def{color:#5F6E84;font-size:18px}
+.jm .zh{color:#7A2033;font-weight:700;margin-left:8px}
+.jm .jbar span small{color:#7A2033}
+.lt td.h2{color:#5F6E84}
+.lt.cmp td{padding:3px 12px!important;font-size:21px!important}
+.lt.cmp th{padding:5px 12px!important}
+.lt td.lowh{color:#8a5a12;font-weight:700}
+.shot{display:block;width:auto!important;height:auto;margin:0 auto;border:1px solid #CFC6B4;border-radius:10px;box-shadow:0 12px 30px rgba(28,24,21,.12);max-width:100%;object-fit:contain;background:#fff}
+.shotrow{display:grid;gap:36px;align-items:start}
+.t4s td{font-size:28px!important;padding:18px 22px!important;line-height:1.5}
+.t4s th{font-size:28px!important;padding:16px 22px!important}
+.t4s .en{font-size:20px!important}
+.why{display:block;color:#7A2033;font-size:.82em;line-height:1.45;margin-top:4px}
+.task ol li .why{font-weight:500}
+.code{font-family:Menlo,Consolas,monospace;font-size:19px;background:#1F2328;color:#ECE8E1;border-radius:10px;padding:18px 24px;white-space:pre;line-height:1.42;overflow:hidden}
+.code b{color:#F2C46D;font-weight:600}
+.prompt{font-size:22px;line-height:1.6;background:#fff;border:1px solid var(--line-2);border-left:6px solid var(--accent);border-radius:10px;padding:20px 28px}
+.prompt li{margin-bottom:4px}
+.kv2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:10px}
+.stat{background:var(--paper);border:1px solid var(--line-2);border-radius:16px;padding:26px 30px}
+.stat .v{font-family:var(--serif);font-size:64px;color:var(--accent);font-weight:600;line-height:1.1}
+.stat .k{font-size:26px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.stat p{font-size:24px;line-height:1.55;color:var(--ink-2)}
+/*scrub-v1*/
+#scrub{position:fixed;left:0;right:190px;bottom:0;height:34px;z-index:21;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+#scrub .trk{position:absolute;left:18px;right:0;bottom:9px;height:6px;display:flex;gap:2px;opacity:0;transition:opacity .2s,height .2s,bottom .2s}
+#scrub:hover .trk,#scrub.drag .trk{opacity:1;height:12px;bottom:8px}
+#scrub .trk b{flex:1 1 0;min-width:0;border-radius:2px;background:rgba(120,110,100,.38)}
+#scrub .trk b.sec{background:rgba(122,32,51,.55)}
+#scrub .trk b.past{background:rgba(122,32,51,.30)}
+#scrub .trk b.sec.past{background:rgba(122,32,51,.62)}
+#scrub .trk b.cur{background:#7A2033}
+#scrub .trk b.hov{background:#1C2F52}
+#scrub .tip{position:absolute;bottom:30px;transform:translateX(-50%);white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis;
+  background:rgba(28,24,21,.92);color:#fff;font:500 15px/1.3 "Noto Sans TC",sans-serif;padding:7px 12px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .15s}
+#scrub:hover .tip,#scrub.drag .tip{opacity:1}
+#scrub .tip em{font-style:normal;opacity:.7;margin-right:8px}
+body.fs.idle #scrub{opacity:0;pointer-events:none}
+@media (max-width:900px){#scrub{display:none}}
+@media print{#scrub{display:none}}
+
+.ba{display:inline-block;font-family:var(--sans);font-size:22px;font-weight:700;border-radius:999px;padding:3px 20px;margin-right:16px;vertical-align:8px;letter-spacing:.04em}
+.ba.b{background:#F3E3E4;color:#7A2033}.ba.g{background:#E3EEE7;color:#2F6B4C}.ba.x{background:#F6EDD6;color:#7A5A16}
+.figbox{background:var(--paper);border:1px solid var(--line-2);border-radius:16px;padding:20px 26px 18px;display:flex;justify-content:center;align-items:center;width:100%;box-sizing:border-box}
+.figrow{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
+.qc{background:var(--paper);border:1px solid var(--line-2);border-left:6px solid #1C2F52;border-radius:0 12px 12px 0;padding:18px 24px;font-size:27px;line-height:1.55;color:var(--ink);margin-bottom:20px;text-wrap:balance}
+.qc b{display:block;font-size:19px;color:#2E5E8F;letter-spacing:.04em}
+.figt{font-family:var(--sans);font-size:27px;font-weight:700;color:#1C2F52;line-height:1.4;margin:0 0 14px;max-width:1560px}
+.pts{font-size:31px;line-height:1.5;color:var(--ink);margin:0 0 0 36px}.pts li{margin-bottom:18px}
+.half2{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;align-items:start}.half2 table{width:100%}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}.cards2 .cd{background:var(--paper);border:1px solid var(--line-2);border-radius:14px;padding:18px 30px}.cards2 .cd b{display:block;font-size:36px;color:var(--ink);margin-bottom:4px}.cards2 .cd span{font-size:32px;line-height:1.5;color:var(--ink-2)}
+.slide li,.slide td,.slide p{text-wrap:pretty}
+.sidel .sh{font-family:var(--sans);font-size:24px;font-weight:700;letter-spacing:.12em;color:#7A2033;margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line-2)}
+.ptrow{display:flex;flex-wrap:wrap;gap:8px 34px;margin-top:18px;font-size:27px;line-height:1.5;color:var(--ink)}.ptrow b{color:#7A2033;letter-spacing:.1em}.ptrow span::before{content:"・";color:#7A2033}
+/* 版面填充：表格頁依列數放大字級並讓各列平均撐開；提示詞、數字卡與圖頁放大 */
+.slide table.fillt{flex:1 1 auto}
+.slide table.fillt td{font-size:var(--tdf,28px)!important;vertical-align:middle;line-height:1.5}
+.slide table.fillt th{font-size:var(--thf,28px)!important}
+.slide .prompt{font-size:38px;line-height:1.85;padding:56px 56px}.slide .prompt li{margin-bottom:24px}
+.slide .kv2 + .lead{font-size:33px!important;margin-top:44px!important;max-width:none}
+.slide .shotrow .task ol li{font-size:29px}
+.slide .kv2{gap:34px}.slide .kv2 .stat{padding:40px 46px;text-align:center}.slide .kv2 .stat .k{font-size:34px}.slide .kv2 .stat .v{font-size:104px}.slide .kv2 .stat p{font-size:33px;line-height:1.7}
+.slide .figbox svg.chart{min-width:0;max-width:none}
+
+
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:6px}
+.sw .c{border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:var(--paper)}
+.sw .c i{display:block;height:190px}.sw .c b{display:block;font-family:var(--sans);font-size:36px;padding:16px 24px 0;color:var(--ink)}
+.sw .c span{display:block;font-size:31px;padding:2px 20px 16px;color:var(--ink-2);line-height:1.45}
+.role{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.role .cd{background:var(--paper);border:1px solid var(--line-2);border-top:8px solid #1C2F52;border-radius:12px;padding:22px 28px}
+.role .cd b{display:block;font-family:var(--sans);font-size:46px;color:var(--ink);margin-bottom:6px}
+.role .cd .w{font-size:30px;color:#7A2033;font-weight:700;margin:8px 0 4px;letter-spacing:.06em}
+.role .cd p,.role .cd li{font-size:34px;line-height:1.55;color:var(--ink-2);margin:0}
+.role .cd ul{margin:0 0 0 30px;padding:0}
+.esum{background:var(--paper);border:1px solid var(--line-2);border-radius:14px;padding:30px 48px;font-size:38px;line-height:1.6;color:var(--ink)}
+.esum h3{font-family:var(--sans);font-size:44px;margin:0 0 10px;color:#1C2F52}
+.esum .lab{font-family:var(--sans);font-size:28px;font-weight:700;color:#7A2033;letter-spacing:.1em;margin:14px 0 2px}
+.esum ol{margin:0 0 0 46px}.slide .esum li{margin-bottom:6px;font-size:36px!important;line-height:1.5}
+.bb{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.bb .p{background:var(--paper);border:1px solid var(--line-2);border-radius:14px;padding:34px 44px;font-size:40px;line-height:1.65}
+.bb .p .t{font-family:var(--sans);font-size:30px;font-weight:700;letter-spacing:.1em;margin-bottom:10px}
+.slide .bb ul.rv li{font-size:33px!important;line-height:1.6}
+.bb .p.b .t{color:#7A2033}.bb .p.g .t{color:#2F6B4C}
+.bfa{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.bfa .pn{background:#fff;border:1px solid var(--line-2);border-radius:14px;padding:16px 22px 12px}
+.bfa .tg{display:inline-block;font-family:var(--sans);font-size:24px;font-weight:700;padding:4px 16px;border-radius:999px;margin-bottom:10px}
+.bfa .b .tg{background:#F6E3E5;color:#7A2033}.bfa .g .tg{background:#E1EFE7;color:#2F6B4C}
+.bfa svg{width:100%;height:auto;display:block;border-radius:6px}
+.bfa p{font-size:27px;line-height:1.5;margin:10px 0 0;color:var(--ink-2)}
+.rep{background:var(--bg);border-radius:16px;overflow:hidden;border:1px solid rgba(0,0,0,.08)}
+.rep .hd{background:var(--c1);color:#fff;padding:20px 40px;display:flex;align-items:baseline;gap:28px}
+.rep .hd span{font-family:var(--sans);font-size:26px;letter-spacing:.14em;color:var(--c2);font-weight:700}
+.rep .hd b{font-family:var(--sans);font-size:34px;font-weight:700}
+.rep .bd{padding:16px 40px 22px}
+.rep .rw{display:grid;grid-template-columns:150px 1fr;align-items:start;gap:26px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.rep .rw:last-child{border-bottom:0}
+.rep .k{padding-top:2px;font-family:var(--sans);font-size:48px;font-weight:800;color:var(--c1);line-height:1;display:flex;align-items:baseline;gap:12px}
+.rep .k small{font-size:24px;font-weight:700;color:var(--c1);opacity:.7}
+.rep .v{font-size:31px;line-height:1.5;color:#222}
+.rep .rw.ans{background:var(--c1);margin:8px -40px -22px;padding:20px 40px}
+.rep .rw.ans .k,.rep .rw.ans .k small{color:var(--c2);opacity:1}.rep .rw.ans .v{color:#fff;font-weight:700}
+.pal{margin-top:18px;font-family:var(--sans);font-size:24px;color:var(--ink-2);display:flex;gap:28px;align-items:center}
+.pal .sw1{display:inline-flex;align-items:center;gap:10px}.pal .sw1 i{width:30px;height:30px;border-radius:6px;border:1px solid rgba(0,0,0,.15);display:inline-block}
+.slide td ul.cl{margin:0;padding-left:1.1em}.slide td ul.cl li{font-size:inherit!important;line-height:inherit;margin:0 0 6px}
+.fit .q{font-family:var(--sans);font-size:46px;font-weight:700;color:var(--ink);border-left:10px solid #1C2F52;padding:6px 0 6px 32px;margin-bottom:40px}
+.fit .bb .p{padding:40px 52px;border-top-width:12px;border-top-style:solid}
+.fit .bb .p.g{border-top-color:#2F6B4C}.fit .bb .p.b{border-top-color:#7A2033}
+.fit .bb .p .t{font-size:44px;letter-spacing:.02em;margin-bottom:18px}
+.fit .r{font-family:var(--sans);font-size:96px;font-weight:800;line-height:1.1}
+.fit .p.g .r{color:#2F6B4C}.fit .p.b .r{color:#7A2033}
+.slide .e8{font-size:.8em;font-weight:inherit}
+</style>
+</head>
+<body>
+
+<div id="stage"><div id="deck">
+
+<section class="slide light-scene" data-layout="cover" data-density="1">
+  <div class="cover">
+    <div class="kicker">員工意向調查　HRM922　碩士在職專班</div>
+    <a class="pdf-link" href="#" onclick="event.preventDefault();window.print();" title="開啟瀏覽器列印，目的地選擇另存為 PDF">另存 PDF</a>
+    <h1>簡報心理學</h1>
+    <div class="sub">Topic 11　說服心理、防衛反應、整份簡報的故事線、行動方案、色卡與版型<br>期末專題：將個人作業的分析結果撰寫為供管理階層決策使用的簡報</div>
+    <div class="meta"><span>國立中山大學 人力資源管理研究所</span><span>王豫萱</span><span>2026 Fall</span></div>
+  </div>
+</section>
+
+<section class="slide light-scene" data-layout="scene" data-density="2">
+  <div class="kicker">開場</div>
+  <div class="scene">
+    <div class="who">圖畫好了，一頁摘要也寫了</div>
+    <p>Topic 10 把數字畫成圖、把結論寫在最前面<br>期末專題要把它擴充成一份給高階主管的簡報</p>
+    <p class="q frag">本週的主題：數字正確之後，影響讀者接受與否的心理因素<br>以及被點名的主管不同意結果時，簡報的寫法</p>
+  </div>
+  <div class="foot"><span class="lim">Topic 11</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>01</span></div>
+</section>
+
+<section class="slide" data-layout="map" data-density="3">
+  <div class="kicker">本週流程</div>
+  <h2>本週流程</h2>
+  <div class="rows" style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px 26px">
+    <div class="row frag" style="padding:14px 34px;grid-template-columns:76px 1fr;gap:4px 24px"><div class="n" style="grid-row:span 2">一</div><div class="tt" style="font-size:38px">說服心理與利害關係人</div><div class="dd" style="font-size:35px">決策者怎麼處理訊息、怎麼解讀議題</div></div>
+    <div class="row frag" style="padding:14px 34px;grid-template-columns:76px 1fr;gap:4px 24px"><div class="n" style="grid-row:span 2">二</div><div class="tt" style="font-size:38px">防衛反應與預先回應</div><div class="dd" style="font-size:35px">回饋、歸因、預先回應質疑</div></div>
+    <div class="row frag" style="padding:14px 34px;grid-template-columns:76px 1fr;gap:4px 24px"><div class="n" style="grid-row:span 2">三</div><div class="tt" style="font-size:38px">整份簡報的故事線</div><div class="dd" style="font-size:35px">SCQA、執行摘要</div></div>
+    <div class="row frag" style="padding:14px 34px;grid-template-columns:76px 1fr;gap:4px 24px"><div class="n" style="grid-row:span 2">四</div><div class="tt" style="font-size:38px">行動方案的寫法</div><div class="dd" style="font-size:35px">目標、負責人、時程、成本、指標</div></div>
+    <div class="row frag" style="padding:14px 34px;grid-template-columns:76px 1fr;gap:4px 24px"><div class="n" style="grid-row:span 2">五</div><div class="tt" style="font-size:38px">色卡與版型</div><div class="dd" style="font-size:35px">全份共用的顏色、字型與版面</div></div>
+    <div class="row frag" style="padding:14px 34px;grid-template-columns:76px 1fr;gap:4px 24px"><div class="n" style="grid-row:span 2">六</div><div class="tt" style="font-size:38px">用 AI 做整份簡報</div><div class="dd" style="font-size:35px">提示詞、檢查</div></div>
+  </div>
+  <div class="foot"><span class="lim">Topic 11；範例都用課堂練習資料，和個人作業的作業版資料不同</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>02</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">期末專題</div>
+  <h2 style="margin-bottom:22px">期末專題的要求</h2>
+  <table class="tight t4 t4s fillt" style="--tdf:40px;--thf:31px;max-height:636px">
+    <tr><th style="width:304px">項目</th><th style="width:1336px">內容</th></tr>
+    <tr class="frag"><td>讀者</td><td>高階主管；看完要能做決定</td></tr><tr class="frag"><td>形式</td><td>書面簡報（PDF），篇幅約 20 分鐘的報告；不做口頭發表</td></tr><tr class="frag"><td>資料</td><td>個人作業的作業版資料；各組整合組員的分析結果</td></tr><tr class="frag"><td>必要內容</td><td>執行摘要、主要發現與圖、原因、行動方案、預算與時程、請求的決定</td></tr><tr class="frag"><td>設計</td><td>每頁一個重點、觀點型標題、全份使用同一張色卡與版型</td></tr><tr class="frag"><td>回饋</td><td>授課教師直接給書面回饋；定稿依回饋修改</td></tr>
+  </table>
+  <div class="foot"><span class="lim">初版 2026/12/17 23:59；定稿 2026/12/24 23:59（附修訂對照表）</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>03</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">銜接</div>
+  <h2 style="margin-bottom:22px">前幾週已經學過的，與本週新增的</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:700px;font-size:26px">已經學過</th><th style="width:220px;font-size:26px">週次</th><th style="font-size:26px">本週新增</th></tr>
+    <tr class="frag"><td style="font-size:27px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">結論先行、讀者分析、觀點型標題、一頁摘要</td><td style="font-size:27px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">Topic 10</td><td style="font-size:27px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">整份簡報的故事線與請求的決定</td></tr><tr class="frag"><td style="font-size:27px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">依題型選圖、改圖、強調色</td><td style="font-size:27px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">Topic 10</td><td style="font-size:27px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">全份共用的色卡與版型</td></tr><tr class="frag"><td style="font-size:27px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">限制與預想讀者的問題</td><td style="font-size:27px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">Topic 10</td><td style="font-size:27px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">讀者的防衛反應與回應的寫法</td></tr><tr class="frag"><td style="font-size:27px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">資料到行動落差、離職成本的業務論證</td><td style="font-size:27px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">Topic 01–02</td><td style="font-size:27px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">行動方案的欄位與優先順序</td></tr><tr class="frag"><td style="font-size:27px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">AI 輸出的人工查核</td><td style="font-size:27px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">Topic 07–08</td><td style="font-size:27px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">用 AI 做整份簡報時要檢查的項目</td></tr>
+  </table>
+  <div class="foot"><span class="lim">已經學過的內容本週不重講：　<a class="lnk" href="Topic10_課堂投影片.html" target="_blank" rel="noopener">Topic 10 投影片</a>　<a class="lnk" href="Topic01-02_課堂投影片.html" target="_blank" rel="noopener">Topic 01–02 投影片</a>　<a class="lnk" href="Topic08_課堂投影片.html" target="_blank" rel="noopener">Topic 08 投影片</a></span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>04</span></div>
+</section>
+
+<section class="slide act-page" data-layout="act" data-density="1"><div class="act"><div class="no">01</div><h1>說服心理與利害關係人<br><span class=act-en>Persuasion and Stakeholders</span></h1><ul class="refs"><li>Petty, R. E., &amp; Cacioppo, J. T. (1986). The elaboration likelihood model of persuasion. Advances in Experimental Social Psychology, 19, 123–205. https://doi.org/10.1016/S0065-2601(08)60214-2</li><li>Dutton, J. E., &amp; Ashford, S. J. (1993). Selling issues to top management. Academy of Management Review, 18(3), 397–428. https://doi.org/10.2307/258903</li><li>Dutton, J. E., Ashford, S. J., O'Neill, R. M., &amp; Lawrence, K. A. (2001). Moves that matter: Issue selling and organizational change. Academy of Management Journal, 44(4), 716–736. https://doi.org/10.2307/3069412</li><li>Dutton, J. E., &amp; Jackson, S. E. (1987). Categorizing strategic issues: Links to organizational action. Academy of Management Review, 12(1), 76–90. https://doi.org/10.2307/257995</li><li>Staw, B. M., Sandelands, L. E., &amp; Dutton, J. E. (1981). Threat rigidity effects in organizational behavior: A multilevel analysis. Administrative Science Quarterly, 26(4), 501–524. https://doi.org/10.2307/2392337</li></ul></div>
+  <div class="foot"><span class="lim">第一部分</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>05</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">學理基礎｜推敲可能性模式 <span class="e8">Elaboration Likelihood Model</span></div>
+  <h2 style="margin-bottom:22px">讀者處理訊息的方式：中央路徑與周邊路徑</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:300px;font-size:26px"></th><th style="font-size:26px">中央路徑<br><span class="e8">central route</span></th><th style="font-size:26px">周邊路徑<br><span class="e8">peripheral route</span></th></tr>
+    <tr class="frag"><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">發生的條件</td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">讀者有動機（議題和自己有關），也有能力與時間處理</td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">動機低，或時間不足、內容太難</td></tr><tr class="frag"><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">判斷的依據</td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">論證與證據的品質</td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">線索：來源的可信度、版面、篇幅</td></tr><tr class="frag"><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">態度的改變</td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">較持久，較能預測後續的行為</td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">較短暫，容易被新的訊息改變</td></tr>
+  </table>
+  <p class="lead frag" style="font-size:31px;margin-top:22px;max-width:none;line-height:1.6">對期末簡報：高階主管要做決定，動機高，會細看證據<br>每頁一個重點、先給結論，是為了讓讀者在有限的時間內有能力處理</p>
+  <div class="foot"><span class="lim">Petty &amp; Cacioppo (1986)</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>06</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">學理基礎｜議題推銷 <span class="e8">Issue Selling</span></div>
+  <h2 style="margin-bottom:22px">議題推銷：讓高階主管注意並理解一個議題</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:300px;font-size:26px"></th><th style="font-size:26px">內容</th></tr>
+    <tr class="frag"><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">定義</td><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">組織成員影響他人對某個議題的注意與理解的行為；對象多為高階主管</td></tr><tr class="frag"><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">需要的原因</td><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">高階主管的時間與注意力有限；沒有進入議程的議題，不會得到資源</td></tr><tr class="frag"><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">由誰提出</td><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">多為中階主管與幕僚、人資或顧問向高階主管報告調查結果</td></tr><tr class="frag"><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">提出者的顧慮</td><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">提出議題可能影響自己在高層心中的形象，因此會先評估被接受的機會</td></tr>
+  </table>
+  <div class="foot"><span class="lim">Dutton &amp; Ashford (1993)</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>07</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">學理基礎｜議題推銷的做法</div>
+  <h2 style="margin-bottom:22px">議題推銷的做法（<span class="e8">issue-selling moves</span>）</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:330px;font-size:26px">類別</th><th style="width:680px;font-size:26px">研究歸納的做法</th><th style="font-size:26px">期末簡報的對應</th></tr>
+    <tr class="frag"><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">包裝：呈現<br><span class="e8">packaging</span></td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">用商業計畫的邏輯與數字說明；寫成可以分階段進行的提案</td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">構面分數連到離職與產能；先在重點部門試行</td></tr><tr class="frag"><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">包裝：連結<br><span class="e8">bundling</span></td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">連到高層重視的目標（獲利、市占、組織形象）與正在處理的其他議題</td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">連到公司當年的重點，例如留才或擴廠</td></tr><tr class="frag"><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">參與<br><span class="e8">involvement</span></td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">事前讓上級、同級與相關單位知道並參與</td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">問題單位的主管先看過結果</td></tr><tr class="frag"><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">過程<br><span class="e8">process</span></td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">充分準備、選擇提出的時機、持續提出</td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">在年度預算決定之前提出；下次調查追蹤</td></tr><tr class="frag"><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">脈絡知識<br><span class="e8">contextual knowledge</span></td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">了解誰有影響力、公司慣用的提案方式、公司的策略目標</td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">動筆前先確認：誰做決定、慣用的格式、今年的重點</td></tr>
+  </table>
+  <div class="foot"><span class="lim">Dutton et al. (2001)：訪談一家醫院的主管，歸納成功與失敗的議題推銷經驗</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>08</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">學理基礎｜議題的解讀</div>
+  <h2 style="margin-bottom:22px">決策者對議題的解讀：威脅或機會</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:330px;font-size:26px">判斷的面向</th><th style="font-size:26px">威脅 <span class="e8">threat</span></th><th style="font-size:26px">機會 <span class="e8">opportunity</span></th></tr>
+    <tr class="frag"><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">評價</td><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">負面</td><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">正面</td></tr><tr class="frag"><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">得失</td><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">可能有損失</td><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">可能有收穫</td></tr><tr class="frag"><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">控制感</td><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">覺得自己無法控制</td><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">覺得自己可以控制</td></tr><tr class="frag"><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">解讀之後的反應</td><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">處理的資訊變少、沿用熟悉的做法、決策權往上集中（威脅僵化 <span class="e8">threat rigidity</span>）</td><td style="font-size:35px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">願意投入資源，讓較多人參與</td></tr>
+  </table>
+  <p class="lead frag" style="font-size:31px;margin-top:22px;max-width:none;line-height:1.6">調查中偏低的結果，在「評價」與「得失」上偏向威脅；簡報能改變的是「控制感」：寫出範圍、做法與檢驗方式</p>
+  <div class="foot"><span class="lim">Dutton &amp; Jackson (1987)；Staw et al. (1981)</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>09</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">議題的解讀｜範例</div>
+  <h2 style="margin-bottom:24px;margin-top:40px">同一組數字的兩種寫法</h2>
+  <div class="bb">
+    <div class="p b" style="font-size:31px;line-height:1.65"><div class="t">容易被解讀成威脅</div>高雄廠的主管支持只有 3.61，低於另外兩廠的 4.03。員工對主管不滿，離職風險升高。
+      <div class="t" style="margin-top:22px;color:var(--ink-2)">讀者看到的</div><span style="font-size:29px;color:var(--ink-2)">問題有多大不清楚、原因不清楚、能做什麼不清楚</span></div>
+    <div class="p g frag" style="font-size:31px;line-height:1.65"><div class="t">讀者看得到可以控制的部分</div>高雄廠的主管支持 3.61，低於另外兩廠的 4.03。差距集中在生產部與品保部（3.12）；同廠工程部為 4.12。建議先在這兩個部門試行每月一對一面談，6 個月後用同一組題目檢驗。
+      <div class="t" style="margin-top:22px;color:var(--ink-2)">讀者看到的</div><span style="font-size:29px;color:var(--ink-2)">範圍（兩個部門）、廠內做得到的例子、做法、檢驗的時間</span></div>
+  </div>
+  <p class="lead frag" style="font-size:32px;margin-top:18px;max-width:none">兩種寫法的數字與結論相同，問題沒有被淡化；右邊多寫了範圍、做法與檢驗方式</p>
+  <div class="foot"><span class="lim">課堂練習資料（教學模擬資料）；一對一面談為示意的做法</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>10</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">利害關係人 <span class="e8">Stakeholders</span></div>
+  <h2 style="margin-bottom:22px">會讀到這份簡報的人</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:400px;font-size:26px">讀者</th><th style="width:640px;font-size:26px">和調查結果的關係</th><th style="font-size:26px">閱讀的方式</th></tr>
+    <tr class="frag"><td style="font-size:32px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">董事長</td><td style="font-size:32px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">監督經營、核定重大預算；不在現場</td><td style="font-size:32px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">時間最少，先讀執行摘要與請求的決定</td></tr><tr class="frag"><td style="font-size:32px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">總經理</td><td style="font-size:32px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">對營運結果負責；調查結果也反映他的管理</td><td style="font-size:32px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">全份都讀，會追問做法與可行性</td></tr><tr class="frag"><td style="font-size:32px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">各廠廠長與部門主管</td><td style="font-size:32px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">被點名的單位；行動方案由他們執行</td><td style="font-size:32px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">先找自己的單位，逐字讀</td></tr><tr class="frag"><td style="font-size:32px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">人資長</td><td style="font-size:32px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">委託調查的人；之後負責追蹤</td><td style="font-size:32px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">讀方法與附錄；其他人會問他資料可不可信</td></tr><tr class="frag"><td style="font-size:32px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">填答的員工</td><td style="font-size:32px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">提供資料的人；預期公司會回應調查結果</td><td style="font-size:32px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">讀不到簡報，但看得到後續的行動</td></tr>
+  </table>
+  <p class="lead frag" style="font-size:31px;margin-top:22px;max-width:none;line-height:1.6">推敲可能性模式：和自己越有關的讀者，讀得越仔細；被點名的主管是讀得最仔細的人</p>
+  <div class="foot"><span class="lim">指定的讀者是高階主管；簡報會被轉寄，其他人也會讀到</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>11</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">利害關係人 <span class="e8">Stakeholders</span></div>
+  <h2 style="margin-bottom:22px">各讀者的擔心，與簡報的對應</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:300px;font-size:26px">讀者</th><th style="width:400px;font-size:26px">在意</th><th style="width:440px;font-size:26px">擔心</th><th style="font-size:26px">簡報要給他的</th></tr>
+    <tr class="frag"><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">董事長</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">成本、風險、策略、公司聲譽</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">花了錢沒有效果；問題會不會擴大</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">成本、不處理的代價、檢驗的指標與時間</td></tr><tr class="frag"><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">總經理</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">營運目標、主管做不做得到</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">結果被看成自己管理的問題；影響產線</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">廠內做得好的單位、範圍、時程、佔用的工時</td></tr><tr class="frag"><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">廠長與部門主管</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">自己與單位的評價</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">被點名、被究責、影響考核</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">工作條件的描述、可以做的事、公司給的資源</td></tr><tr class="frag"><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">人資長</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">資料可信、方案可以執行</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">方法被質疑；方案沒有人執行</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">樣本與清理規則、負責人、追蹤方式</td></tr>
+  </table>
+  <p class="lead frag" style="font-size:30px;margin-top:22px;max-width:none;line-height:1.6">「擔心」是各讀者把議題解讀成威脅的地方<br>總經理是做決定的人，調查結果也涉及他的管理；他和問題單位的主管都可能出現防衛反應</p>
+  <div class="foot"><span class="lim">各讀者的決定與閱讀方式見 Topic 10 的讀者分析；本週加上各自的擔心</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>12</span></div>
+</section>
+
+<section class="slide act-page" data-layout="act" data-density="1"><div class="act"><div class="no">02</div><h1>防衛反應與預先回應<br><span class=act-en>Defensive Reactions and Anticipating Objections</span></h1><ul class="refs"><li>Kluger, A. N., &amp; DeNisi, A. (1996). The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory. Psychological Bulletin, 119(2), 254–284. https://doi.org/10.1037/0033-2909.119.2.254</li><li>Mezulis, A. H., Abramson, L. Y., Hyde, J. S., &amp; Hankin, B. L. (2004). Is there a universal positivity bias in attributions? A meta-analytic review of individual, developmental, and cultural differences in the self-serving attributional bias. Psychological Bulletin, 130(5), 711–747. https://doi.org/10.1037/0033-2909.130.5.711</li><li>Sherman, D. K., &amp; Cohen, G. L. (2006). The psychology of self-defense: Self-affirmation theory. Advances in Experimental Social Psychology, 38, 183–242. https://doi.org/10.1016/S0065-2601(06)38004-5</li><li>Allen, M. (1991). Meta-analysis comparing the persuasiveness of one-sided and two-sided messages. Western Journal of Speech Communication, 55(4), 390–404. https://doi.org/10.1080/10570319109374395</li></ul></div>
+  <div class="foot"><span class="lim">第二部分</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>13</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="2">
+  <div class="kicker">學理基礎｜回饋介入理論 <span class="e8">Feedback Intervention Theory</span></div>
+  <h2 style="margin-bottom:46px">調查結果是給主管的回饋；但回饋不一定讓表現變好</h2>
+  <div class="fit">
+    <div class="q frag">回饋的效果，取決於它把接收者的注意力引到哪裡</div>
+    <div class="bb frag">
+      <div class="p g"><div class="t">注意力引到工作上</div><div class="r">有幫助</div></div>
+      <div class="p b"><div class="t">注意力引到「我是怎樣的人」</div><div class="r">會變差</div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="lim">Kluger &amp; DeNisi (1996)</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>14</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">回饋介入理論｜範例</div>
+  <h2 style="margin-bottom:22px">同一個結果，寫法把主管的注意力引到不同的地方</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:300px;font-size:26px">注意力被引到</th><th style="width:760px;font-size:26px">簡報上的句子</th><th style="font-size:26px">主管讀完後</th></tr>
+    <tr class="frag"><td style="font-size:31px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">個人自我<br><span class="e8">self</span></td><td style="font-size:31px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">「生產部與品保部的主管不關心部屬」</td><td style="font-size:31px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">想的是自己的評價；辯解、否定結果。效果最差</td></tr><tr class="frag"><td style="font-size:31px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">工作的目標<br><span class="e8">task goal</span></td><td style="font-size:31px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">「主管支持 3.12，比其他單位低 0.92 分；6 個月後的目標是 3.50」</td><td style="font-size:31px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">看到差距有多大，願意投入努力</td></tr><tr class="frag"><td style="font-size:31px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">工作的做法<br><span class="e8">task details</span></td><td style="font-size:31px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">「建議每位課長每月和部屬一對一面談一次，談工作上的困難」</td><td style="font-size:31px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">知道要調整哪一個做法</td></tr>
+  </table>
+  <p class="lead frag" style="font-size:31px;margin-top:22px;max-width:none;line-height:1.6">寫問題單位時：寫差距、目標與可以調整的做法；描述行為與工作條件，不評價主管個人</p>
+  <div class="foot"><span class="lim">分數為課堂練習資料（教學模擬資料）；目標值與面談為示意</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>15</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">學理基礎｜歸因與自我肯定</div>
+  <h2 style="margin-bottom:22px">防衛反應的來源與降低的方式</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:400px;font-size:26px">理論與研究</th><th style="width:640px;font-size:26px">主要主張</th><th style="font-size:26px">對期末簡報的意涵</th></tr>
+    <tr class="frag"><td style="font-size:36px;line-height:1.45;padding:30px 16px;vertical-align:top;white-space:normal;font-weight:700">自利歸因<br><span class="e8">self-serving attribution</span><br><span class="e8">Mezulis et al. (2004)</span></td><td style="font-size:36px;line-height:1.45;padding:30px 16px;vertical-align:top;white-space:normal;font-weight:400">人傾向把成功歸於自己、把失敗歸於外在</td><td style="font-size:36px;line-height:1.45;padding:30px 16px;vertical-align:top;white-space:normal;font-weight:400">預期主管會說「是員工或景氣的問題」，先準備同廠其他部門的比較</td></tr><tr class="frag"><td style="font-size:36px;line-height:1.45;padding:30px 16px;vertical-align:top;white-space:normal;font-weight:700">自我肯定理論<br><span class="e8">self-affirmation theory</span><br><span class="e8">Sherman&nbsp;&amp;&nbsp;Cohen&nbsp;(2006)</span></td><td style="font-size:36px;line-height:1.45;padding:30px 16px;vertical-align:top;white-space:normal;font-weight:400">訊息威脅到自我評價時，人會防衛性地處理；先肯定其他重要的價值或優勢，防衛會降低</td><td style="font-size:36px;line-height:1.45;padding:30px 16px;vertical-align:top;white-space:normal;font-weight:400">先寫這個單位做得好的地方，再寫差距</td></tr>
+  </table>
+  <div class="foot"><span class="lim">兩者都說明：證據充分時，讀者仍可能為了保護自我評價而否定結果</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>16</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">防衛反應 <span class="e8">Defensive Reactions</span></div>
+  <h2 style="margin-bottom:22px">常見的防衛反應：主管保護的是什麼，簡報如何回應</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:520px;font-size:26px">主管可能說</th><th style="width:520px;font-size:26px">保護的是什麼</th><th style="font-size:26px">簡報中的回應</th></tr>
+    <tr class="frag"><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">質疑資料<br>「員工不敢說真話，也有人亂填」</td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">否定資料的來源，結果就不必接受</td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">方法頁寫出匿名方式與清理規則；列出各題分數，說明低分不是集中在單一題目</td></tr><tr class="frag"><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">歸因於外在<br>「我們廠的工作本來就比較辛苦」</td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">把原因放在自己控制不到的條件（自利歸因）</td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">找工作條件相同的對照：同廠工程部的分數沒有偏低</td></tr><tr class="frag"><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">否認重要性<br>「平均只差零點幾分」</td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">把差距看小，威脅就變小</td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">平均數之外，寫出給低分的員工比例，以及主管支持與留任意願的關係</td></tr><tr class="frag"><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">質疑因果<br>「主管支持低，不代表員工會走」</td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">結論成立，自己才需要改變</td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">承認調查是相關資料；把方案設計成試行，用試行與未試行的部門比較</td></tr><tr class="frag"><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">否定調查的用處<br>「上次做完調查，也沒有改變」</td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">不投入，就不會再失望一次</td><td style="font-size:28px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">寫出負責人、檢驗時間，以及這次的做法和上次不同的地方</td></tr>
+  </table>
+  <div class="foot"><span class="lim">回應的內容為示意，各組依自己的資料與公司狀況調整</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>17</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">學理基礎｜單面與雙面訊息 <span class="e8">One-Sided and Two-Sided Messages</span></div>
+  <h2 style="margin-bottom:22px">預先寫出反方論點並回應</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:520px;font-size:26px">訊息的寫法</th><th style="width:200px;font-size:26px">說服效果</th><th style="font-size:26px">例子：方案會佔用課長的工時</th></tr>
+    <tr class="frag"><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">提出反方論點並反駁<br><span class="e8">two-sided, refutational</span></td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">最高</td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">「面談每月佔用每位課長約 4 小時。以離職成本試算器估算，6 個月的工時成本，低於一位員工離職的替補成本」</td></tr><tr class="frag"><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">只寫支持的論點<br><span class="e8">one-sided</span></td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">居中</td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">「一對一面談能提升主管支持」，不提工時</td></tr><tr class="frag"><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">提出反方論點、沒有反駁<br><span class="e8">two-sided, nonrefutational</span></td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">最低</td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">「面談會佔用課長的工時」，之後沒有說明</td></tr>
+  </table>
+  <p class="lead frag" style="font-size:31px;margin-top:22px;max-width:none;line-height:1.6">選讀者最可能提出的反方論點；反駁用數字或做法，不寫「我們認為影響不大」<br>書面簡報沒有現場答辯：回應寫進對應的頁面，或另放一頁常見問題</p>
+  <div class="foot"><span class="lim">Allen (1991) 的統合分析。工時與成本為示意，離職成本的算法見　<a class="lnk" href="../Handout/Topic02_調查目的與態度理論/離職成本試算器.html" target="_blank" rel="noopener">離職成本試算器</a></span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>18</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">檢查清單 <span class="e8">Checklist</span></div>
+  <h2 style="margin-bottom:22px">交初版前的檢查清單：從讀者的擔心逐項檢查</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:360px;font-size:26px">面向</th><th style="width:760px;font-size:26px">檢查的問題</th><th style="font-size:26px">依據</th></tr>
+    <tr class="frag"><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">請求的決定</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">讀完執行摘要，知道要批准什麼、花多少錢、多久看到結果</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">利害關係人：董事長的擔心</td></tr><tr class="frag"><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">範圍與可行性</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">方案的範圍、時程、佔用主管的工時，寫清楚了</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">利害關係人：總經理的擔心</td></tr><tr class="frag"><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">寫問題單位的方式</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">描述差距、目標與做法；沒有評價主管個人</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">回饋介入理論</td></tr><tr class="frag"><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">資料的可信度</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">寫出有效樣本、清理規則或效果量</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">人資長的擔心；常見的防衛反應</td></tr><tr class="frag"><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">反方論點</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">最可能被提出的質疑，簡報裡已經回應</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">雙面訊息</td></tr>
+  </table>
+  <p class="lead frag" style="font-size:31px;margin-top:22px;max-width:none;line-height:1.6">沒有做到的項目，在對應的頁面補上資料或回應</p>
+  <div class="foot"><span class="lim">各組在初版截止（2026/12/17）前自行檢查</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>19</span></div>
+</section>
+
+<section class="slide act-page" data-layout="act" data-density="1"><div class="act"><div class="no">03</div><h1>整份簡報的故事線<br><span class=act-en>Storyline of the Deck</span></h1><ul class="refs"><li>Minto, B. (2009). The pyramid principle: Logic in writing and thinking (3rd ed.). Pearson Education.</li><li>Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. Cognitive Science, 12(2), 257–285. https://doi.org/10.1207/s15516709cog1202_4</li><li>Mayer, R. E. (2009). Multimedia learning (2nd ed.). Cambridge University Press.</li></ul></div>
+  <div class="foot"><span class="lim">第三部分</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>20</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">學理基礎</div>
+  <h2 style="margin-bottom:22px">頁面順序與每頁份量的依據</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:400px;font-size:26px">理論與研究</th><th style="width:640px;font-size:26px">主要主張</th><th style="font-size:26px">對期末簡報的意涵</th></tr>
+    <tr class="frag"><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">認知負荷理論<br><span class="e8">cognitive load theory</span><br><span class="e8">Sweller (1988)</span></td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400"><ul class="cl"><li>工作記憶的容量有限</li><li>和理解無關的資訊會增加外在負荷（<span class="e8">extraneous load</span>）</li></ul></td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">每頁一個重點；統計細節移到附錄</td></tr><tr class="frag"><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">多媒體學習原則<br><span class="e8">multimedia learning</span><br><span class="e8">Mayer (2009)</span></td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400"><ul class="cl"><li>連貫（<span class="e8">coherence</span>）：刪去無關的文字與圖案</li><li>提示（<span class="e8">signaling</span>）：標出重點</li><li>分段（<span class="e8">segmenting</span>）：分成小單元呈現</li></ul></td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">一頁一個發現是分段；結論標題與強調色是提示</td></tr><tr class="frag"><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">金字塔原理<br><span class="e8">pyramid principle</span><br><span class="e8">Minto (2009)</span></td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400"><ul class="cl"><li>縱向：每個論點由下一層的內容支撐</li><li>橫向：同一層的論點連起來是完整的推論</li></ul></td><td style="font-size:33px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">每頁的標題由該頁的圖支撐；各頁標題連起來是完整的論證</td></tr>
+  </table>
+  <div class="foot"><span class="lim">金字塔原理是顧問業的寫作方法；前兩項是它背後的認知心理學依據</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>21</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">SCQA｜<span class="e8">Situation, Complication, Question, Answer</span></div>
+  <h2 style="margin-bottom:22px">SCQA：簡報開頭的寫法</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:300px;font-size:26px">要素</th><th style="width:700px;font-size:26px">意思</th><th style="font-size:26px">寫完後檢查</th></tr>
+    <tr class="frag"><td style="font-size:33px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">情境<br><span class="e8">Situation</span></td><td style="font-size:33px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">讀者已經知道、不會反對的事實</td><td style="font-size:33px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">讀者會回答「這我知道」</td></tr><tr class="frag"><td style="font-size:33px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">衝突<br><span class="e8">Complication</span></td><td style="font-size:33px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">情境裡發生的變化，或出現的問題</td><td style="font-size:33px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">有一個數字說明嚴重的程度</td></tr><tr class="frag"><td style="font-size:33px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">問題<br><span class="e8">Question</span></td><td style="font-size:33px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">衝突讓讀者想問的問題</td><td style="font-size:33px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">整份簡報只回答這一個問題</td></tr><tr class="frag"><td style="font-size:33px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">解答<br><span class="e8">Answer</span></td><td style="font-size:33px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">對這個問題的回答，也就是結論與建議</td><td style="font-size:33px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">一句話說得完</td></tr>
+  </table>
+  <p class="lead frag" style="font-size:31px;margin-top:22px;max-width:none;line-height:1.6">用途：先寫讀者同意的事，再指出問題，讀者才會想知道答案；簡報後面每一頁都在支撐「解答」</p>
+  <div class="foot"><span class="lim">Minto (2009)：金字塔原理中引言的結構；顧問業常用來寫執行摘要（<span class="e8">executive summary</span>）</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>22</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">SCQA｜範例</div>
+  <h2 style="margin-bottom:22px">用 SCQA 寫高雄廠的執行摘要</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:220px;font-size:26px">要素</th><th style="width:900px;font-size:26px">課堂練習資料的例子</th><th style="font-size:26px">說明</th></tr>
+    <tr class="frag"><td style="font-size:32px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">情境 S</td><td style="font-size:32px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">公司 2026 年做了全員調查，有效樣本 961 人</td><td style="font-size:32px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">讀者已經知道的事</td></tr><tr class="frag"><td style="font-size:32px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">衝突 C</td><td style="font-size:32px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">高雄廠的主管支持 3.61，低於另外兩廠的 4.03；差距集中在生產部與品保部</td><td style="font-size:32px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">問題在哪裡、有多大</td></tr><tr class="frag"><td style="font-size:32px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">問題 Q</td><td style="font-size:32px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">要先處理哪裡、怎麼處理</td><td style="font-size:32px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">通常不寫進簡報</td></tr><tr class="frag"><td style="font-size:32px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">解答 A</td><td style="font-size:32px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">先在生產部與品保部試行主管一對一面談，6 個月後檢驗</td><td style="font-size:32px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">結論與建議</td></tr>
+  </table>
+  <p class="lead frag" style="font-size:31px;margin-top:22px;max-width:none;line-height:1.6">讀者時間很少時，把解答移到最前面，再寫情境與衝突；下一頁的執行摘要從結論開始</p>
+  <div class="foot"><span class="lim">課堂練習資料（教學模擬資料）；一對一面談為示意</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>23</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">SCQA｜其他公司的範例</div>
+  <h2 style="margin-bottom:22px">連鎖餐飲：新進門市人員的留任</h2>
+  <div class="rep" style="--c1:#1F4D3A;--c2:#E07A2E;--bg:#F6F1E7">
+    <div class="hd"><span>執行摘要</span><b>南方連鎖餐飲（虛構）｜門市人員調查</b></div>
+    <div class="bd"><div class="rw frag"><div class="k">S<small>情境</small></div><div class="v">南部 46 家門市，今年再開 12 家，門市人員需增加約 150 人<br>排班由各店店長自訂，尖峰時段靠兼職人員補足<br>同商圈的速食業者今年把兼職時薪調到 210 元，比本公司高 15 元</div></div><div class="rw frag"><div class="k">C<small>衝突</small></div><div class="v">新進人員 90 天內離職 38%；「排班公平」是所有題目中分數最低的一題（2.71）</div></div><div class="rw frag"><div class="k">Q<small>問題</small></div><div class="v">怎麼留住新進人員，才不拖慢展店進度</div></div><div class="rw ans frag"><div class="k">A<small>解答</small></div><div class="v">新進人員前 3 個月採固定班表；先在南區 8 家門市試行 3 個月，以 90 天離職率檢驗</div></div></div>
+  </div>
+  <div class="pal">色卡　<span class="sw1"><i style="background:#1F4D3A"></i>深綠　#1F4D3A</span><span class="sw1"><i style="background:#E07A2E"></i>橘　#E07A2E</span><span class="sw1"><i style="background:#F6F1E7"></i>底色　#F6F1E7</span></div>
+  <div class="foot"><span class="lim">虛構案例，數字為示意；問題 Q 通常不寫出來，這裡為了對照四個要素而列出</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>24</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">SCQA｜其他公司的範例</div>
+  <h2 style="margin-bottom:22px">科技公司：研發部的到班規定</h2>
+  <div class="rep" style="--c1:#16324F;--c2:#2A9D8F;--bg:#EEF4F6">
+    <div class="hd"><span>執行摘要</span><b>北辰科技（虛構）｜年度員工調查</b></div>
+    <div class="bd"><div class="rw frag"><div class="k">S<small>情境</small></div><div class="v">研發部 320 人，分在台北與新竹兩個據點，跨據點的專案占六成<br>公司自 2025 年起要求每週 3 天進辦公室，目的是促進跨部門協作<br>第三季有 2 項新產品要上市，研發人力已排滿</div></div><div class="rw frag"><div class="k">C<small>衝突</small></div><div class="v">研發部「工作自主」比去年低 0.48 分；離職面談有六成提到通勤時間</div></div><div class="rw frag"><div class="k">Q<small>問題</small></div><div class="v">研發部的到班規定是否需要調整</div></div><div class="rw ans frag"><div class="k">A<small>解答</small></div><div class="v">研發部改為每週 2 天到班、到班日由各組自訂；半年後以同一組題目與離職率檢驗</div></div></div>
+  </div>
+  <div class="pal">色卡　<span class="sw1"><i style="background:#16324F"></i>深藍　#16324F</span><span class="sw1"><i style="background:#2A9D8F"></i>青綠　#2A9D8F</span><span class="sw1"><i style="background:#EEF4F6"></i>底色　#EEF4F6</span></div>
+  <div class="foot"><span class="lim">虛構案例，數字為示意；同一套 SCQA，換一張色卡，整頁的視覺跟著換</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>25</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">執行摘要</div>
+  <h2 style="margin-bottom:18px">執行摘要的範例：結論、發現、請求的決定</h2>
+  <div class="esum">
+    <h3>高雄廠主管支持偏低，建議先在生產部與品保部試行主管一對一面談</h3>
+    <div class="lab">主要發現</div>
+    <ol><li>高雄廠六個構面中有 5 個低於另外兩廠，主管支持與認可與回饋差距最大（各 −0.42 分）</li>
+    <li>生產部與品保部的主管支持平均 3.12，其他單位 4.04；同廠的工程部沒有偏低</li>
+    <li>年資 1–3 年的留任意願最低；組織承諾是留任意願的優先改善項目</li></ol>
+    <div class="lab">請求的決定</div>
+    <ol><li>批准兩個部門 6 個月的試行方案與預算（示意）</li><li>2027 年 6 月以追蹤調查檢驗主管支持是否提升</li></ol>
+  </div>
+  <div class="foot"><span class="lim">課堂練習資料；預算與時程為示意。和 Topic 10 一頁摘要的差別：多了請求的決定</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>26</span></div>
+</section>
+
+<section class="slide act-page" data-layout="act" data-density="1"><div class="act"><div class="no">04</div><h1>行動方案的寫法<br><span class=act-en>Writing the Action Plan</span></h1><ul class="refs"><li>Locke, E. A., &amp; Latham, G. P. (2002). Building a practically useful theory of goal setting and task motivation: A 35-year odyssey. American Psychologist, 57(9), 705–717. https://doi.org/10.1037/0003-066X.57.9.705</li><li>Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503. https://doi.org/10.1037/0003-066X.54.7.493</li><li>Doran, G. T. (1981). There's a S.M.A.R.T. way to write management's goals and objectives. Management Review, 70(11), 35–36.</li><li>Tversky, A., &amp; Kahneman, D. (1981). The framing of decisions and the psychology of choice. Science, 211(4481), 453–458. https://doi.org/10.1126/science.7455683</li></ul></div>
+  <div class="foot"><span class="lim">第四部分</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>27</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">學理基礎</div>
+  <h2 style="margin-bottom:22px">方案寫得具體的依據</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:400px;font-size:26px">理論與研究</th><th style="width:640px;font-size:26px">主要主張</th><th style="font-size:26px">對期末簡報的意涵</th></tr>
+    <tr class="frag"><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">目標設定理論<br><span class="e8">goal-setting theory</span><br><span class="e8">Locke&nbsp;&amp;&nbsp;Latham&nbsp;(2002)</span></td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">具體、有挑戰性的目標加上進度回饋，績效高於「盡力而為」</td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">成功指標寫出目標值與期限，並說明多久檢查一次</td></tr><tr class="frag"><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">執行意圖<br><span class="e8">implementation intentions</span><br><span class="e8">Gollwitzer (1999)</span></td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">寫出何時、何地、怎麼做的計畫，實際執行的機率比只有目標時高</td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">方案寫出負責人、開始日期與頻率</td></tr><tr class="frag"><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">框架效應<br><span class="e8">framing effect</span><br><span class="e8">Tversky&nbsp;&amp;&nbsp;Kahneman&nbsp;(1981)</span></td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">同一結果描述成損失或獲得，選擇會不同</td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">方案成本與不處理的代價並列，兩種說法都呈現</td></tr>
+  </table>
+  <div class="foot"><span class="lim">SMART（Doran, 1981）是目標設定的實務寫法；主管回饋會議見 Topic 12</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>28</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">改寫前後</div>
+  <h2 style="margin-bottom:22px">空泛的建議與可以執行的方案</h2>
+  <div class="bb">
+    <div class="p b frag"><div class="t">修改前</div>建議加強主管的領導能力，提升員工對主管支持的感受，並持續關注員工的留任狀況。</div>
+    <div class="p g frag"><div class="t">修改後（示意）</div><ul class="rv" style="margin:0 0 0 38px;padding:0">
+      <li>對象：生產部與品保部 18 位課長</li>
+      <li>做法：每月和每位組員一對一面談 20 分鐘</li>
+      <li>負責人：廠長督導，人資每月抽查紀錄</li>
+      <li>時程：2027 年 1 月開始，6 月追蹤調查</li>
+      <li>指標：主管支持平均由 3.12 提升到 3.50 以上</li></ul></div>
+  </div>
+  <p class="lead frag" style="font-size:36px;margin-top:28px;max-width:none">修改前是一句話，找不到誰要在什麼時候做什麼；修改後每一行回答一個問題</p>
+  <div class="foot"><span class="lim">示意內容；課長人數、目標值為假設</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>29</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">方案的欄位</div>
+  <h2 style="margin-bottom:22px">每個行動方案要寫清楚的欄位</h2>
+  <table class="tight t4 t4s fillt" style="--tdf:40px;--thf:31px;max-height:636px">
+    <tr><th style="width:315px">欄位</th><th style="width:731px">內容</th><th style="width:593px">例子（示意）</th></tr>
+    <tr class="frag"><td>對應發現</td><td>這個方案處理哪一個發現</td><td>發現二：兩部門主管支持偏低</td></tr><tr class="frag"><td>做法</td><td>具體做什麼、對象是誰</td><td>課長每月一對一面談</td></tr><tr class="frag"><td>負責人</td><td>職稱，不寫「公司」或「人資」</td><td>廠長督導，人資專員追蹤</td></tr><tr class="frag"><td>時程</td><td>開始、檢查點、結束</td><td>2027/01 開始，03 期中檢查</td></tr><tr class="frag"><td>成本</td><td>金額或人力工時</td><td>課程 12 萬元、主管工時</td></tr><tr class="frag"><td>成功指標</td><td>和調查題目連動，下次可以檢驗</td><td>主管支持平均 ≥ 3.50</td></tr>
+  </table>
+  <div class="foot"><span class="lim">成功指標用同一份問卷的題目，前後才可以比較</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>30</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">優先順序｜評分方式</div>
+  <h2 style="margin-bottom:22px">方案的評分：影響程度與可行性</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:240px;font-size:26px">軸</th><th style="width:860px;font-size:26px">評分的項目（各 1–3 分）</th><th style="font-size:26px">依據</th></tr>
+    <tr class="frag"><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:700">影響程度</td><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:400">對準主要發現（分數最低或差距最大的構面）</td><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:400">調查結果</td></tr><tr class="frag"><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:700"></td><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:400">影響到的員工人數</td><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:400">單位人數、給低分的比例</td></tr><tr class="frag"><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:700"></td><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:400">和結果變項（例如留任意願）的關係</td><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:400">相關或迴歸</td></tr><tr class="frag"><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:700">可行性</td><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:400">成本</td><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:400">預算估算</td></tr><tr class="frag"><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:700"></td><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:400">多快看得到結果</td><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:400">時程</td></tr><tr class="frag"><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:700"></td><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:400">執行的單位能否自行決定，或需要公司核准</td><td style="font-size:32px;line-height:1.45;padding:10px 16px;vertical-align:top;white-space:normal;font-weight:400">權責</td></tr>
+  </table>
+  <p class="lead frag" style="font-size:31px;margin-top:22px;max-width:none;line-height:1.6">兩軸各 3–9 分，以 6 分為中線，分出矩陣的四格</p>
+  <div class="foot"><span class="lim">分數由組內討論決定，每一分寫出根據；評分表放附錄</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>31</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">優先順序｜評分範例</div>
+  <h2 style="margin-bottom:22px">五個方案的評分</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:440px;font-size:26px">方案</th><th style="width:480px;font-size:26px">影響程度<br>主要發現＋人數＋結果變項</th><th style="width:440px;font-size:26px">可行性<br>成本＋時程＋權責</th><th style="font-size:26px">位置</th></tr>
+    <tr class="frag"><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">A 主管一對一面談</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">3＋2＋3＝8</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">3＋2＋3＝8</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">先做</td></tr><tr class="frag"><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">B 主管教練課程</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">3＋3＋2＝8</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">1＋1＋1＝3</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">需要規劃</td></tr><tr class="frag"><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">C 新進三年留任方案</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">2＋2＋3＝7</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">2＋2＋3＝7</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">先做</td></tr><tr class="frag"><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">D 公告欄改版</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">1＋2＋1＝4</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">3＋3＋2＝8</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">順手做</td></tr><tr class="frag"><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:700">E 全面調薪</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">2＋3＋2＝7</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">1＋1＋1＝3</td><td style="font-size:36px;line-height:1.45;padding:12px 16px;vertical-align:top;white-space:normal;font-weight:400">需要規劃</td></tr>
+  </table>
+  <div class="foot"><span class="lim">示意內容；方案與分數為假設，各組依自己的發現與公司條件評分</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>32</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">優先順序</div>
+  <h2 style="margin-bottom:16px"><span class="ba x">示意</span>影響大、容易做的方案排在最前面</h2>
+  <div class="figrow" style="grid-template-columns:1044px 560px"><div class="figbox"><svg class="chart" viewBox="0 0 1000 660" width="976" height="644" role="img" aria-label="行動方案的優先順序矩陣（示意）" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"><rect x="545" y="36" width="419" height="261" fill="#F3E3E4"/><rect x="126" y="36" width="838" height="522" fill="none" stroke="#DDE1E8" stroke-width="2"/><line x1="545" y1="36" x2="545" y2="558" stroke="#DDE1E8" stroke-width="2"/><line x1="126" y1="297" x2="964" y2="297" stroke="#DDE1E8" stroke-width="2"/><text x="946.0" y="78.0" font-size="28.5" text-anchor="end" fill="#5F6E84" font-weight="700">先做</text><text x="144.0" y="78.0" font-size="28.5" text-anchor="start" fill="#5F6E84" font-weight="700">需要規劃</text><text x="946.0" y="537.0" font-size="28.5" text-anchor="end" fill="#5F6E84" font-weight="700">順手做</text><text x="144.0" y="537.0" font-size="28.5" text-anchor="start" fill="#5F6E84" font-weight="700">暫緩</text><circle cx="780" cy="151" r="18" fill="#8E2B3C"/><text x="751.1" y="161.6" font-size="27.0" text-anchor="end" fill="#24292f" font-weight="700">A 主管一對一面談</text><circle cx="193" cy="151" r="18" fill="#AEB6C2"/><text x="221.5" y="161.6" font-size="27.0" text-anchor="start" fill="#24292f">B 主管教練課程</text><circle cx="662" cy="224" r="18" fill="#8E2B3C"/><text x="690.8" y="234.7" font-size="27.0" text-anchor="start" fill="#24292f" font-weight="700">C 新進三年留任方案</text><circle cx="780" cy="443" r="18" fill="#AEB6C2"/><text x="751.1" y="454.0" font-size="27.0" text-anchor="end" fill="#24292f">D 公告欄改版</text><circle cx="193" cy="224" r="18" fill="#AEB6C2"/><text x="221.5" y="234.7" font-size="27.0" text-anchor="start" fill="#24292f">E 全面調薪</text><text x="545.0" y="627.0" font-size="27.0" text-anchor="middle" fill="#5F6E84">可行性（成本、時間、主管意願）　低 → 高</text><text x="48.0" y="297.0" font-size="27.0" text-anchor="middle" fill="#5F6E84" style="writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.08em">對問題的影響程度</text><text x="48.0" y="63.0" font-size="27.0" text-anchor="middle" fill="#5F6E84" style="writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.08em">高</text><text x="48.0" y="531.0" font-size="27.0" text-anchor="middle" fill="#5F6E84" style="writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.08em">低</text></svg></div><div class="sidel"><div class="sh">讀法</div><ol class="pts"><li class="frag">位置依評分：兩軸各 3–9 分，中線 6 分</li><li class="frag">右上角：寫進執行摘要</li><li class="frag">左上角：列出資源，請高階主管決定</li><li class="frag">評分表與分數的依據放附錄</li></ol></div></div>
+  <div class="foot"><span class="lim">示意內容；位置依前一頁的評分</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>33</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">成本與代價</div>
+  <h2 style="margin-bottom:22px">方案成本與不處理的代價並列</h2>
+  <table class="tight t4 t4s fillt" style="--tdf:33px;--thf:31px;max-height:542px">
+    <tr><th style="width:252px">項目</th><th style="width:938px">寫法</th><th style="width:450px">資料來源</th></tr>
+    <tr class="frag"><td>方案成本</td><td>課程費、外部顧問、主管與員工的工時</td><td>廠商報價或估計</td></tr><tr class="frag"><td>不處理的代價</td><td>離職人數 × 每人離職成本</td><td>Topic 02 離職成本試算器</td></tr><tr class="frag"><td>呈現</td><td>方案成本與不處理的代價放在同一張表，並寫出估算的假設</td><td>前兩列的估算</td></tr>
+  </table>
+  <div class="foot"><span class="lim">離職成本的算法見　<a class="lnk" href="../Handout/Topic02_調查目的與態度理論/離職成本試算器.html" target="_blank" rel="noopener">離職成本試算器</a>　；找不到依據的數字不寫</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>34</span></div>
+</section>
+
+<section class="slide act-page" data-layout="act" data-density="1"><div class="act"><div class="no">05</div><h1>色卡與版型<br><span class=act-en>Color Palette and Template</span></h1><ul class="refs"><li>Reber, R., Schwarz, N., &amp; Winkielman, P. (2004). Processing fluency and aesthetic pleasure: Is beauty in the perceiver's processing experience? Personality and Social Psychology Review, 8(4), 364–382. https://doi.org/10.1207/s15327957pspr0804_3</li><li>Reber, R., &amp; Schwarz, N. (1999). Effects of perceptual fluency on judgments of truth. Consciousness and Cognition, 8(3), 338–342. https://doi.org/10.1006/ccog.1999.0386</li><li>Birch, J. (2012). Worldwide prevalence of red-green color deficiency. Journal of the Optical Society of America A, 29(3), 313–320. https://doi.org/10.1364/JOSAA.29.000313</li><li>Mayer, R. E. (2009). Multimedia learning (2nd ed.). Cambridge University Press.</li></ul></div>
+  <div class="foot"><span class="lim">第五部分</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>35</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">學理基礎</div>
+  <h2 style="margin-bottom:22px">整份簡報樣式一致的依據</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:400px;font-size:26px">理論與研究</th><th style="width:640px;font-size:26px">主要主張</th><th style="font-size:26px">對期末簡報的意涵</th></tr>
+    <tr class="frag"><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">處理流暢性<br><span class="e8">processing fluency</span><br><span class="e8">Reber et al. (2004)</span></td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">越容易處理的刺激，越容易被評為美觀、被喜歡</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">全份同一套色卡與版型，讀者不必每頁重新找重點</td></tr><tr class="frag"><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">流暢性與真實判斷<br><span class="e8">fluency and judged truth</span><br><span class="e8">Reber&nbsp;&amp;&nbsp;Schwarz&nbsp;(1999)</span></td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">容易閱讀的敘述，較常被判斷為真</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">版面流暢會提高可信度；數字更要核對無誤</td></tr><tr class="frag"><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">提示原則<br><span class="e8">signaling principle</span><br><span class="e8">Mayer (2009)</span></td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">加上標示重點的線索，有助讀者抓到重點與結構</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">強調色在全份只代表一種意思</td></tr><tr class="frag"><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:700">色覺缺陷<br><span class="e8">color vision deficiency</span><br><span class="e8">Birch (2012)</span></td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">男性的紅綠色覺缺陷約 4% 到 8%，依族群而異</td><td style="font-size:30px;line-height:1.45;padding:16px 16px;vertical-align:top;white-space:normal;font-weight:400">語意色不用紅綠對比；同時用位置或文字標示</td></tr>
+  </table>
+  <div class="foot"><span class="lim">Topic 10 處理單張圖的配色；本週把顏色、字型與版面定成全份共用的規則</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>36</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">學理基礎｜視覺與配色（一）</div>
+  <h2 style="margin-bottom:22px">顏色的使用：強調、語意與對比</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:420px;font-size:26px">理論與研究</th><th style="width:640px;font-size:26px">主要主張</th><th style="font-size:26px">對期末簡報的意涵</th></tr>
+    <tr class="frag"><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">前注意處理<br><span class="e8">preattentive processing</span><br><span class="e8">Treisman&nbsp;&amp;&nbsp;Gelade&nbsp;(1980)</span></td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">顏色、大小等單一特徵不需逐一搜尋就會跳出來；同時強調的元素越多，跳出的效果越弱</td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">一頁只強調一個數字；其他文字用一般字重或灰色</td></tr><tr class="frag"><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">顏色的語意<br><span class="e8">color semantics</span><br><span class="e8">Lin et al. (2013)；Elliot et al. (2007)</span></td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">讀者會把顏色連到意義；紅色常連到危險與失敗，在評價情境可能引發迴避（後續研究的結果不一）</td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">問題單位不整片塗紅；顏色的意思寫在圖上。台股以紅色代表上漲，紅色的意思因讀者而異</td></tr><tr class="frag"><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">對比度<br><span class="e8">contrast</span><br><span class="e8">W3C (2018)</span></td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">一般文字與背景的亮度對比至少 4.5:1（WCAG 2.1）</td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">投影會降低對比；淺灰字配淺色底不用</td></tr>
+  </table>
+  <div class="foot"><span class="lim">對比度是無障礙標準，不是心理學理論；後面每個概念各有一頁修改前後的對照</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>37</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">學理基礎｜視覺與配色（二）</div>
+  <h2 style="margin-bottom:22px">版面與圖表：分組、美感與裝飾</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:420px;font-size:26px">理論與研究</th><th style="width:640px;font-size:26px">主要主張</th><th style="font-size:26px">對期末簡報的意涵</th></tr>
+    <tr class="frag"><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">完形原則<br><span class="e8">Gestalt principles</span><br><span class="e8">Wagemans et al. (2012)</span></td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">靠近、相似、框在一起的元素，會被看成同一組</td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">數字和它的說明、來源放在一起；不同發現之間留較大的間距</td></tr><tr class="frag"><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">美感與可用性<br><span class="e8">aesthetic-usability effect</span><br><span class="e8">Tractinsky et al. (2000)</span></td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">看起來美觀的介面，被評為較好用；對版面的第一印象在 50 毫秒內形成（Lindgaard et al., 2006）</td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">版面整齊會提高信任；內容仍要逐頁核對</td></tr><tr class="frag"><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:700">圖表裝飾<br><span class="e8">chart embellishment</span><br><span class="e8">Bateman et al. (2010)；Borkin et al. (2013)</span></td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">和資料有關的圖示讓圖表較容易被記住，判讀的準確度沒有下降</td><td style="font-size:30px;line-height:1.45;padding:22px 16px;vertical-align:top;white-space:normal;font-weight:400">裝飾要和資料有關；3D、陰影、漸層會改變長度與角度，判讀變難</td></tr>
+  </table>
+  <div class="foot"><span class="lim">3D 與陰影的判讀問題見 Topic 10 的 Cleveland &amp; McGill (1984)</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>38</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">視覺與配色｜前注意處理 <span class="e8">preattentive processing</span></div>
+  <h2 style="margin-bottom:20px">一頁只強調一個數字</h2>
+  <div class="bfa">
+    <div class="pn b"><div class="tg">修改前</div><svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="430" fill="#fff"/><rect width="760" height="430" fill="#F7F5F0"/><rect width="760" height="10" fill="#1C2F52"/><text x="40" y="64" font-size="32" fill="#D7263D" text-anchor="start" font-weight="700" text-decoration="underline">研發部調查結果</text><rect x="36" y="96" width="560" height="44" fill="#FFF3A3"/><text x="44" y="128" font-size="25" fill="#24292f" text-anchor="start" font-weight="700">● 工作自主 3.42，比全公司低 <tspan fill="#D7263D" font-weight="700">0.47 分</tspan></text><text x="44" y="192" font-size="25" fill="#24292f" text-anchor="start">● 離職面談 10 人中 <tspan fill="#1565C0" font-weight="700">6 人</tspan>提到<tspan font-weight="700" text-decoration="underline">通勤時間</tspan></text><text x="44" y="252" font-size="25" fill="#24292f" text-anchor="start" font-weight="700">● 其他構面與全公司的差距在 <tspan fill="#2E7D32" font-weight="700">0.1 分</tspan>以內</text><rect x="40" y="288" width="680" height="64" rx="10" fill="none" stroke="#D7263D" stroke-width="4"/><text x="60" y="330" font-size="27" fill="#D7263D" text-anchor="start" font-weight="700">建議：研發部改為每週 2 天到班!!</text><circle cx="680" cy="72" r="40" fill="#FFD23F"/><text x="680" y="82" font-size="24" fill="#D7263D" text-anchor="middle" font-weight="700">重要</text><text x="40" y="400" font-size="17" fill="#5F6E84" text-anchor="start">2026 年度員工調查，n ＝ 412（虛構資料）</text></svg><p>粗體、底線、底色、框線與四種顏色同時使用，看不出哪一句最重要</p></div>
+    <div class="pn g frag"><div class="tg">修改後</div><svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="430" fill="#fff"/><rect width="760" height="430" fill="#F7F5F0"/><rect width="760" height="10" fill="#1C2F52"/><text x="40" y="64" font-size="30" fill="#24292f" text-anchor="start" font-weight="700">研發部的工作自主比全公司低</text><text x="40" y="170" font-size="88" fill="#8E2B3C" text-anchor="start" font-weight="700">−0.47</text><text x="310" y="140" font-size="30" fill="#8E2B3C" text-anchor="start" font-weight="700">分</text><text x="310" y="172" font-size="22" fill="#5F6E84" text-anchor="start">研發部 3.42，全公司 3.89</text><line x1="40" y1="212" x2="720" y2="212" stroke="#DDE1E8" stroke-width="2"/><text x="40" y="256" font-size="24" fill="#4B5563" text-anchor="start">離職面談 10 人中 6 人提到通勤時間</text><text x="40" y="300" font-size="24" fill="#4B5563" text-anchor="start">其他構面與全公司的差距在 0.1 分以內</text><text x="40" y="350" font-size="24" fill="#24292f" text-anchor="start" font-weight="700">建議：研發部改為每週 2 天到班</text><text x="40" y="400" font-size="17" fill="#5F6E84" text-anchor="start">2026 年度員工調查，n ＝ 412（虛構資料）</text></svg><p>結論的差距放大並用強調色，其他文字用一般字重；讀者第一眼看到 −0.47</p></div>
+  </div>
+  <div class="foot"><span class="lim">虛構資料（北辰科技）；Treisman &amp; Gelade (1980)</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>39</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">視覺與配色｜完形原則 <span class="e8">Gestalt principles</span></div>
+  <h2 style="margin-bottom:20px">數字和它的說明放在同一組</h2>
+  <div class="bfa">
+    <div class="pn b"><div class="tg">修改前</div><svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="430" fill="#fff"/><rect width="760" height="430" fill="#F7F5F0"/><rect width="760" height="10" fill="#1C2F52"/><text x="40" y="62" font-size="28" fill="#24292f" text-anchor="start" font-weight="700">研發部的調查發現</text><text x="40" y="160" font-size="46" fill="#1C2F52" text-anchor="start" font-weight="700">3.42</text><text x="280" y="160" font-size="46" fill="#1C2F52" text-anchor="start" font-weight="700">6 / 10</text><text x="520" y="160" font-size="46" fill="#1C2F52" text-anchor="start" font-weight="700">60%</text><text x="40" y="262" font-size="21" fill="#24292f" text-anchor="start">研發部工作自主</text><text x="280" y="262" font-size="21" fill="#24292f" text-anchor="start">離職面談提到通勤</text><text x="520" y="262" font-size="21" fill="#24292f" text-anchor="start">專案跨兩個據點</text><text x="40" y="340" font-size="18" fill="#5F6E84" text-anchor="start">資料：全公司 3.89、研發部離職者、研發部 320 人</text><text x="40" y="400" font-size="17" fill="#5F6E84" text-anchor="start">2026 年度員工調查與離職面談（虛構資料）</text></svg><p>數字一排、說明一排、來源擠在最下面；要自己對出哪句說明配哪個數字</p></div>
+    <div class="pn g frag"><div class="tg">修改後</div><svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="430" fill="#fff"/><rect width="760" height="430" fill="#F7F5F0"/><rect width="760" height="10" fill="#1C2F52"/><text x="40" y="62" font-size="28" fill="#24292f" text-anchor="start" font-weight="700">研發部的調查發現</text><rect x="40" y="96" width="208" height="230" rx="10" fill="#fff" stroke="#DDE1E8" stroke-width="2"/><text x="60" y="168" font-size="44" fill="#8E2B3C" text-anchor="start" font-weight="700">3.42</text><text x="60" y="212" font-size="21" fill="#24292f" text-anchor="start" font-weight="700">研發部工作自主</text><text x="60" y="246" font-size="18" fill="#5F6E84" text-anchor="start">全公司 3.89</text><rect x="272" y="96" width="208" height="230" rx="10" fill="#fff" stroke="#DDE1E8" stroke-width="2"/><text x="292" y="168" font-size="44" fill="#1C2F52" text-anchor="start" font-weight="700">6 / 10</text><text x="292" y="212" font-size="21" fill="#24292f" text-anchor="start" font-weight="700">離職面談提到通勤</text><text x="292" y="246" font-size="18" fill="#5F6E84" text-anchor="start">研發部離職者</text><rect x="504" y="96" width="208" height="230" rx="10" fill="#fff" stroke="#DDE1E8" stroke-width="2"/><text x="524" y="168" font-size="44" fill="#1C2F52" text-anchor="start" font-weight="700">60%</text><text x="524" y="212" font-size="21" fill="#24292f" text-anchor="start" font-weight="700">專案跨兩個據點</text><text x="524" y="246" font-size="18" fill="#5F6E84" text-anchor="start">研發部 320 人</text><text x="40" y="400" font-size="17" fill="#5F6E84" text-anchor="start">2026 年度員工調查與離職面談（虛構資料）</text></svg><p>每個數字和說明、來源框在同一張卡片裡；卡片之間的間距大於卡片內的間距</p></div>
+  </div>
+  <div class="foot"><span class="lim">虛構資料（北辰科技）；Wagemans et al. (2012)</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>40</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">視覺與配色｜顏色的語意 <span class="e8">color semantics</span></div>
+  <h2 style="margin-bottom:20px">偏低的格子用中性色加上差距</h2>
+  <div class="bfa">
+    <div class="pn b"><div class="tg">修改前</div><svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="430" fill="#fff"/><text x="245" y="52" font-size="21" fill="#5F6E84" text-anchor="middle" font-weight="700">工作自主</text><text x="435" y="52" font-size="21" fill="#5F6E84" text-anchor="middle" font-weight="700">主管支持</text><text x="625" y="52" font-size="21" fill="#5F6E84" text-anchor="middle" font-weight="700">薪酬滿意</text><text x="136" y="115" font-size="22" fill="#24292f" text-anchor="end">研發部</text><rect x="153" y="73" width="184" height="66" fill="#E53935"/><text x="245" y="115" font-size="22" fill="#fff" text-anchor="middle" font-weight="700">3.42</text><rect x="343" y="73" width="184" height="66" fill="#FDD835"/><text x="435" y="115" font-size="22" fill="#24292f" text-anchor="middle" font-weight="700">3.80</text><rect x="533" y="73" width="184" height="66" fill="#FDD835"/><text x="625" y="115" font-size="22" fill="#24292f" text-anchor="middle" font-weight="700">3.55</text><text x="136" y="187" font-size="22" fill="#24292f" text-anchor="end">業務部</text><rect x="153" y="145" width="184" height="66" fill="#FDD835"/><text x="245" y="187" font-size="22" fill="#24292f" text-anchor="middle" font-weight="700">3.95</text><rect x="343" y="145" width="184" height="66" fill="#FDD835"/><text x="435" y="187" font-size="22" fill="#24292f" text-anchor="middle" font-weight="700">3.70</text><rect x="533" y="145" width="184" height="66" fill="#E53935"/><text x="625" y="187" font-size="22" fill="#fff" text-anchor="middle" font-weight="700">3.40</text><text x="136" y="259" font-size="22" fill="#24292f" text-anchor="end">製造部</text><rect x="153" y="217" width="184" height="66" fill="#43A047"/><text x="245" y="259" font-size="22" fill="#fff" text-anchor="middle" font-weight="700">4.02</text><rect x="343" y="217" width="184" height="66" fill="#E53935"/><text x="435" y="259" font-size="22" fill="#fff" text-anchor="middle" font-weight="700">3.60</text><rect x="533" y="217" width="184" height="66" fill="#FDD835"/><text x="625" y="259" font-size="22" fill="#24292f" text-anchor="middle" font-weight="700">3.65</text><text x="136" y="331" font-size="22" fill="#24292f" text-anchor="end">行政部</text><rect x="153" y="289" width="184" height="66" fill="#43A047"/><text x="245" y="331" font-size="22" fill="#fff" text-anchor="middle" font-weight="700">4.10</text><rect x="343" y="289" width="184" height="66" fill="#43A047"/><text x="435" y="331" font-size="22" fill="#fff" text-anchor="middle" font-weight="700">4.05</text><rect x="533" y="289" width="184" height="66" fill="#43A047"/><text x="625" y="331" font-size="22" fill="#fff" text-anchor="middle" font-weight="700">3.90</text><text x="150" y="398" font-size="19" fill="#5F6E84" text-anchor="start">紅：偏低　黃：持平　綠：偏高</text></svg><p>紅綠燈配色：紅色讀成警報，被點名的主管容易先防衛；紅綠色覺缺陷者也分不出</p></div>
+    <div class="pn g frag"><div class="tg">修改後</div><svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="430" fill="#fff"/><text x="245" y="52" font-size="21" fill="#5F6E84" text-anchor="middle" font-weight="700">工作自主</text><text x="435" y="52" font-size="21" fill="#5F6E84" text-anchor="middle" font-weight="700">主管支持</text><text x="625" y="52" font-size="21" fill="#5F6E84" text-anchor="middle" font-weight="700">薪酬滿意</text><text x="136" y="115" font-size="22" fill="#24292f" text-anchor="end">研發部</text><rect x="153" y="73" width="184" height="66" fill="#E4E9F1" stroke="#1C2F52" stroke-width="3"/><text x="245" y="115" font-size="21" fill="#1C2F52" text-anchor="middle" font-weight="700">3.42（-0.47）</text><rect x="343" y="73" width="184" height="66" fill="#fff" stroke="#DDE1E8" stroke-width="1"/><text x="435" y="115" font-size="21" fill="#24292f" text-anchor="middle">3.80</text><rect x="533" y="73" width="184" height="66" fill="#fff" stroke="#DDE1E8" stroke-width="1"/><text x="625" y="115" font-size="21" fill="#24292f" text-anchor="middle">3.55</text><text x="136" y="187" font-size="22" fill="#24292f" text-anchor="end">業務部</text><rect x="153" y="145" width="184" height="66" fill="#fff" stroke="#DDE1E8" stroke-width="1"/><text x="245" y="187" font-size="21" fill="#24292f" text-anchor="middle">3.95</text><rect x="343" y="145" width="184" height="66" fill="#fff" stroke="#DDE1E8" stroke-width="1"/><text x="435" y="187" font-size="21" fill="#24292f" text-anchor="middle">3.70</text><rect x="533" y="145" width="184" height="66" fill="#E4E9F1" stroke="#DDE1E8" stroke-width="1"/><text x="625" y="187" font-size="21" fill="#1C2F52" text-anchor="middle" font-weight="700">3.40（-0.22）</text><text x="136" y="259" font-size="22" fill="#24292f" text-anchor="end">製造部</text><rect x="153" y="217" width="184" height="66" fill="#fff" stroke="#DDE1E8" stroke-width="1"/><text x="245" y="259" font-size="21" fill="#24292f" text-anchor="middle">4.02</text><rect x="343" y="217" width="184" height="66" fill="#E4E9F1" stroke="#DDE1E8" stroke-width="1"/><text x="435" y="259" font-size="21" fill="#1C2F52" text-anchor="middle" font-weight="700">3.60（-0.19）</text><rect x="533" y="217" width="184" height="66" fill="#fff" stroke="#DDE1E8" stroke-width="1"/><text x="625" y="259" font-size="21" fill="#24292f" text-anchor="middle">3.65</text><text x="136" y="331" font-size="22" fill="#24292f" text-anchor="end">行政部</text><rect x="153" y="289" width="184" height="66" fill="#fff" stroke="#DDE1E8" stroke-width="1"/><text x="245" y="331" font-size="21" fill="#24292f" text-anchor="middle">4.10</text><rect x="343" y="289" width="184" height="66" fill="#fff" stroke="#DDE1E8" stroke-width="1"/><text x="435" y="331" font-size="21" fill="#24292f" text-anchor="middle">4.05</text><rect x="533" y="289" width="184" height="66" fill="#fff" stroke="#DDE1E8" stroke-width="1"/><text x="625" y="331" font-size="21" fill="#24292f" text-anchor="middle">3.90</text><text x="150" y="398" font-size="19" fill="#5F6E84" text-anchor="start">括號內為與全公司平均的差距；低 0.15 分以上加底色</text></svg><p>只標出偏低的格子，用中性色與數字寫出差距；差距最大的一格加框</p></div>
+  </div>
+  <div class="foot"><span class="lim">虛構資料（北辰科技）；Lin et al. (2013)；Elliot et al. (2007)</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>41</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">視覺與配色｜美感與可用性 <span class="e8">aesthetic-usability effect</span></div>
+  <h2 style="margin-bottom:20px">對齊、字型一致的頁面</h2>
+  <div class="bfa">
+    <div class="pn b"><div class="tg">修改前</div><svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="430" fill="#fff"/><rect width="760" height="430" fill="#FFF7E0"/><text x="380" y="58" font-size="40" fill="#D7263D" text-anchor="middle" font-weight="700" font-family="serif" font-style="italic">★ 研發部調查結果 ★</text><text x="70" y="118" font-size="27" fill="#1B998B" text-anchor="start" font-weight="700">● 工作自主分數偏低!!</text><text x="110" y="160" font-size="23" fill="#5E2BFF" text-anchor="start" font-family="serif">◆ 員工覺得通勤很累</text><text x="52" y="200" font-size="31" fill="#F46036" text-anchor="start" font-weight="700">■ 建議：調整到班規定</text><polygon points="430,250 448,236 494,236 476,250" fill="#2E86AB" opacity=".6"/><rect x="430" y="250" width="46" height="150" fill="#2E86AB"/><polygon points="476,250 494,236 494,386 476,400" fill="#2E86AB" opacity=".75"/><polygon points="500,190 518,176 564,176 546,190" fill="#F18F01" opacity=".6"/><rect x="500" y="190" width="46" height="210" fill="#F18F01"/><polygon points="546,190 564,176 564,386 546,400" fill="#F18F01" opacity=".75"/><polygon points="570,280 588,266 634,266 616,280" fill="#C73E1D" opacity=".6"/><rect x="570" y="280" width="46" height="120" fill="#C73E1D"/><polygon points="616,280 634,266 634,386 616,400" fill="#C73E1D" opacity=".75"/><polygon points="640,220 658,206 704,206 686,220" fill="#3B1F2B" opacity=".6"/><rect x="640" y="220" width="46" height="180" fill="#3B1F2B"/><polygon points="686,220 704,206 704,386 686,400" fill="#3B1F2B" opacity=".75"/><circle cx="150" cy="320" r="62" fill="#FFD23F"/><text x="150" y="332" font-size="30" fill="#D7263D" text-anchor="middle" font-weight="700">注意!</text><text x="730" y="30" font-size="16" fill="#999" text-anchor="end">Page 3</text></svg><p>字型、顏色、位置各不相同，3D 長條沒有數值；讀者先懷疑做報告的人</p></div>
+    <div class="pn g frag"><div class="tg">修改後</div><svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="430" fill="#fff"/><rect width="760" height="430" fill="#F7F5F0"/><rect width="760" height="10" fill="#1C2F52"/><text x="48" y="70" font-size="30" fill="#24292f" text-anchor="start" font-weight="700">研發部的工作自主比全公司低 0.47 分</text><text x="138" y="134" font-size="19" fill="#24292f" text-anchor="end">研發部</text><rect x="150" y="110" width="284" height="30" fill="#8E2B3C"/><text x="442" y="133" font-size="18" fill="#24292f" text-anchor="start">3.42</text><text x="138" y="176" font-size="19" fill="#24292f" text-anchor="end">業務部</text><rect x="150" y="152" width="347" height="30" fill="#AEB6C2"/><text x="505" y="175" font-size="18" fill="#24292f" text-anchor="start">3.95</text><text x="138" y="218" font-size="19" fill="#24292f" text-anchor="end">製造部</text><rect x="150" y="194" width="355" height="30" fill="#AEB6C2"/><text x="513" y="217" font-size="18" fill="#24292f" text-anchor="start">4.02</text><text x="138" y="260" font-size="19" fill="#24292f" text-anchor="end">品管部</text><rect x="150" y="236" width="338" height="30" fill="#AEB6C2"/><text x="496" y="259" font-size="18" fill="#24292f" text-anchor="start">3.88</text><text x="138" y="302" font-size="19" fill="#24292f" text-anchor="end">行政部</text><rect x="150" y="278" width="364" height="30" fill="#AEB6C2"/><text x="522" y="301" font-size="18" fill="#24292f" text-anchor="start">4.10</text><text x="138" y="344" font-size="19" fill="#24292f" text-anchor="end">資訊部</text><rect x="150" y="320" width="349" height="30" fill="#AEB6C2"/><text x="507" y="343" font-size="18" fill="#24292f" text-anchor="start">3.97</text><text x="48" y="392" font-size="17" fill="#5F6E84" text-anchor="start">資料來源：2026 年度員工調查，n ＝ 412（虛構資料）</text><text x="720" y="392" font-size="17" fill="#5F6E84" text-anchor="end">3</text></svg><p>一句結論標題、一張圖、資料來源與頁碼；所有元素靠左對齊</p></div>
+  </div>
+  <div class="foot"><span class="lim">虛構資料（北辰科技）；Tractinsky et al. (2000)；Lindgaard et al. (2006)</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>42</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">視覺與配色｜圖表裝飾 <span class="e8">chart embellishment</span></div>
+  <h2 style="margin-bottom:20px">和資料有關的圖示，取代 3D 與漸層</h2>
+  <div class="bfa">
+    <div class="pn b"><div class="tg">修改前</div><svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="430" fill="#fff"/><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A8B"/><stop offset="1" stop-color="#C2185B"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B2EBF2"/><stop offset="1" stop-color="#0097A7"/></linearGradient><filter id="sh"><feDropShadow dx="6" dy="10" stdDeviation="6" flood-opacity=".45"/></filter><pattern id="pt" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="3" fill="#E0E0E0"/></pattern></defs><rect width="760" height="430" fill="url(#pt)"/><g filter="url(#sh)"><ellipse cx="330" cy="246" rx="230" ry="110" fill="#7B1FA2"/><rect x="100" y="200" width="460" height="46" fill="#8E24AA"/><path d="M330,200 L330,90 A230,110 0 1 1 195,289 Z" fill="url(#gA)"/><path d="M330,200 L195,289 A230,110 0 0 1 330,90 Z" fill="url(#gB)"/></g><text x="400" y="210" font-size="26" fill="#FFE0E6" text-anchor="start" font-weight="700">60%</text><text x="180" y="170" font-size="22" fill="#E0F7FA" text-anchor="start" font-weight="700">40%</text><text x="600" y="120" font-size="20" fill="#C2185B" text-anchor="start" font-style="italic">提到通勤</text><text x="600" y="150" font-size="20" fill="#0097A7" text-anchor="start" font-style="italic">其他原因</text></svg><p>3D、漸層與陰影讓扇形的大小失真，標籤看不清楚</p></div>
+    <div class="pn g frag"><div class="tg">修改後</div><svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="430" fill="#fff"/><text x="40" y="60" font-size="28" fill="#24292f" text-anchor="start" font-weight="700">10 位離職者中，有 6 位提到通勤時間</text><circle cx="82" cy="152" r="18" fill="#8E2B3C"/><path d="M60,250 L60,202 Q60,176 82,176 Q104,176 104,202 L104,250 Z" fill="#8E2B3C"/><circle cx="148" cy="152" r="18" fill="#8E2B3C"/><path d="M126,250 L126,202 Q126,176 148,176 Q170,176 170,202 L170,250 Z" fill="#8E2B3C"/><circle cx="214" cy="152" r="18" fill="#8E2B3C"/><path d="M192,250 L192,202 Q192,176 214,176 Q236,176 236,202 L236,250 Z" fill="#8E2B3C"/><circle cx="280" cy="152" r="18" fill="#8E2B3C"/><path d="M258,250 L258,202 Q258,176 280,176 Q302,176 302,202 L302,250 Z" fill="#8E2B3C"/><circle cx="346" cy="152" r="18" fill="#8E2B3C"/><path d="M324,250 L324,202 Q324,176 346,176 Q368,176 368,202 L368,250 Z" fill="#8E2B3C"/><circle cx="412" cy="152" r="18" fill="#8E2B3C"/><path d="M390,250 L390,202 Q390,176 412,176 Q434,176 434,202 L434,250 Z" fill="#8E2B3C"/><circle cx="478" cy="152" r="18" fill="#AEB6C2"/><path d="M456,250 L456,202 Q456,176 478,176 Q500,176 500,202 L500,250 Z" fill="#AEB6C2"/><circle cx="544" cy="152" r="18" fill="#AEB6C2"/><path d="M522,250 L522,202 Q522,176 544,176 Q566,176 566,202 L566,250 Z" fill="#AEB6C2"/><circle cx="610" cy="152" r="18" fill="#AEB6C2"/><path d="M588,250 L588,202 Q588,176 610,176 Q632,176 632,202 L632,250 Z" fill="#AEB6C2"/><circle cx="676" cy="152" r="18" fill="#AEB6C2"/><path d="M654,250 L654,202 Q654,176 676,176 Q698,176 698,202 L698,250 Z" fill="#AEB6C2"/><text x="60" y="310" font-size="22" fill="#8E2B3C" text-anchor="start" font-weight="700">提到通勤：6 人</text><text x="456" y="310" font-size="22" fill="#5F6E84" text-anchor="start">其他原因：4 人</text><text x="40" y="390" font-size="18" fill="#5F6E84" text-anchor="start">研發部 2026 年離職面談，n ＝ 10（虛構資料）</text></svg><p>每個人形代表一位離職者；圖示本身就是資料，容易記住</p></div>
+  </div>
+  <div class="foot"><span class="lim">虛構資料（北辰科技）；Bateman et al. (2010)；Borkin et al. (2013)</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>43</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">視覺與配色｜對比度 <span class="e8">contrast</span></div>
+  <h2 style="margin-bottom:20px">文字與背景的對比至少 4.5:1</h2>
+  <div class="bfa">
+    <div class="pn b"><div class="tg">修改前</div><svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="430" fill="#fff"/><text x="30" y="70" font-size="28" fill="#8E97A6" text-anchor="start" font-weight="700">研發部的工作自主比全公司低 0.47 分</text><rect x="580" y="38" width="150" height="44" rx="22" fill="#F6E3E5"/><text x="655" y="69" font-size="23" fill="#7A2033" text-anchor="middle" font-weight="700">2.9:1 ✗</text><text x="30" y="162" font-size="24" fill="#B3BAC5" text-anchor="start">離職面談有六成提到通勤時間</text><rect x="580" y="130" width="150" height="44" rx="22" fill="#F6E3E5"/><text x="655" y="161" font-size="23" fill="#7A2033" text-anchor="middle" font-weight="700">2.0:1 ✗</text><rect x="30" y="214" width="500" height="58" rx="8" fill="#F4A261"/><text x="48" y="253" font-size="24" fill="#FFFFFF" text-anchor="start" font-weight="700">建議：研發部改為每週 2 天到班</text><rect x="580" y="222" width="150" height="44" rx="22" fill="#F6E3E5"/><text x="655" y="253" font-size="23" fill="#7A2033" text-anchor="middle" font-weight="700">2.1:1 ✗</text><rect x="30" y="306" width="420" height="58" fill="#AEB6C2"/><text x="48" y="345" font-size="24" fill="#FFFFFF" text-anchor="start" font-weight="700">研發部　3.42</text><rect x="580" y="314" width="150" height="44" rx="22" fill="#F6E3E5"/><text x="655" y="345" font-size="23" fill="#7A2033" text-anchor="middle" font-weight="700">2.0:1 ✗</text><line x1="30" y1="392" x2="730" y2="392" stroke="#DDE1E8"/><text x="30" y="428" font-size="19" fill="#5F6E84" text-anchor="start">右側為文字與背景的對比；一般文字至少 4.5:1</text></svg><p>灰色字、淺橘底上的白字、灰長條上的白色數值，四個元素都低於 4.5:1；投影後更淡</p></div>
+    <div class="pn g frag"><div class="tg">修改後</div><svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="430" fill="#fff"/><text x="30" y="70" font-size="28" fill="#24292f" text-anchor="start" font-weight="700">研發部的工作自主比全公司低 0.47 分</text><rect x="580" y="38" width="150" height="44" rx="22" fill="#E1EFE7"/><text x="655" y="69" font-size="23" fill="#2F6B4C" text-anchor="middle" font-weight="700">14.7:1 ✓</text><text x="30" y="162" font-size="24" fill="#4B5563" text-anchor="start">離職面談有六成提到通勤時間</text><rect x="580" y="130" width="150" height="44" rx="22" fill="#E1EFE7"/><text x="655" y="161" font-size="23" fill="#2F6B4C" text-anchor="middle" font-weight="700">7.6:1 ✓</text><rect x="30" y="214" width="500" height="58" rx="8" fill="#8E2B3C"/><text x="48" y="253" font-size="24" fill="#FFFFFF" text-anchor="start" font-weight="700">建議：研發部改為每週 2 天到班</text><rect x="580" y="222" width="150" height="44" rx="22" fill="#E1EFE7"/><text x="655" y="253" font-size="23" fill="#2F6B4C" text-anchor="middle" font-weight="700">8.2:1 ✓</text><rect x="30" y="306" width="420" height="58" fill="#1C2F52"/><text x="48" y="345" font-size="24" fill="#FFFFFF" text-anchor="start" font-weight="700">研發部　3.42</text><rect x="580" y="314" width="150" height="44" rx="22" fill="#E1EFE7"/><text x="655" y="345" font-size="23" fill="#2F6B4C" text-anchor="middle" font-weight="700">13.3:1 ✓</text><line x1="30" y1="392" x2="730" y2="392" stroke="#DDE1E8"/><text x="30" y="428" font-size="19" fill="#5F6E84" text-anchor="start">右側為文字與背景的對比；一般文字至少 4.5:1</text></svg><p>文字加深、底色加深，四個元素都在 4.5:1 以上</p></div>
+  </div>
+  <div class="foot"><span class="lim">虛構資料（北辰科技）；W3C (2018)，WCAG 2.1</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>44</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">色卡</div>
+  <h2 style="margin-bottom:22px">色卡：整份簡報共用的顏色與字型</h2>
+  <div class="sw">
+    <div class="c frag"><i style="background:#1C2F52"></i><b>主色 #1C2F52</b><span>標題、基準線、頁首色塊</span></div>
+    <div class="c frag"><i style="background:#8E2B3C"></i><b>強調色 #8E2B3C</b><span>每頁只標一個重點</span></div>
+    <div class="c frag"><i style="background:#AEB6C2"></i><b>灰色 #AEB6C2</b><span>其他長條、次要資訊</span></div>
+    <div class="c frag"><i style="background:#F7F5F0"></i><b>底色 #F7F5F0</b><span>頁面背景</span></div>
+  </div>
+  <p class="lead frag" style="font-size:36px;margin-top:40px;max-width:none;line-height:1.7">字型：標題思源黑體粗體 40 pt 以上，內文 20 pt 以上<br>語意色：低於基準用強調色；高於基準用主色；不用紅綠對比</p>
+  <div class="foot"><span class="lim">本課程投影片使用的色卡；各組自訂</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>45</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">色卡的內容</div>
+  <h2 style="margin-bottom:22px">一張色卡要定義的項目</h2>
+  <table class="tight t4 t4s fillt" style="--tdf:44px;--thf:31px;max-height:636px">
+    <tr><th style="width:275px">項目</th><th style="width:824px">內容</th><th style="width:541px">先定義的理由</th></tr>
+    <tr class="frag"><td>顏色</td><td>主色、強調色、灰色、底色，寫出色碼</td><td>每張圖的顏色才會一致</td></tr><tr class="frag"><td>語意</td><td>強調色代表什麼（例如低於基準）</td><td>讀者看到顏色就知道意思</td></tr><tr class="frag"><td>字型與字級</td><td>標題、內文、圖表標籤</td><td>投影後看得清楚</td></tr><tr class="frag"><td>圖表樣式</td><td>不用格線與 3D、數值標在長條上</td><td>不必每張圖重新說明</td></tr><tr class="frag"><td>版面</td><td>頁首、頁碼、資料來源的位置</td><td>每一頁的結構相同</td></tr>
+  </table>
+  <div class="foot"><span class="lim">顏色以 3 到 4 個為上限；企業有品牌色時，從品牌色選主色</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>46</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">換一張色卡</div>
+  <h2 style="margin-bottom:16px"><span class="ba x">示意</span>同一張圖套用不同的色卡：結構不變，只換色碼</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+    <div class="figbox" style="flex-direction:column"><div class="figt" style="font-size:24px;margin-bottom:8px">色卡 A：主色 #1C2F52、強調色 #8E2B3C、灰色 #AEB6C2</div><svg class="chart" viewBox="0 0 900 603" width="740" height="496" role="img" aria-label="高雄廠六個構面的平均與另外兩廠的平均（原色卡）" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"><line x1="256.2" y1="78.0" x2="256.2" y2="537.0" stroke="#DDE1E8"/><text x="256.2" y="576.0" font-size="24.6" text-anchor="middle" fill="#5F6E84">1</text><line x1="340.0" y1="78.0" x2="340.0" y2="537.0" stroke="#DDE1E8"/><text x="340.0" y="576.0" font-size="24.6" text-anchor="middle" fill="#5F6E84">2</text><line x1="423.7" y1="78.0" x2="423.7" y2="537.0" stroke="#DDE1E8"/><text x="423.7" y="576.0" font-size="24.6" text-anchor="middle" fill="#5F6E84">3</text><line x1="507.5" y1="78.0" x2="507.5" y2="537.0" stroke="#DDE1E8"/><text x="507.5" y="576.0" font-size="24.6" text-anchor="middle" fill="#5F6E84">4</text><line x1="591.2" y1="78.0" x2="591.2" y2="537.0" stroke="#DDE1E8"/><text x="591.2" y="576.0" font-size="24.6" text-anchor="middle" fill="#5F6E84">5</text><line x1="675.0" y1="78.0" x2="675.0" y2="537.0" stroke="#DDE1E8"/><text x="675.0" y="576.0" font-size="24.6" text-anchor="middle" fill="#5F6E84">6</text><text x="882.0" y="54.0" font-size="24.6" text-anchor="end" fill="#5F6E84">差距（分）</text><text x="235.2" y="121.0" font-size="30.0" text-anchor="end" fill="#24292f">AI 導入態度</text><path d="M256.2,87.0 H487.6 a4,4 0 0 1 4,4 V129.5 a4,4 0 0 1 -4,4 H256.2 Z" fill="#AEB6C2"><title>AI 導入態度　3.81（基準 3.74）</title></path><text x="274.2" y="121.0" font-size="28.5" text-anchor="start" fill="#24292f" font-weight="700">3.81</text><line x1="485.7" y1="78.0" x2="485.7" y2="142.5" stroke="#1C2F52" stroke-width="5.4"/><text x="500.7" y="64.5" font-size="25.8" text-anchor="start" fill="#1C2F52" font-weight="700" transform="translate(-28.5 0)">｜台南廠與台中廠</text><text x="882.0" y="121.0" font-size="28.5" text-anchor="end" fill="#24292f">＋0.07</text><text x="235.2" y="196.1" font-size="30.0" text-anchor="end" fill="#24292f">組織承諾</text><path d="M256.2,162.0 H455.7 a4,4 0 0 1 4,4 V204.5 a4,4 0 0 1 -4,4 H256.2 Z" fill="#AEB6C2"><title>組織承諾　3.43（基準 3.65）</title></path><text x="274.2" y="196.1" font-size="28.5" text-anchor="start" fill="#24292f" font-weight="700">3.43</text><line x1="478.2" y1="153.0" x2="478.2" y2="217.5" stroke="#1C2F52" stroke-width="5.4"/><text x="882.0" y="196.1" font-size="28.5" text-anchor="end" fill="#24292f">−0.22</text><text x="235.2" y="271.1" font-size="30.0" text-anchor="end" fill="#24292f">留任意願</text><path d="M256.2,237.0 H451.5 a4,4 0 0 1 4,4 V279.5 a4,4 0 0 1 -4,4 H256.2 Z" fill="#AEB6C2"><title>留任意願　3.38（基準 3.73）</title></path><text x="274.2" y="271.1" font-size="28.5" text-anchor="start" fill="#24292f" font-weight="700">3.38</text><line x1="484.9" y1="228.0" x2="484.9" y2="292.5" stroke="#1C2F52" stroke-width="5.4"/><text x="882.0" y="271.1" font-size="28.5" text-anchor="end" fill="#24292f">−0.35</text><text x="235.2" y="346.1" font-size="30.0" text-anchor="end" fill="#24292f">敬業度</text><path d="M256.2,312.0 H475.0 a4,4 0 0 1 4,4 V354.5 a4,4 0 0 1 -4,4 H256.2 Z" fill="#AEB6C2"><title>敬業度　3.66（基準 4.04）</title></path><text x="274.2" y="346.1" font-size="28.5" text-anchor="start" fill="#24292f" font-weight="700">3.66</text><line x1="510.8" y1="303.0" x2="510.8" y2="367.5" stroke="#1C2F52" stroke-width="5.4"/><text x="882.0" y="346.1" font-size="28.5" text-anchor="end" fill="#24292f">−0.38</text><text x="235.2" y="421.1" font-size="30.0" text-anchor="end" fill="#24292f" font-weight="700">主管支持</text><path d="M256.2,387.0 H470.8 a4,4 0 0 1 4,4 V429.5 a4,4 0 0 1 -4,4 H256.2 Z" fill="#8E2B3C"><title>主管支持　3.61（基準 4.03）</title></path><text x="274.2" y="421.1" font-size="28.5" text-anchor="start" fill="#fff" font-weight="700">3.61</text><line x1="510.0" y1="378.0" x2="510.0" y2="442.5" stroke="#1C2F52" stroke-width="5.4"/><text x="882.0" y="421.1" font-size="28.5" text-anchor="end" fill="#24292f" font-weight="700">−0.42</text><text x="235.2" y="496.1" font-size="30.0" text-anchor="end" fill="#24292f" font-weight="700">認可與回饋</text><path d="M256.2,462.0 H437.3 a4,4 0 0 1 4,4 V504.5 a4,4 0 0 1 -4,4 H256.2 Z" fill="#8E2B3C"><title>認可與回饋　3.21（基準 3.63）</title></path><text x="274.2" y="496.1" font-size="28.5" text-anchor="start" fill="#fff" font-weight="700">3.21</text><line x1="476.5" y1="453.0" x2="476.5" y2="517.5" stroke="#1C2F52" stroke-width="5.4"/><text x="882.0" y="496.1" font-size="28.5" text-anchor="end" fill="#24292f" font-weight="700">−0.42</text></svg></div>
+    <div class="figbox frag" style="flex-direction:column"><div class="figt" style="font-size:24px;margin-bottom:8px">色卡 B：主色 #1E5B4F、強調色 #D9822B、灰色 #C9CFC8</div><svg class="chart" viewBox="0 0 900 603" width="740" height="496" role="img" aria-label="高雄廠六個構面的平均與另外兩廠的平均（另一張色卡）" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"><line x1="256.2" y1="78.0" x2="256.2" y2="537.0" stroke="#DDE1E8"/><text x="256.2" y="576.0" font-size="24.6" text-anchor="middle" fill="#5F6E84">1</text><line x1="340.0" y1="78.0" x2="340.0" y2="537.0" stroke="#DDE1E8"/><text x="340.0" y="576.0" font-size="24.6" text-anchor="middle" fill="#5F6E84">2</text><line x1="423.7" y1="78.0" x2="423.7" y2="537.0" stroke="#DDE1E8"/><text x="423.7" y="576.0" font-size="24.6" text-anchor="middle" fill="#5F6E84">3</text><line x1="507.5" y1="78.0" x2="507.5" y2="537.0" stroke="#DDE1E8"/><text x="507.5" y="576.0" font-size="24.6" text-anchor="middle" fill="#5F6E84">4</text><line x1="591.2" y1="78.0" x2="591.2" y2="537.0" stroke="#DDE1E8"/><text x="591.2" y="576.0" font-size="24.6" text-anchor="middle" fill="#5F6E84">5</text><line x1="675.0" y1="78.0" x2="675.0" y2="537.0" stroke="#DDE1E8"/><text x="675.0" y="576.0" font-size="24.6" text-anchor="middle" fill="#5F6E84">6</text><text x="882.0" y="54.0" font-size="24.6" text-anchor="end" fill="#5F6E84">差距（分）</text><text x="235.2" y="121.0" font-size="30.0" text-anchor="end" fill="#24292f">AI 導入態度</text><path d="M256.2,87.0 H487.6 a4,4 0 0 1 4,4 V129.5 a4,4 0 0 1 -4,4 H256.2 Z" fill="#C9CFC8"><title>AI 導入態度　3.81（基準 3.74）</title></path><text x="274.2" y="121.0" font-size="28.5" text-anchor="start" fill="#24292f" font-weight="700">3.81</text><line x1="485.7" y1="78.0" x2="485.7" y2="142.5" stroke="#1E5B4F" stroke-width="5.4"/><text x="500.7" y="64.5" font-size="25.8" text-anchor="start" fill="#1E5B4F" font-weight="700" transform="translate(-28.5 0)">｜台南廠與台中廠</text><text x="882.0" y="121.0" font-size="28.5" text-anchor="end" fill="#24292f">＋0.07</text><text x="235.2" y="196.1" font-size="30.0" text-anchor="end" fill="#24292f">組織承諾</text><path d="M256.2,162.0 H455.7 a4,4 0 0 1 4,4 V204.5 a4,4 0 0 1 -4,4 H256.2 Z" fill="#C9CFC8"><title>組織承諾　3.43（基準 3.65）</title></path><text x="274.2" y="196.1" font-size="28.5" text-anchor="start" fill="#24292f" font-weight="700">3.43</text><line x1="478.2" y1="153.0" x2="478.2" y2="217.5" stroke="#1E5B4F" stroke-width="5.4"/><text x="882.0" y="196.1" font-size="28.5" text-anchor="end" fill="#24292f">−0.22</text><text x="235.2" y="271.1" font-size="30.0" text-anchor="end" fill="#24292f">留任意願</text><path d="M256.2,237.0 H451.5 a4,4 0 0 1 4,4 V279.5 a4,4 0 0 1 -4,4 H256.2 Z" fill="#C9CFC8"><title>留任意願　3.38（基準 3.73）</title></path><text x="274.2" y="271.1" font-size="28.5" text-anchor="start" fill="#24292f" font-weight="700">3.38</text><line x1="484.9" y1="228.0" x2="484.9" y2="292.5" stroke="#1E5B4F" stroke-width="5.4"/><text x="882.0" y="271.1" font-size="28.5" text-anchor="end" fill="#24292f">−0.35</text><text x="235.2" y="346.1" font-size="30.0" text-anchor="end" fill="#24292f">敬業度</text><path d="M256.2,312.0 H475.0 a4,4 0 0 1 4,4 V354.5 a4,4 0 0 1 -4,4 H256.2 Z" fill="#C9CFC8"><title>敬業度　3.66（基準 4.04）</title></path><text x="274.2" y="346.1" font-size="28.5" text-anchor="start" fill="#24292f" font-weight="700">3.66</text><line x1="510.8" y1="303.0" x2="510.8" y2="367.5" stroke="#1E5B4F" stroke-width="5.4"/><text x="882.0" y="346.1" font-size="28.5" text-anchor="end" fill="#24292f">−0.38</text><text x="235.2" y="421.1" font-size="30.0" text-anchor="end" fill="#24292f" font-weight="700">主管支持</text><path d="M256.2,387.0 H470.8 a4,4 0 0 1 4,4 V429.5 a4,4 0 0 1 -4,4 H256.2 Z" fill="#D9822B"><title>主管支持　3.61（基準 4.03）</title></path><text x="274.2" y="421.1" font-size="28.5" text-anchor="start" fill="#fff" font-weight="700">3.61</text><line x1="510.0" y1="378.0" x2="510.0" y2="442.5" stroke="#1E5B4F" stroke-width="5.4"/><text x="882.0" y="421.1" font-size="28.5" text-anchor="end" fill="#24292f" font-weight="700">−0.42</text><text x="235.2" y="496.1" font-size="30.0" text-anchor="end" fill="#24292f" font-weight="700">認可與回饋</text><path d="M256.2,462.0 H437.3 a4,4 0 0 1 4,4 V504.5 a4,4 0 0 1 -4,4 H256.2 Z" fill="#D9822B"><title>認可與回饋　3.21（基準 3.63）</title></path><text x="274.2" y="496.1" font-size="28.5" text-anchor="start" fill="#fff" font-weight="700">3.21</text><line x1="476.5" y1="453.0" x2="476.5" y2="517.5" stroke="#1E5B4F" stroke-width="5.4"/><text x="882.0" y="496.1" font-size="28.5" text-anchor="end" fill="#24292f" font-weight="700">−0.42</text></svg></div>
+  </div>
+  <div class="foot"><span class="lim">課堂練習資料：高雄廠（n ＝ 374）與台南廠、台中廠（n ＝ 587）的六個構面平均</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>47</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">版型</div>
+  <h2 style="margin-bottom:22px">簡報版型：每一種頁面固定的樣子</h2>
+  <table class="tight t4 t4s fillt" style="--tdf:44px;--thf:31px;max-height:636px">
+    <tr><th style="width:419px">頁面</th><th style="width:1221px">固定的元素</th></tr>
+    <tr class="frag"><td>封面</td><td>報告名稱、公司、日期、組別</td></tr><tr class="frag"><td>執行摘要</td><td>一句結論、主要發現、請求的決定</td></tr><tr class="frag"><td>發現頁</td><td>結論標題、一張圖、一行解讀、資料來源</td></tr><tr class="frag"><td>方案頁</td><td>對應發現、做法、負責人、時程、成本、指標</td></tr><tr class="frag"><td>附錄</td><td>統計表與方法，頁首標「附錄」</td></tr>
+  </table>
+  <div class="foot"><span class="lim">先做好每一種頁面的樣板，再填內容；AI 產生新頁面時依樣板排版</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>48</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">自動套用｜實機示範</div>
+  <h2 style="margin-bottom:18px">把色卡提示詞貼進專案的指示</h2>
+  <div class="shotrow" style="grid-template-columns:980px 1fr;align-items:center">
+    <img class="shot" src="img/topic11/auto1_instructions.jpg" style="max-height:660px;width:100%!important" alt="畫面截圖">
+    <div class="task" style="display:block;margin-top:0"><ol><li class="frag">建立專案，名稱寫上用途<span class="why">為什麼：之後這份簡報的對話都放在這裡</span></li><li class="frag">在 Instructions 貼上色卡提示詞並儲存<span class="why">為什麼：專案裡的每個新對話都會讀到這段指示</span></li><li class="frag">色卡有修改時，只改這一處<span class="why">為什麼：不必回頭改每一次對話</span></li></ol><p style="font-size:21px;line-height:1.6;color:var(--ink-2);margin:26px 0 0">其他工具：ChatGPT 用專案（Projects）的指示；Gemini 用技能（Skills，2026/11 起取代 Gem）；不能建立專案時，每次對話開頭貼上色卡</p></div>
+  </div>
+  <div class="foot"><span class="lim">示範工具：Claude 網頁版</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>49</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">自動套用｜實機示範</div>
+  <h2 style="margin-bottom:14px">在專案裡開新對話：沒有提到顏色，圖已經依照色卡</h2>
+  <div style="text-align:center"><img class="shot" src="img/topic11/auto2_result.jpg" style="max-height:615px;" alt="畫面截圖"></div>
+  <p class="lead frag" style="font-size:32px;margin-top:10px;max-width:none">提示詞只寫了圖的種類、標題與數字；AI 自己加了「全公司平均 3.87」當基準線，這個數字要核對後才能用<br>示範的提示詞把量表誤寫成五點，圖的數值軸因此是 1–5；課堂練習資料是 6 點量表</p>
+  <div class="foot"><span class="lim">示範工具：Claude 網頁版；數字為課堂練習資料（教學模擬資料）</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>50</span></div>
+</section>
+
+<section class="slide act-page" data-layout="act" data-density="1"><div class="act"><div class="no">06</div><h1>用 AI 做整份簡報<br><span class=act-en>Building the Deck with AI</span></h1><ul class="refs"><li>Parasuraman, R., &amp; Manzey, D. H. (2010). Complacency and bias in human use of automation: An attentional integration. Human Factors, 52(3), 381–410. https://doi.org/10.1177/0018720810376055</li><li>Reber, R., &amp; Schwarz, N. (1999). Effects of perceptual fluency on judgments of truth. Consciousness and Cognition, 8(3), 338–342. https://doi.org/10.1006/ccog.1999.0386</li><li>Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y. J., Madotto, A., &amp; Fung, P. (2023). Survey of hallucination in natural language generation. ACM Computing Surveys, 55(12), Article 248. https://doi.org/10.1145/3571730</li></ul></div>
+  <div class="foot"><span class="lim">第六部分</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>51</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">學理基礎</div>
+  <h2 style="margin-bottom:22px">AI 做的簡報需要逐頁查核的理由</h2>
+  <table class="tight" style="width:100%">
+    <tr><th style="width:400px;font-size:26px">理論與研究</th><th style="width:640px;font-size:26px">主要主張</th><th style="font-size:26px">對期末簡報的意涵</th></tr>
+    <tr class="frag"><td style="font-size:36px;line-height:1.45;padding:30px 16px;vertical-align:top;white-space:normal;font-weight:700">自動化偏誤<br><span class="e8">automation bias</span><br><span class="e8">Parasuraman&nbsp;&amp;&nbsp;Manzey&nbsp;(2010)</span></td><td style="font-size:36px;line-height:1.45;padding:30px 16px;vertical-align:top;white-space:normal;font-weight:400">使用者傾向採信自動化系統的輸出，減少自己的查核</td><td style="font-size:36px;line-height:1.45;padding:30px 16px;vertical-align:top;white-space:normal;font-weight:400">AI 做的頁面逐頁核對，不因為做得快就略過</td></tr><tr class="frag"><td style="font-size:36px;line-height:1.45;padding:30px 16px;vertical-align:top;white-space:normal;font-weight:700">流暢性與真實判斷<br><span class="e8">fluency and judged truth</span><br><span class="e8">Reber&nbsp;&amp;&nbsp;Schwarz&nbsp;(1999)</span></td><td style="font-size:36px;line-height:1.45;padding:30px 16px;vertical-align:top;white-space:normal;font-weight:400">容易閱讀的敘述，較常被判斷為真</td><td style="font-size:36px;line-height:1.45;padding:30px 16px;vertical-align:top;white-space:normal;font-weight:400">AI 排的版面整齊，錯的數字也會顯得可信</td></tr>
+  </table>
+  <div class="foot"><span class="lim">幻覺（<span class="e8">hallucination</span>；Ji et al., 2023）與數字查核見 Topic 08</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>52</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">網頁版提示詞｜頁面</div>
+  <h2 style="margin-bottom:22px">做簡報的提示詞</h2>
+  <div class="prompt" style="font-size:38px;line-height:2.03;padding:38px 46px">請依下面的頁面大綱和色卡，做成 HTML 投影片，讀者是高階主管，沒有人在旁解說：<ol style="margin:15px 0 0 44px"><li style="font-size:38px;line-height:2.03;margin-bottom:12px">每頁只放一個重點；標題用大綱寫好的句子，不要改寫數字</li><li style="font-size:38px;line-height:2.03;margin-bottom:12px">每頁的圖依大綱指定的種類，用我提供的數字畫，不要自己補數字</li><li style="font-size:38px;line-height:2.03;margin-bottom:12px">每頁文字不超過 40 個字；圖下方一行解讀與資料來源</li><li style="font-size:38px;line-height:2.03;margin-bottom:12px">不要加裝飾用的圖示、照片或漸層背景</li><li style="font-size:38px;line-height:2.03;margin-bottom:12px">做完後列出每一頁出現的所有數字，以及它們在大綱中的來源</li></ol></div>
+  <div class="foot"><span class="lim">貼上提示詞後，接著貼頁面大綱、色卡和各頁的數字表；AI 做完後再一頁一頁修改</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>53</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">實機示範</div>
+  <h2 style="margin-bottom:22px">做 HTML 投影片</h2>
+  <table class="tight t4 t4s fillt" style="--tdf:39px;--thf:31px;max-height:636px">
+    <tr><th style="width:127px">步驟</th><th style="width:925px">做什麼</th><th style="width:588px">確認</th></tr>
+    <tr class="frag"><td>1</td><td>貼上色卡、頁面大綱與數字表</td><td>AI 回覆的大綱和自己的一致</td></tr><tr class="frag"><td>2</td><td>貼上做簡報的提示詞</td><td>產出的 HTML 可以預覽、翻頁</td></tr><tr class="frag"><td>3</td><td>逐頁修改：「第 4 頁的圖改成橫條圖加基準線」</td><td>只改指定的頁</td></tr><tr class="frag"><td>4</td><td>請 AI 列出所有數字，逐一和分析結果核對</td><td>每個數字找得到來源</td></tr><tr class="frag"><td>5</td><td>下載 HTML，用瀏覽器列印成 PDF</td><td>每頁完整、沒有跑版</td></tr>
+  </table>
+  <div class="foot"><span class="lim">Claude、ChatGPT、Gemini 都能預覽 HTML；延伸觀看　<a class="lnk" href="https://youtu.be/rup0tmCdXCk" target="_blank" rel="noopener">Gemini 做互動式儀表板</a></span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>54</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">實機示範｜步驟 1</div>
+  <h2 style="margin-bottom:18px">先請 AI 重述大綱，確認理解一致</h2>
+  <div class="shotrow" style="grid-template-columns:920px 1fr;align-items:center">
+    <img class="shot" src="img/topic11/demo1_outline.jpg" style="max-height:700px;width:100%!important" alt="畫面截圖">
+    <div class="task" style="display:block;margin-top:0"><ol><li class="frag">貼上色卡、頁面大綱與數字表<span class="why">為什麼：AI 需要的資料一次給齊</span></li><li class="frag">要求先重述，不要直接做簡報<span class="why">為什麼：重述有錯時先修正，比做完再改省時間</span></li><li class="frag">回答 AI 提出的問題<span class="why">為什麼：例如基準線畫在哪裡、資料來源怎麼寫</span></li></ol></div>
+  </div>
+  <div class="foot"><span class="lim">示範工具：Claude 網頁版；數字為課堂練習資料（教學模擬資料）</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>55</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">實機示範｜步驟 2</div>
+  <h2 style="margin-bottom:14px">貼上提示詞，右側出現可以翻頁的投影片預覽</h2>
+  <div style="text-align:center"><img class="shot" src="img/topic11/demo2_preview.jpg" style="max-height:615px;" alt="畫面截圖"></div>
+  <p class="lead frag" style="font-size:32px;margin-top:10px;max-width:none">標題沿用大綱的句子；強調色只出現在主管支持的 3.61</p>
+  <div class="foot"><span class="lim">示範工具：Claude 網頁版；數字為課堂練習資料（教學模擬資料）</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>56</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">實機示範｜步驟 3</div>
+  <h2 style="margin-bottom:14px">修改時寫出頁碼與改法，並要求其他頁不要動</h2>
+  <div style="text-align:center"><img class="shot" src="img/topic11/demo3_revise.jpg" style="max-height:615px;" alt="畫面截圖"></div>
+  <p class="lead frag" style="font-size:32px;margin-top:10px;max-width:none">AI 回覆修改內容後，翻到第 3 頁確認；其他頁也翻過一次</p>
+  <div class="foot"><span class="lim">示範工具：Claude 網頁版；數字為課堂練習資料（教學模擬資料）</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>57</span></div>
+</section>
+
+<section class="slide" data-layout="figure" data-density="4">
+  <div class="kicker">實機示範｜步驟 4</div>
+  <h2 style="margin-bottom:18px">請 AI 列出每個數字的來源，逐一核對</h2>
+  <div class="shotrow" style="grid-template-columns:920px 1fr;align-items:center">
+    <img class="shot" src="img/topic11/demo4_numbers.jpg" style="max-height:700px;width:100%!important" alt="畫面截圖">
+    <div class="task" style="display:block;margin-top:0"><ol><li class="frag">對照自己的數字表<span class="why">為什麼：每個數字都要找得到來源</span></li><li class="frag">留意相減算出的數字<span class="why">為什麼：差距 0.42 與 0.92 由 AI 計算，要自己驗算</span></li><li class="frag">讀 AI 提出的疑問<span class="why">為什麼：示範中 AI 指出成功指標 3.50 的適用對象沒有寫清楚</span></li></ol></div>
+  </div>
+  <div class="foot"><span class="lim">示範工具：Claude 網頁版；數字為課堂練習資料（教學模擬資料）</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>58</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">檢查</div>
+  <h2 style="margin-bottom:22px">用 AI 做簡報時新增的檢查項目</h2>
+  <table class="tight t4 t4s fillt" style="--tdf:44px;--thf:31px;max-height:636px">
+    <tr><th style="width:465px">項目</th><th style="width:1175px">AI 常見的問題</th></tr>
+    <tr class="frag"><td>標題的數字</td><td>改寫標題時把數字改掉，或四捨五入的位數不同</td></tr><tr class="frag"><td>圖</td><td>補上沒有提供的類別或數字；數值軸被截斷</td></tr><tr class="frag"><td>引述</td><td>編造員工的發言；原文被改寫</td></tr><tr class="frag"><td>樣式</td><td>用了色卡以外的顏色；加上裝飾用的圖示</td></tr><tr class="frag"><td>小群組</td><td>呈現未滿 5 人的群組</td></tr>
+  </table>
+  <div class="foot"><span class="lim">上傳的是個人作業的模擬資料；分析真實公司的資料時，只給 AI 彙總後的數字</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>59</span></div>
+</section>
+
+<section class="slide" data-layout="table" data-density="4">
+  <div class="kicker">名詞</div>
+  <h2 style="margin-bottom:18px">本週名詞</h2>
+  <div class="cards2"><div class="cd frag"><b>中央路徑 <span class="e8">central route</span>、周邊路徑 <span class="e8">peripheral route</span></b><span>依論證品質判斷，或依可信度、版面等線索判斷</span></div><div class="cd frag"><b>議題推銷 <span class="e8">issue selling</span></b><span>讓高階主管注意並理解某個議題的行動</span></div><div class="cd frag"><b>回饋介入理論 <span class="e8">feedback intervention theory</span></b><span>回饋的效果取決於注意力被引到工作或個人自我</span></div><div class="cd frag"><b>雙面訊息 <span class="e8">two-sided message</span></b><span>同時寫出反方論點並加以回應的訊息</span></div><div class="cd frag"><b>執行摘要 <span class="e8">executive summary</span></b><span>簡報第一頁：結論、主要發現、請求的決定</span></div><div class="cd frag"><b>SCQA</b><span>情境、衝突、問題、解答：簡報開頭的寫法</span></div><div class="cd frag"><b>色卡 <span class="e8">color palette</span></b><span>整份簡報共用的顏色、字型與圖表樣式</span></div><div class="cd frag"><b>版型 <span class="e8">template</span></b><span>每一種頁面固定的元素與位置</span></div></div>
+  <div class="foot"><span class="lim">各名詞的出處見各部分的學理基礎頁</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>60</span></div>
+</section>
+
+<section class="slide" data-layout="next" data-density="3">
+  <div class="kicker">下一步</div>
+  <h2>下次上課　2026/12/11 Topic 12（線上影片）</h2>
+  <div class="rows" style="margin-top:44px;gap:34px">
+    <div class="row" style="grid-template-columns:230px 1fr;padding-top:34px"><div class="tt" style="font-size:38px">主題</div><div class="dd" style="font-size:43px">主管回饋會議；用 Google Apps Script 建立問卷表單</div></div>
+    <div class="row" style="grid-template-columns:230px 1fr;padding-top:34px"><div class="tt" style="font-size:38px">形式</div><div class="dd" style="font-size:43px">線上影片，不到教室；影片連結公告在 Classroom</div></div>
+    <div class="row" style="grid-template-columns:230px 1fr;padding-top:34px"><div class="tt" style="font-size:38px">截止</div><div class="dd" style="font-size:43px">個人分析作業與期末專題初版　2026/12/17 23:59</div></div>
+    <div class="row" style="grid-template-columns:230px 1fr;padding-top:34px"><div class="tt" style="font-size:38px">前一週</div><div class="dd" style="font-size:43px"><a class="lnk" href="Topic10_課堂投影片.html" target="_blank" rel="noopener">Topic 10 課堂投影片</a></div></div>
+  </div>
+  <div class="foot"><span class="lim">期末專題不做口頭發表，授課教師直接給書面回饋</span><span class="mid">國立中山大學人力資源管理研究所　王豫萱</span><span>61</span></div>
+</section>
+
+
+
+
+
+
+
+</div></div>
+
+<div id="bar"><i></i></div>
+<div id="pg">1 / 62</div>
+<div id="nav">
+  <button id="prev" aria-label="上一頁">←</button>
+  <button id="next" aria-label="下一頁">→</button>
+  <button id="fs" aria-label="全螢幕">⛶</button>
+</div>
+
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var N=slides.length, cur=0;
+  var mobile=function(){return innerWidth<=900;};
+
+  function fit(){
+    if(mobile()){
+      var s=innerWidth/1920;
+      slides.forEach(function(sl){sl.style.transform='scale('+s+')';sl.style.marginBottom=(-1080*(1-s)+12)+'px';});
+      return;
+    }
+    slides.forEach(function(sl){sl.style.transform='';sl.style.marginBottom='';});
+    var s=Math.min(innerWidth/1920, innerHeight/1080);
+    deck.style.setProperty('--s',s);
+    deck.style.setProperty('--tx',((innerWidth-1920*s)/2)+'px');
+    deck.style.setProperty('--ty',((innerHeight-1080*s)/2)+'px');
+  }
+  function frags(i){return Array.prototype.slice.call(slides[i].querySelectorAll('.frag'));}
+  function show(i,revealAll){
+    i=Math.max(0,Math.min(N-1,i));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i);});
+    frags(i).forEach(function(f){f.classList.toggle('in',!!revealAll);});
+    cur=i;
+    document.getElementById('pg').textContent=(i+1)+' / '+N;
+    document.querySelector('#bar i').style.width=((i+1)/N*100)+'%';
+    if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));
+  }
+  function next(){
+    var f=frags(cur).filter(function(x){return !x.classList.contains('in');});
+    if(f.length){f[0].classList.add('in');return;}
+    if(cur<N-1) show(cur+1,false);
+  }
+  function prev(){
+    var f=frags(cur).filter(function(x){return x.classList.contains('in');});
+    if(f.length){f[f.length-1].classList.remove('in');return;}
+    if(cur>0) show(cur-1,true);
+  }
+  document.getElementById('next').addEventListener('click',next);
+  document.getElementById('prev').addEventListener('click',prev);
+  document.addEventListener('keydown',function(e){
+    if(mobile()) return;
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next();}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}
+    else if(e.key==='Home'){show(0,false);}
+    else if(e.key==='End'){show(N-1,true);}
+    else if(e.key==='f'||e.key==='F'){toggleFS();}
+  });
+  var wheelT=0;
+  addEventListener('wheel',function(e){
+    if(mobile()) return;
+    var t=Date.now(); if(t-wheelT<420) return; wheelT=t;
+    if(e.deltaY>10) next(); else if(e.deltaY<-10) prev();
+  },{passive:true});
+  var tx=null;
+  addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+  addEventListener('touchend',function(e){
+    if(mobile()||tx===null) return;
+    var dx=e.changedTouches[0].clientX-tx; tx=null;
+    if(dx<-40) next(); else if(dx>40) prev();
+  },{passive:true});
+
+  function toggleFS(){
+    if(document.fullscreenElement){document.exitFullscreen();}
+    else{var el=document.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen).call(el);}
+  }
+  document.getElementById('fs').addEventListener('click',toggleFS);
+  document.addEventListener('fullscreenchange',function(){
+    document.body.classList.toggle('fs',!!document.fullscreenElement);
+    setTimeout(fit,60);
+  });
+  var idleT=null;
+  function wake(){
+    if(!document.body.classList.contains('fs')) return;
+    document.body.classList.remove('idle'); clearTimeout(idleT);
+    idleT=setTimeout(function(){document.body.classList.add('idle');},2200);
+  }
+  ['mousemove','mousedown','touchstart','pointerdown'].forEach(function(ev){addEventListener(ev,wake,{passive:true});});
+
+  addEventListener('resize',fit);
+  fit();
+  var h=parseInt((location.hash||'#1').slice(1),10);
+  show(isNaN(h)?0:h-1,false);
+  if(mobile()){slides.forEach(function(s){s.classList.add('on');});}
+/*scrub-v1*/
+  (function(){
+    var sc=document.createElement('div'); sc.id='scrub'; sc.setAttribute('aria-label','快速跳頁');
+    var trk=document.createElement('div'); trk.className='trk'; var tip=document.createElement('div'); tip.className='tip';
+    var titles=slides.map(function(s){
+      var h=s.querySelector('h1,h2'), k=s.querySelector('.kicker');
+      return ((h&&h.textContent)||(k&&k.textContent)||'').replace(/\s+/g,' ').trim();
+    });
+    var segs=slides.map(function(s){
+      var b=document.createElement('b'); if(/act-page|cover|light-scene/.test(s.className)) b.className='sec'; trk.appendChild(b); return b;
+    });
+    sc.appendChild(trk); sc.appendChild(tip); document.body.appendChild(sc);
+    var hov=-1;
+    function at(x){var r=trk.getBoundingClientRect(); return Math.max(0,Math.min(N-1,Math.floor((x-r.left)/r.width*N)));}
+    function paint(){
+      segs.forEach(function(b,k){b.classList.toggle('past',k<cur); b.classList.toggle('cur',k===cur); b.classList.toggle('hov',k===hov&&k!==cur);});
+    }
+    function point(x){
+      hov=at(x); var r=sc.getBoundingClientRect(), t=trk.getBoundingClientRect();
+      var cx=t.left+(hov+.5)/N*t.width-r.left; tip.style.left=Math.max(90,Math.min(r.width-90,cx))+'px';
+      tip.innerHTML='<em>'+(hov+1)+' / '+N+'</em>'; tip.appendChild(document.createTextNode(titles[hov]||'')); paint();
+    }
+    var down=false;
+    sc.addEventListener('pointerdown',function(e){down=true; sc.classList.add('drag'); try{sc.setPointerCapture(e.pointerId);}catch(_){ } point(e.clientX); show(hov,true); paint(); e.preventDefault();});
+    sc.addEventListener('pointermove',function(e){point(e.clientX); if(down&&hov!==cur){show(hov,true); paint();}});
+    function up(){down=false; sc.classList.remove('drag');}
+    sc.addEventListener('pointerup',up); sc.addEventListener('pointercancel',up);
+    sc.addEventListener('pointerleave',function(){if(!down){hov=-1; paint();}});
+    ['touchstart','touchend','wheel','click'].forEach(function(ev){sc.addEventListener(ev,function(e){e.stopPropagation();},{passive:true});});
+    new MutationObserver(paint).observe(document.getElementById('pg'),{childList:true,characterData:true,subtree:true});
+    paint();
+  })();
+})();
+</script>
+</body>
+</html>
