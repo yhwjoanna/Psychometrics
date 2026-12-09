@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Topic 12：資料到行動落差｜員工意向調查</title>
+<style>
+  :root{
+    --accent:#7A2033; --accent-tint:#F3E3E4;
+    --navy:#1c2f52; --blue:#33568e; --lightblue:#e3eaf4; --paleblue:#f2f5fa;
+    --ink:#24292f; --muted:#697180; --line:#dde1e8;
+    --green:#337052; --palegreen:#edf5f0;
+    --amber:#8a6420; --paleamber:#faf3e3;
+    --codebg:#20252f; --codetext:#e4e8f0;
+    --bg:#fbfbfa;
+    --serif:\'Newsreader\',Georgia,\'Noto Serif TC\',serif;
+    --sans:\'Plus Jakarta Sans\',\'Noto Sans TC\',\'PingFang TC\',\'Microsoft JhengHei\',sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  em,i{font-style:normal;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",Calibri,Arial,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.9; font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* ---------- top banner (site level) ---------- */
+  .topbar{
+    background:#fff; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    padding:14px clamp(16px, 3vw, 36px); flex-wrap:wrap;
+  }
+  .topbar .tb-course{font-weight:700; font-size:16.5px; color:var(--navy); letter-spacing:.3px;}
+  .topbar .tb-en{font-weight:400; font-size:13px; color:var(--muted); margin-left:10px; letter-spacing:.4px;}
+  .topbar .tb-inst{font-size:13px; color:var(--muted); margin-top:1px;}
+  .topbar .tb-topic{
+    background:var(--lightblue); color:var(--navy); border-radius:20px;
+    padding:5px 16px; font-size:13.5px; font-weight:700; white-space:nowrap;
+  }
+  .tb-right{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .top-nav-btn{display:inline-flex; align-items:center; gap:5px; padding:5px 13px; border-radius:20px; font-size:13px; font-weight:600; text-decoration:none; transition:all .2s ease; white-space:nowrap;}
+  .nav-btn-home{background:#fff; border:1px solid #d0d7de; color:var(--ink-2);}
+  .nav-btn-home:hover{border-color:var(--accent); color:var(--accent); background:var(--accent-tint);}
+  .nav-btn-home:active{transform:scale(.97);}
+  @media print{.top-nav-btn{display:none !important;}}
+  .layout{display:flex; min-height:100vh; align-items:stretch;}
+  /* ---------- sidebar ---------- */
+  aside{
+    width:270px; min-width:270px; background:var(--navy); color:#fff;
+    position:sticky; top:0; height:100vh; overflow-y:auto; padding:28px 0 40px;
+  }
+  aside .brand{padding:0 22px 18px; border-bottom:1px solid rgba(255,255,255,.18); margin-bottom:14px;}
+  aside .brand .t1{font-size:19px; font-weight:700; letter-spacing:.5px;}
+  aside .brand .t2{font-size:12.5px; color:#b9c6de; margin-top:6px; line-height:1.6;}
+  aside nav a{
+    display:block; color:#cfd9ea; text-decoration:none; font-size:14.5px;
+    padding:9px 22px; border-left:4px solid transparent; cursor:pointer;
+  }
+  aside nav a:hover{background:rgba(255,255,255,.08); color:#fff;}
+  aside nav a.active{background:rgba(255,255,255,.13); color:#fff; border-left-color:#7ea6e0; font-weight:700;}
+  aside nav .grp{font-size:11.5px; color:#8fa3c4; letter-spacing:1.5px; padding:16px 22px 6px; text-transform:uppercase;}
+  /* ---------- main ---------- */
+  main{flex:1; padding:56px clamp(24px, 4.5vw, 72px) 100px; min-width:0;}
+  .unit{display:none; max-width:1020px; margin:0 auto;}
+  .unit.active{display:block; animation:fade .3s ease;}
+  @media (prefers-reduced-motion: reduce){.unit.active{animation:none;}}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+  h1{font-size:clamp(23px, 1.6vw + 14px, 28px); color:var(--navy); margin-bottom:8px; line-height:1.5; letter-spacing:.3px;}
+  .subtitle{color:var(--muted); font-size:14px; margin-bottom:36px; padding-bottom:16px; border-bottom:1px solid var(--line);}
+  h2{font-size:clamp(18px, 1vw + 12px, 21px); color:var(--navy); margin:44px 0 14px; letter-spacing:.3px;}
+  h3{font-size:16.5px; color:var(--blue); margin:28px 0 10px;}
+  p{margin-bottom:14px; text-align:justify;}
+  @media (min-width:1600px){
+    body{font-size:17px;}
+    .unit{max-width:1140px;}
+  }
+  strong{color:var(--navy);}
+  ul,ol{margin:0 0 14px 26px;}
+  li{margin-bottom:6px;}
+  a{color:var(--blue);}
+  /* ---------- components ---------- */
+  .card{border:1px solid var(--line); border-radius:10px; padding:20px 24px; margin:18px 0; background:#fff;}
+  .note{background:var(--paleblue); border-left:4px solid var(--blue); border-radius:0 8px 8px 0; padding:14px 20px; margin:18px 0;}
+  .key{background:var(--palegreen); border-left:4px solid var(--green); border-radius:0 8px 8px 0; padding:14px 20px; margin:18px 0;}
+  .warn{background:var(--paleamber); border-left:4px solid var(--amber); border-radius:0 8px 8px 0; padding:14px 20px; margin:18px 0;}
+  .note .lb,.key .lb,.warn .lb{font-weight:700; font-size:13px; letter-spacing:1px; display:block; margin-bottom:4px;}
+  .note .lb{color:var(--blue);} .key .lb{color:var(--green);} .warn .lb{color:var(--amber);}
+  table{border-collapse:collapse; width:100%; margin:16px 0 22px; font-size:14.5px;}
+  th{background:var(--lightblue); color:var(--navy); text-align:left; padding:9px 12px; border:1px solid var(--line);}
+  td{padding:9px 12px; border:1px solid var(--line); vertical-align:top;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  /* sequence visualization */
+  .seq{display:flex; flex-wrap:wrap; gap:4px; margin:10px 0 16px;}
+  .seq span{
+    width:30px; height:30px; display:flex; align-items:center; justify-content:center;
+    border-radius:6px; font-size:14px; font-weight:700; color:#fff; background:var(--blue);
+  }
+  .seq span.v1{background:#88a8d8;} .seq span.v2{background:#6b93cd;} .seq span.v3{background:#4f7ec2;}
+  .seq span.v4{background:#3a67a8;} .seq span.v5{background:#274b80;}
+  .seqlabel{font-size:13.5px; color:var(--muted); margin-bottom:2px;}
+  /* code blocks */
+  .codewrap{position:relative; margin:16px 0 22px;}
+  pre{
+    background:var(--codebg); color:var(--codetext); border-radius:10px;
+    padding:18px 20px; overflow-x:auto; font-size:13.5px; line-height:1.7;
+    font-family:Consolas,"Courier New",monospace;
+  }
+  pre .cm{color:#7f8ea8;}
+  pre .fn{color:#8ec8f0;}
+  pre .st{color:#c9e4a5;}
+  .copybtn{
+    position:absolute; top:10px; right:10px; background:rgba(255,255,255,.12); color:#dbe2ee;
+    border:none; border-radius:6px; padding:4px 12px; font-size:12px; cursor:pointer;
+    font-family:inherit;
+  }
+  .copybtn:hover{background:rgba(255,255,255,.25);}
+  /* quiz */
+  .quiz{border:1px solid var(--line); border-radius:10px; margin:18px 0; overflow:hidden;}
+  .quiz .qhead{background:var(--lightblue); padding:10px 18px; font-weight:700; color:var(--navy); font-size:15px;}
+  .quiz .qbody{padding:16px 20px;}
+  .quiz label{display:block; padding:7px 12px; border:1px solid var(--line); border-radius:8px; margin-bottom:8px; cursor:pointer; font-size:15px;}
+  .quiz label:hover{background:var(--paleblue);}
+  .quiz label.correct{background:var(--palegreen); border-color:var(--green);}
+  .quiz label.wrong{background:#fdecec; border-color:#c0564f;}
+  .quiz button{
+    background:var(--blue); color:#fff; border:none; border-radius:8px; padding:8px 20px;
+    font-size:14px; cursor:pointer; font-family:inherit; margin-top:4px;
+  }
+  .quiz button:hover{background:var(--navy);}
+  .quiz .fb{margin-top:12px; font-size:14.5px; display:none; padding:12px 16px; border-radius:8px;}
+  .quiz .fb.ok{display:block; background:var(--palegreen); color:#1d5c3c;}
+  .quiz .fb.no{display:block; background:#fdecec; color:#8f3a34;}
+  /* calculator */
+  .calc{border:2px solid var(--blue); border-radius:12px; padding:24px 28px; margin:22px 0; background:var(--paleblue);}
+  .calc h3{margin-top:0;}
+  .calc input[type=text]{
+    width:100%; padding:11px 14px; border:1px solid var(--line); border-radius:8px;
+    font-size:15px; font-family:Consolas,monospace; margin:8px 0 12px;
+  }
+  .calc .btnrow{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+  .calc button{
+    background:var(--blue); color:#fff; border:none; border-radius:8px; padding:8px 18px;
+    font-size:14px; cursor:pointer; font-family:inherit;
+  }
+  .calc button.preset{background:#fff; color:var(--blue); border:1px solid var(--blue);}
+  .calc button:hover{opacity:.88;}
+  .calc .result{background:#fff; border-radius:10px; padding:16px 20px; display:none;}
+  .calc .score{font-size:30px; font-weight:800; color:var(--navy);}
+  .calc .interp{font-size:14.5px; margin-top:6px;}
+  .bar{height:14px; border-radius:7px; background:linear-gradient(90deg,#7fb28a,#e8c56b,#c0564f); position:relative; margin:12px 0 4px;}
+  .bar .marker{position:absolute; top:-5px; width:4px; height:24px; background:var(--navy); border-radius:2px;}
+  .barlab{display:flex; justify-content:space-between; font-size:12px; color:var(--muted);}
+  /* flowchart */
+  .flow{margin:20px 0;}
+  .fbox{border:2px solid var(--blue); border-radius:10px; padding:12px 18px; background:#fff; max-width:520px; margin:0 auto 4px; text-align:center; font-size:14.5px;}
+  .fbox.q{background:var(--lightblue); font-weight:700; color:var(--navy);}
+  .fbox.leaf{border-color:var(--green); background:var(--palegreen);}
+  .farrow{text-align:center; color:var(--blue); font-size:18px; line-height:1.2; margin:2px 0;}
+  .fsplit{display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:4px;}
+  .fsplit > div{flex:1; min-width:260px; max-width:400px;}
+  .fsplit .tag{text-align:center; font-size:13px; font-weight:700; color:var(--muted); margin-bottom:4px;}
+  /* formula */
+  .formula{
+    background:#fafbfd; border:1px solid var(--line); border-radius:10px;
+    padding:16px 22px; margin:16px 0; font-size:16.5px; text-align:center;
+    font-family:"Cambria Math",Georgia,serif;
+  }
+  .formula sub,.formula sup{font-size:11px;}
+  .refline{padding:10px 0 10px 36px; text-indent:-36px; border-bottom:1px dashed var(--line); font-size:14.5px;}
+  .badge{display:inline-block; background:var(--lightblue); color:var(--navy); border-radius:20px; padding:1px 12px; font-size:12.5px; font-weight:700; margin-right:6px;}
+  .badge.g{background:var(--palegreen); color:var(--green);}
+  .badge.a{background:var(--paleamber); color:var(--amber);}
+  .badge.r{background:#fdecec; color:#8f3a34;}
+  /* two-tier quiz */
+  .quiz .tier{font-size:13px; font-weight:700; color:var(--muted); letter-spacing:1px; margin:14px 0 6px;}
+  .quiz .conf{display:flex; gap:8px; margin:6px 0 4px; flex-wrap:wrap;}
+  .quiz .conf label{display:inline-flex; align-items:center; gap:6px; padding:5px 16px; margin:0; border-radius:20px; font-size:13.5px;}
+  .quiz .fb.mid{display:block; background:var(--paleamber); color:#6b4e18;}
+  .quiz .tier2wrap{border-top:1px dashed var(--line); margin-top:16px; padding-top:4px;}
+  /* prediction widget */
+  .pred{border:2px dashed var(--blue); border-radius:12px; padding:18px 22px; margin:20px 0; background:#fff;}
+  .pred .plabel{font-weight:700; font-size:13px; letter-spacing:1px; color:var(--blue); margin-bottom:8px;}
+  .pred input[type=range]{flex:1; min-width:160px; accent-color:var(--blue);}
+  .pred .pval{font-size:21px; font-weight:800; color:var(--navy); min-width:96px; display:inline-block; text-align:right;}
+  .pred .prow{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:8px 0;}
+  .pred button{background:var(--blue); color:#fff; border:none; border-radius:8px; padding:7px 18px; font-size:14px; cursor:pointer; font-family:inherit;}
+  .pred button:hover{background:var(--navy);}
+  .pred .preveal{display:none; margin-top:12px; padding:12px 16px; border-radius:8px; background:var(--paleblue); font-size:14.5px;}
+  /* decision case */
+  .dc{border:1px solid var(--line); border-radius:12px; margin:22px 0; overflow:hidden; background:#fff;}
+  .dc .dchead{background:var(--navy); color:#fff; padding:10px 18px; font-weight:700; font-size:15px;}
+  .dc .dcbody{padding:16px 20px;}
+  .dc .dcopt{display:block; width:100%; text-align:left; background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin-bottom:8px; font-size:14.5px; line-height:1.7; cursor:pointer; font-family:inherit; color:var(--ink);}
+  .dc .dcopt:hover{background:var(--paleblue);}
+  .dc .dcopt.chosen{border-color:var(--blue); background:var(--lightblue); font-weight:700;}
+  .dc .dcopt:disabled{cursor:default;}
+  .dc .dcreveal{display:none; margin-top:10px; padding:12px 16px; border-radius:8px; font-size:14.5px;}
+  .dc .dcreveal.good{display:block; background:var(--palegreen);}
+  .dc .dcreveal.bad{display:block; background:#fdecec;}
+  .dc .dcreveal.mid{display:block; background:var(--paleamber);}
+  /* detection playground */
+  .pg-grid{display:flex; flex-wrap:wrap; gap:6px; margin:14px 0;}
+  .pg-chip{width:46px; height:34px; border-radius:8px; border:1px solid var(--line); background:#fff; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; color:var(--ink);}
+  .pg-chip.flag{background:var(--lightblue); border-color:var(--blue); color:var(--navy);}
+  .pg-chip.sel{outline:3px solid var(--navy); outline-offset:1px;}
+  .pg-chip.hit{background:var(--palegreen); border-color:var(--green); color:var(--green);}
+  .pg-chip.fa{background:#fdecec; border-color:#c0564f; color:#8f3a34;}
+  .pg-chip.miss{background:var(--paleamber); border-color:var(--amber); color:var(--amber);}
+  .pg-panel{border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin:12px 0; background:#fff;}
+  .pg-ctrl{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin:10px 0;}
+  .pg-ctrl select{font-family:inherit; font-size:14px; padding:6px 10px; border:1px solid var(--line); border-radius:8px;}
+  .pg-ctrl input[type=range]{flex:1; min-width:150px; accent-color:var(--blue);}
+  .pg-btn{background:var(--blue); color:#fff; border:none; border-radius:8px; padding:8px 18px; font-size:14px; cursor:pointer; font-family:inherit;}
+  .pg-btn:hover{background:var(--navy);}
+  .pg-btn.ghost{background:#fff; color:var(--blue); border:1px solid var(--blue);}
+  .pg-legend{font-size:13px; color:var(--muted); display:flex; gap:16px; flex-wrap:wrap; margin-top:6px;}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:13px;}
+  @media (max-width:1100px){
+    aside{width:236px; min-width:236px;}
+    aside nav a{font-size:13.5px; padding:8px 18px;}
+  }
+  @media (max-width:860px){
+    .layout{flex-direction:column;}
+    aside{width:100%; min-width:0; height:auto; position:static; padding:14px 0 6px;}
+    aside nav{display:flex; flex-wrap:wrap; gap:2px; padding:0 12px;}
+    aside nav a{border-left:none; border-radius:8px; padding:7px 12px; font-size:13px;}
+    aside nav .grp{width:100%; padding:10px 10px 4px;}
+    main{padding:28px 18px 70px;}
+    table{display:block; overflow-x:auto;}
+    .fsplit > div{min-width:0;}
+  }
+  svg text{paint-order:stroke; stroke:#fff; stroke-width:3px; stroke-linejoin:round;}
+
+  /* ---------- 列印 / 存 PDF ---------- */
+  @media print{
+    *{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    @page{margin:14mm 12mm;}
+    body{background:#fff; font-size:10.8pt; line-height:1.55;}
+    .topbar{position:static; box-shadow:none; border-bottom:2px solid var(--navy); padding:6px 0 10px;}
+    .topbar .tb-topic{display:none;}
+    aside{display:none !important;}
+    .layout{display:block;}
+    main{padding:0; max-width:none;}
+    .unit{display:block !important; max-width:none !important; margin:0 0 6mm; animation:none !important; page-break-before:always;}
+    #u0{page-break-before:avoid;}
+    h1,h2,h3{break-after:avoid;}
+    p,li{orphans:3; widows:3;}
+    .card,.note,.key,.warn,.quiz,.calc,.pred,.dc,.formula,.refline,table,tr,img,svg{break-inside:avoid;}
+    /* 隱藏紙上無用的互動控制，保留題目與選項 */
+    button,.conf,.pg-ctrl,.preveal,.quiz .fb,.calib,#calibPanel,.no-print{display:none !important;}
+    a{color:#1a3a63; text-decoration:underline; word-break:break-all;}
+    .tier2wrap{display:block !important;}   /* 列印時顯示完整第二層理由 */
+    svg{max-width:150mm; height:auto;}
+    table{width:100%;}
+    footer{page-break-before:avoid; border-top:1px solid var(--line); margin-top:8mm;}
+  }
+
+.mini{width:100%;border-collapse:collapse;margin:10px 0}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mini{min-width:760px}
+.mini td,.mini th{white-space:nowrap;border:1px solid var(--line);padding:6px 8px;text-align:center;font-size:14px}
+.mini th{background:var(--lightblue);color:var(--navy)}
+.mini td.flag{background:#fdecec;color:#a33a32;font-weight:700}
+.mini td.ok{color:#337052;font-weight:700}
+.reveal-btn{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:14px;cursor:pointer;font-family:inherit}
+.reveal-btn:active{transform:scale(.97)}
+.hide{display:none}
+.calc label{display:inline-block;padding:4px 0;cursor:pointer}
+.calc input{margin-right:8px}
+td.ans3.flag{background:#fdecec;color:#a33a32;font-weight:700}
+td.ans3.ok{color:#337052;font-weight:700}
+.adv{font-size:14px;color:var(--muted)}
+
+.pt{width:100%;border-collapse:collapse;margin:10px 0}
+.pt td,.pt th{border:1px solid var(--line);padding:7px 10px;text-align:center;font-size:14.5px}
+.pt{min-width:680px}
+.pt th{background:var(--lightblue);color:var(--navy);white-space:nowrap}
+.pt td:first-child{font-weight:700}
+.pt td.hi{font-weight:700;color:var(--navy)}
+.pick{display:flex;gap:6px;justify-content:center}
+.pick button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 10px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.pick button.sel-ok{background:var(--palegreen);border-color:var(--green);color:var(--green);font-weight:700}
+.pick button.sel-bad{background:#fdecec;border-color:#c0564f;color:#8f3a34;font-weight:700}
+.pt td.fb{font-size:13.5px;text-align:left;min-width:220px}
+.pt td.fb.ok{color:var(--green)} .pt td.fb.bad{color:#8f3a34}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+code.k{background:var(--lightblue);color:var(--navy);padding:1px 6px;border-radius:4px;font-size:13.5px}
+.mt{width:100%;border-collapse:collapse;margin:10px 0}
+.mt td,.mt th{border:1px solid var(--line);padding:6px 10px;text-align:center;font-size:14.5px}
+.mt th{background:var(--lightblue);color:var(--navy)}
+.mt tr.hg td{background:#EAF4EE}
+.mt tr.lg td{background:#FBF2E1}
+.calcbox{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:0 10px 10px 0;padding:12px 18px;margin:12px 0;font-size:15px;line-height:1.9}
+.zh{color:#7A2033;font-weight:700}
+.glos td:first-child{white-space:nowrap}
+
+.prompt pre{white-space:pre-wrap;word-break:break-word;padding-top:40px}
+.round{border:1px solid var(--line);border-radius:12px;margin:22px 0;background:#fff;overflow:hidden}
+.round .rhead{background:var(--navy);color:#fff;padding:10px 18px;font-weight:700;font-size:15px}
+.round .rbody{padding:14px 20px 18px}
+.ansbtn{background:#fff;color:var(--blue);border:1px solid var(--blue);border-radius:8px;padding:7px 18px;font-size:14px;cursor:pointer;font-family:inherit}
+.ansbtn:hover{background:var(--paleblue)}
+.ansbtn[aria-expanded=true]{background:var(--blue);color:#fff}
+.ans{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.ans.show{display:block}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fff;cursor:pointer;font-size:15px}
+.chk input{margin-top:7px}
+.chk label.done{background:var(--palegreen);border-color:var(--green)}
+.num{font-weight:700;color:var(--navy)}
+td.lo{background:#fdecec !important;color:#8f3a34;font-weight:700}
+.calcbox .mut{color:var(--muted);font-size:13.5px}
+footer.site{max-width:1020px;margin:60px auto 0}
+h2[id],tr[id]{scroll-margin-top:84px}
+tr[id]:target td{background:var(--paleblue)}
+p.terms{font-size:13.5px;color:var(--muted);background:#fafbfd;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0 16px}
+p.terms .lb2{font-weight:700;color:var(--navy);margin-right:8px}
+.dtree,.chart{margin:16px auto 8px;max-width:560px}
+.chart{max-width:520px}
+.dtree svg,.chart svg{width:100%;height:auto;display:block}
+.dtree figcaption,.chart figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+.mut{color:var(--muted);font-size:12.5px;font-weight:400}
+table.wide{min-width:640px}
+tr.grp td{text-align:left !important;background:var(--paleblue) !important;color:var(--navy);font-weight:700;font-size:13.5px;padding:6px 12px}
+.stepcard{border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:0 10px 10px 0;margin:22px 0;background:#fff}
+.stepcard .sh{background:var(--lightblue);color:var(--navy);font-weight:700;padding:9px 18px;font-size:15px}
+.stepcard .sr{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--line)}
+.stepcard .sk{padding:10px 14px 10px 18px;font-weight:700;color:var(--blue);font-size:14.5px;background:#fafbfd}
+.stepcard .sv{padding:10px 18px 4px 4px;font-size:15px}
+.stepcard .sv ul{margin:0 0 6px 20px}
+.stepcard .sv li{margin-bottom:4px}
+pre.tree{white-space:pre;overflow-x:auto;padding-top:18px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 22px}
+.modes .m{border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px 16px;font-size:14.5px}
+.modes .m b{display:block;color:var(--navy);font-size:15.5px;margin-bottom:4px}
+@media (max-width:860px){.round .rbody{padding:12px 14px 16px}
+  .stepcard .sr{grid-template-columns:1fr}.stepcard .sk{padding:8px 14px 2px;background:#fff}.stepcard .sv{padding:2px 14px 4px}
+  .modes{grid-template-columns:1fr}}
+@media print{.ans{display:block !important}}
+
+/* scrollhint-v1 */
+.sxw{position:relative}
+.sxw::before,.sxw::after{content:"";position:absolute;top:0;bottom:0;width:28px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:2}
+.sxw::before{left:0;background:linear-gradient(to right,rgba(31,42,60,.24),rgba(31,42,60,0))}
+.sxw::after{right:0;background:linear-gradient(to left,rgba(31,42,60,.24),rgba(31,42,60,0))}
+.sxw.sx-l::before,.sxw.sx-r::after{opacity:1}
+.sxhint{display:none;font-size:13px;color:#7a8394;text-align:center;margin:4px 0 2px;line-height:1.5}
+.sxw.sx-over+.sxhint{display:block}
+.refline a{overflow-wrap:anywhere}   /* 參考文獻的長網址在窄螢幕換行，避免頁面橫向溢出 */
+@media print{.sxhint{display:none!important}.sxw::before,.sxw::after{display:none}}
+
+.fig{margin:14px 0 18px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px 10px}
+.fig .ft{font-weight:700;color:var(--navy);font-size:15.5px;margin:2px 0 8px;line-height:1.5}
+.fig .fn{color:var(--muted);font-size:13px;margin:6px 0 0;line-height:1.6}
+.fig .scrollx{margin:0}
+svg.chart{display:block;max-width:100%;height:auto;min-width:640px;margin:0 auto}
+svg.chart text{stroke:none}
+.fig.bad{border-color:#d9b9b3;background:#fdf8f7}.fig.good{border-color:#b9d3c4}
+.tagb{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 12px;margin-right:8px;vertical-align:1px}
+.tagb.b{background:#f3e3e4;color:#7A2033}.tagb.g{background:var(--palegreen);color:var(--green)}.tagb.x{background:var(--paleamber);color:var(--amber)}
+.qcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+.qcard{border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:0 8px 8px 0;background:#fff;padding:9px 14px;font-size:14.5px;line-height:1.7}
+.qcard .tg{display:inline-block;font-size:12px;color:var(--blue);background:var(--lightblue);border-radius:999px;padding:0 10px;margin-bottom:3px;font-weight:700}
+.sumbox{border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:0 0 10px 10px;background:#fff;padding:14px 20px 8px;margin:14px 0;font-size:15px;line-height:1.85}
+.sumbox h4{margin:10px 0 2px;color:var(--navy);font-size:15px}.sumbox ol,.sumbox ul{margin:2px 0 8px 22px}
+.advtag{display:inline-block;background:var(--paleamber);color:var(--amber);border:1px solid #e3d2a6;border-radius:999px;font-size:13px;font-weight:700;padding:1px 12px;margin-left:8px;vertical-align:3px}
+.dash{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;margin:16px 0}
+.dash .dbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:8px 12px;background:var(--paleblue);border-radius:8px;font-size:14.5px}
+.dash select,.dash input[type=search]{font:inherit;font-size:14.5px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;max-width:100%}
+.dash .nbox{margin-left:auto;font-weight:700;color:var(--navy)}
+.dash .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.dash .pane{border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.dash .pane h4{margin:0 0 6px;font-size:14.5px;color:var(--navy)}
+.dash .row{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;font-size:13.5px;margin:7px 0}
+.dash .track{position:relative;height:16px;background:#f1f3f6;border-radius:4px}
+.dash .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:#AEB6C2}
+.dash .fill.low{background:#8E2B3C}
+.dash .bm{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed #1C2F52}
+.dash .stack{display:flex;height:22px;border-radius:4px;overflow:hidden;gap:2px;background:#fff}
+.dash .stack span{display:block;height:100%}
+.dash .lg{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.7}
+.dash .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.dash .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 12px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.dash .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (max-width:860px){.dash .grid{grid-template-columns:1fr}.dash .nbox{margin-left:0}svg.chart{min-width:600px}}
+
+.agenda{display:flex;gap:3px;margin:12px 0 4px;border-radius:8px;overflow:hidden;font-size:13.5px}
+.agenda div{padding:8px 8px;color:#fff;background:#5B6B86;line-height:1.45;min-width:0}
+.agenda div b{display:block;font-size:12.5px;opacity:.9}
+.agenda div.hot{background:var(--navy)}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.say>div{border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:15px;line-height:1.8;min-width:0}
+.say .ok{border-top:4px solid #2E6B4F;background:#f7fbf8}.say .no{border-top:4px solid #8E2B3C;background:#fdf8f7}
+.say .h{font-weight:700;margin-bottom:4px}
+.scn{border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:0 10px 10px 0;background:#fff;padding:12px 18px;margin:14px 0}
+.scn .h{font-weight:700;color:var(--navy);margin-bottom:4px}
+.scn .ansbox{display:none;margin-top:10px;padding:10px 14px;background:var(--paleblue);border-radius:8px;line-height:1.8}
+.scn .ansbox.show{display:block}
+.scn button{font:inherit;font-size:14px;margin-top:6px;padding:3px 14px;border:1px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);cursor:pointer}
+.case{border:1px solid #e3d2a6;border-left:6px solid #B7791F;border-radius:0 10px 10px 0;background:#fffaf0;margin:14px 0 18px;padding:0}
+.case .ch{padding:8px 16px;font-weight:700;color:#7a4f10;border-bottom:1px dashed #e3d2a6;font-size:15px}
+.case .ctag{display:inline-block;background:#B7791F;color:#fff;border-radius:999px;font-size:12.5px;padding:1px 12px;margin-right:10px;vertical-align:1px}
+.case .cb{padding:10px 16px 12px;font-size:15px;line-height:1.85}
+.case .cb h4{margin:6px 0 4px;color:var(--navy)}
+.case table{background:#fff}
+.basis{border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:0 10px 10px 0;background:#f7f9fc;margin:12px 0 16px;padding:8px 16px 6px;font-size:14.5px;line-height:1.75}
+.basis .bh{font-weight:700;color:var(--navy);margin-bottom:2px}
+.basis ul{margin:2px 0 4px 0;padding:0;list-style:none}.basis li{margin:4px 0;padding-left:0}
+.bt{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 10px;margin-right:8px;vertical-align:1px;white-space:nowrap}
+.bt.t1{background:#e4ebf7;color:#1d3f7a}.bt.t2{background:#e6f2ec;color:#2E6B4F}.bt.t3{background:#f3e9f7;color:#6a2f80}.bt.t4{background:#f1efe8;color:#5d5641}
+.ysw{display:grid;grid-template-columns:1fr 34px 1.25fr;gap:10px 6px;align-items:stretch;margin:12px 0}
+.ysw .hd{font-weight:700;color:var(--navy);font-size:14.5px;padding:0 4px}
+.ysw .said{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:9px 14px;font-size:14.5px;line-height:1.7}
+.ysw .arr{display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:22px;font-weight:700}
+.ysw .did{background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:0 10px 10px 0;padding:8px 14px;font-size:14.5px;line-height:1.7}
+.ysw .st{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 10px;margin-bottom:3px;color:#fff}
+.st.go{background:#2E6B4F}.st.plan{background:#1d3f7a}.st.no{background:#8E2B3C}
+.tl{display:flex;gap:0;margin:14px 0 8px;overflow-x:auto;padding-bottom:4px}
+.tl .ev{flex:1 0 128px;position:relative;padding:30px 8px 4px;font-size:13.5px;line-height:1.55;border-top:4px solid var(--navy)}
+.tl .ev:before{content:"";position:absolute;top:-10px;left:8px;width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--navy)}
+.tl .ev b{display:block;color:var(--navy);font-size:13px}
+.tl .ev .who{display:inline-block;margin-top:3px;font-size:12px;background:var(--paleblue);border-radius:999px;padding:0 8px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.cmp>div{border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:14.5px;line-height:1.8;min-width:0}
+.cmp .bad{border-top:4px solid #8E2B3C;background:#fdf8f7}.cmp .good{border-top:4px solid #2E6B4F;background:#f7fbf8}
+.cmp .h{font-weight:700;margin-bottom:4px}
+@media (max-width:860px){.ysw{grid-template-columns:1fr}.ysw .arr{transform:rotate(90deg);height:22px}.ysw .hd.h2{display:none}.cmp{grid-template-columns:1fr}}
+.chk label{display:block;padding:5px 8px;border-radius:6px;cursor:pointer;line-height:1.7}
+.chk label.done{background:var(--palegreen)}
+@media (max-width:860px){.say{grid-template-columns:1fr}.agenda{flex-direction:column}.agenda div{flex:none!important}}
+@media print{.scn .ansbox{display:block}.scn button{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <div class="tb-course">員工意向調查<span class="tb-en">Survey of Employees&#8217; Opinion</span></div>
+    <div class="tb-inst">國立中山大學人力資源管理研究所．授課教師：王豫萱 教授</div>
+  </div>
+  <div class="tb-right">
+    <div class="tb-topic">Topic 12：資料到行動落差</div>
+    <a href="../../index.html" class="top-nav-btn nav-btn-home" target="_blank" rel="noopener">⌂ 返回課程首頁</a>
+  </div>
+</header>
+<div class="layout">
+<aside>
+  <div class="brand">
+    <div class="t1">Topic 12<br>資料到行動落差</div>
+    <div class="t2">主管培力與內部溝通<br>本主題教學單元導覽</div>
+  </div>
+  <nav id="nav">
+    <a data-u="u0" class="active">本主題首頁</a>
+    <div class="grp">主管回饋會議</div>
+    <a data-u="u1">單元一：調查回饋的研究依據</a>
+    <a data-u="u2">單元二：主管培力與工具包</a>
+    <a data-u="u3">單元三：部門回饋會議</a>
+    <a data-u="u4">單元四：溝通計畫與追蹤</a>
+    <a data-u="u5">單元五：情境演練</a>
+    <div class="grp">追蹤問卷</div>
+    <a data-u="u6">單元六：用 Google Apps Script 建立自動化追蹤問卷</a>
+    <div class="grp">延伸</div>
+    <a data-u="u7">單元七：參考文獻與名詞對照</a>
+  </nav>
+</aside>
+<main>
+
+<!-- ==================== U0 首頁 ==================== -->
+<section class="unit active" id="u0">
+  <h1>資料到行動落差：主管培力與內部溝通</h1>
+  <div class="subtitle">員工意向調查課程．Topic 12．Week 14（2026/12/11，線上影片）．適用對象：人管所碩士班</div>
+  <p>Topic 01 與 02 提過，許多調查做完之後，員工看不到任何改變（<a href="../../Slides/Topic01-02_課堂投影片.html" target="_blank" rel="noopener">Topic 01–02 投影片</a>）。Topic 11 練習的是向高階主管提出行動方案；方案通過之後，執行要靠各部門的主管。本主題處理後半段：調查之後為什麼常常沒有行動、公司如何培力主管並提供工具包、主管怎麼在部門裡帶回饋會議、向 CEO 提出的溝通計畫與向全體員工的公開溝通，最後用 Google Apps Script 建立自動化追蹤問卷。</p>
+  <h2>一般原則與個案示範</h2>
+  <div class="scrollx"><table class="mt">
+    <tr><th style="width:22%">內容</th><th>寫在哪裡</th><th style="width:36%">用途</th></tr>
+    <tr><td>一般原則</td><td style="text-align:left">各小節的正文。角色用通稱：人資、單位主管、上一層主管；例句中的〔構面〕〔日期〕代表要換成自己單位的內容</td><td style="text-align:left">適用於任何組織；期末專題與實務直接套用</td></tr>
+    <tr><td>個案示範</td><td style="text-align:left">標示「個案示範」的框，接在它示範的原則後面</td><td style="text-align:left">以一家虛構公司說明原則套用後的樣子；數字與內容只屬於這個個案</td></tr>
+  </table></div>
+  <div class="case"><div class="ch"><span class="ctag">個案示範</span>北辰科技研發部（虛構）｜個案的背景</div><div class="cb"><p style="margin:0">北辰科技為虛構的公司，全公司 1,240 人填答年度員工調查。研發部 64 人，分為韌體課、硬體課與測試課，由一位經理與三位課長管理。研發部的工作自主平均 3.42，比全公司的 3.89 低 0.47，是研發部與全公司差距最大的構面。除了這組數字，個案中其餘構面的平均、開放題則數、行動與公告內容都是示意，不是真實組織的調查結果。</p></div></div>
+  <div class="key"><span class="lb">這週怎麼用</span>
+    <ol style="margin:4px 0 6px 22px">
+      <li><b>看影片</b>：依序觀看 YouTube 上的 Topic 12 影片（連結在課程首頁 Week 14）</li>
+      <li><b>讀網站</b>：<a href="#u1" onclick="goUnit('u1');return false;">單元一</a>至<a href="#u4" onclick="goUnit('u4');return false;">單元四</a>，每單元最後有一題自我檢測</li>
+      <li><b>演練</b>：<a href="#u5" onclick="goUnit('u5');return false;">單元五 情境演練</a>，先寫下自己的回應，再看建議的回應</li>
+      <li><b>動手做</b>：<a href="#u6" onclick="goUnit('u6');return false;">單元六</a>用 ChatGPT、Claude 或 Gemini 產生程式，在自己的 Google 帳號建立自動化追蹤問卷</li>
+      <li><b>期末專題</b>：初版 2026/12/17 23:59 截止；行動方案可以加入回饋會議與追蹤問卷的時程</li>
+    </ol></div>
+  <h2>本主題單元</h2>
+  <div class="scrollx"><table>
+    <tr><th style="width:34%">單元</th><th>學習目標</th></tr>
+    <tr><td><a href="#u1" onclick="goUnit('u1');return false;">一、調查回饋的研究依據</a></td><td><a href="#g-1">調查回饋</a>與<a href="#g-3">連鎖會議</a>；Bowers (1973) 的比較與<a href="#g-5">資料發回</a>；Church et al. (2012) 的分享與行動；<a href="#g-9">主管開放性</a>、<a href="#g-7">建言</a>與<a href="#g-8">組織沉默</a>；缺乏後續行動的常見原因</td></tr>
+    <tr><td><a href="#u2" onclick="goUnit('u2');return false;">二、主管培力與工具包</a></td><td><a href="#g-14">主管工具包</a>的內容：<a href="#g-15">單位報告</a>、會議投影片範本、引導腳本、<a href="#g-20">行動計畫表</a>、時程表；主管的事前演練；<a href="#g-11">心理培力</a>的四個面向</td></tr>
+    <tr><td><a href="#u3" onclick="goUnit('u3');return false;">三、部門回饋會議</a></td><td>會議的層級安排；60 分鐘的議程；開場與保密規則；<a href="#g-18">1-2-4-All</a>；提問的寫法；<a href="#g-19">控制範圍</a>與往上回報</td></tr>
+    <tr><td><a href="#u4" onclick="goUnit('u4');return false;">四、給 CEO 的溝通計畫與全員溝通</a></td><td><a href="#g-13">溝通計畫</a>、請 CEO 做的決定與全員信；<a href="#g-21">兩欄公告</a>（You Said / We Did）、部門書面摘要、未採納意見的回應；季度回報與<a href="#g-24">追蹤問卷</a></td></tr>
+    <tr><td><a href="#u5" onclick="goUnit('u5');return false;">五、情境演練</a></td><td>以個案練習回饋會議中常見的狀況</td></tr>
+    <tr><td><a href="#u6" onclick="goUnit('u6');return false;">六、用 Google Apps Script 建立自動化追蹤問卷</a></td><td>追蹤問卷的題目設計；用聊天 AI 產生程式、在 script.google.com 執行、檢查表單設定</td></tr>
+    <tr><td><a href="#u7" onclick="goUnit('u7');return false;">七、參考文獻與名詞對照</a></td><td>本主題引用來源與中英名詞</td></tr>
+  </table></div>
+  <p>單元依主題排列；實際進行的先後如下，時間點與單元四的溝通計畫時間軸（<a href="#s4-1">4.1</a>）相同：</p>
+  <div class="flow">
+    <div class="fbox q">人資完成全公司報告與各單位報告，尚未對員工公布</div><div class="farrow">↓</div>
+    <div class="fbox">公布前兩週：人資把行動企劃與溝通計畫提給 CEO，CEO 做決定並核可（單元四）</div><div class="farrow">↓</div>
+    <div class="fbox">公布前一週：人資把主管工具包交給各單位主管，安排說明會、事前演練與授權（單元二）</div><div class="farrow">↓</div>
+    <div class="fbox">公布當週：CEO 發全員信（單元四）</div><div class="farrow">↓</div>
+    <div class="fbox">公布後四週內：上一層主管先和單位主管開會，單位主管再召開小組會議，決定一到兩項行動，會後發部門書面摘要（單元三、單元四）</div><div class="farrow">↓</div>
+    <div class="fbox">公布後兩個月：全公司的兩欄公告（You Said / We Did）；之後每季回報進度（單元四）</div><div class="farrow">↓</div>
+    <div class="fbox leaf">三到六個月後發追蹤問卷，確認員工是否看到改變（單元六）</div>
+  </div>
+  <h2>與前幾週的關係</h2>
+  <div class="scrollx"><table class="mt">
+    <tr><th style="width:38%">已經學過</th><th style="width:16%">週次</th><th>本主題的用法</th></tr>
+    <tr><td style="text-align:left">資料到行動落差；年度普查與脈動調查</td><td>Topic 01–02</td><td style="text-align:left">本主題處理落差的後半段；追蹤問卷屬於脈動調查</td></tr>
+    <tr><td style="text-align:left">匿名與保密；心理安全感；匿名門檻</td><td>Topic 04</td><td style="text-align:left">單位報告的出報層級；會議的保密規則</td></tr>
+    <tr><td style="text-align:left">給高階主管的簡報：故事線、執行摘要、請求的決定</td><td>Topic 11</td><td style="text-align:left">給 CEO 的行動企劃沿用同樣的寫法；本主題只處理請 CEO 做的決定與溝通計畫</td></tr>
+    <tr><td style="text-align:left">行動方案的欄位；SMART；讀者的防衛反應</td><td>Topic 11</td><td style="text-align:left">行動計畫表沿用同一組欄位；主管聽到負面結果時的反應</td></tr>
+  </table></div>
+  <p>已經學過的內容本主題不重講，需要時請回到<a href="../Topic04_抽樣與資料品質/Topic04_抽樣匿名與信任_課程網站.html" target="_blank" rel="noopener">Topic 04 網站</a>與<a href="../../Slides/Topic11_課堂投影片.html" target="_blank" rel="noopener">Topic 11 投影片</a>。</p>
+  <div class="note"><span class="lb">使用說明</span>左側導覽列可切換單元（手機版在頁面上方）。單元一至四與單元六的最後附兩階段自我檢測：先選答案並標示信心，答對後再確認理由。下方的作答校準面板只記錄每題第一次作答；重新整理頁面會清空紀錄。</div>
+  <h2 class="no-print">作答校準面板</h2>
+  <div class="card no-print">
+    <p>高信心但答錯的題目，表示該單元的理解與自我評估有落差；低信心但答對，表示理解比自我評估穩固。</p>
+    <table>
+      <tr><th style="width:28%">作答信心</th><th>答案與理由皆正確</th><th>答案對但理由錯</th><th>答案錯誤</th></tr>
+      <tr><td>高</td><td id="cal-h-2">0</td><td id="cal-h-1">0</td><td id="cal-h-0">0</td></tr>
+      <tr><td>中</td><td id="cal-m-2">0</td><td id="cal-m-1">0</td><td id="cal-m-0">0</td></tr>
+      <tr><td>低</td><td id="cal-l-2">0</td><td id="cal-l-1">0</td><td id="cal-l-0">0</td></tr>
+    </table>
+    <p id="calNote" style="margin-bottom:0; color:var(--muted); font-size:14px;">尚未作答任何檢測題。</p>
+  </div>
+</section>
+
+<!-- ==================== U1 研究依據 ==================== -->
+<section class="unit" id="u1">
+  <h1>單元一：調查回饋的研究依據</h1>
+  <div class="subtitle">調查回饋與連鎖會議；資料發回與調查回饋的比較；分享結果與採取行動；有後續行動與沒有後續行動的比較；主管開放性與組織沉默；缺乏後續行動的常見原因．主要依據：Mann (1957)；Bowers (1973)；Church et al. (2012)；Björklund et al. (2007)；Huebner &amp; Zacher (2021, 2022)；Detert &amp; Burris (2007)；Morrison &amp; Milliken (2000)</div>
+  <p>本單元為研究依據與一般原則，不使用個案。</p>
+  <h2 id="s1-1">1.1 調查回饋</h2>
+  <p><a href="#g-1">調查回饋</a>（survey feedback）是把調查結果交回給填答的工作單位，由主管與成員一起討論結果、決定行動。討論的基本單位是<a href="#g-2">家庭小組</a>（family group），也就是一位主管與其直屬部屬。調查回饋是<a href="#g-4">組織發展</a>（organization development，OD）最早使用的方法之一。</p>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-1">調查回饋</a>：把調查結果交回給填答的工作單位，由主管與成員一起討論結果、決定行動的做法；<a href="#g-2">家庭小組</a>：一位主管與其直屬部屬組成的工作單位；調查回饋會議的基本單位；<a href="#g-4">組織發展</a>：以行為科學的方法，有計畫地改善組織運作的做法。</p>
+  <h2 id="s1-2">1.2 Mann (1957)：逐層發回的連鎖會議</h2>
+  <p>Mann (1957) 在一家公司的研究中，把調查結果由上而下逐層發回。高階主管先和直屬的經理討論；經理再和自己的部屬討論，依此往下。上一層會議中的部屬，在下一層會議擔任主管，各層會議因此相互銜接，稱為<a href="#g-3">連鎖會議</a>（interlocking conferences）。有召開討論會議的單位，員工態度的正向改變比沒有召開的單位多。</p>
+  <p>連鎖會議讓每一層主管在帶自己的會議之前，已經先以部屬的身分參加過一次，知道會議怎麼進行、上一層決定了什麼。單元三的會議安排沿用這個做法（<a href="#s3-1">3.1</a>）。</p>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-3">連鎖會議</a>：結果由上而下逐層發回：上一層的部屬，在下一層會議擔任主管。</p>
+  <h2 id="s1-3">1.3 Bowers (1973)：調查回饋與其他方法的比較</h2>
+  <p>研究設計：美國密西根大學的跨公司長期研究（Michigan Inter-Company Longitudinal Study，ICL）在 23 家組織、超過 14,000 位員工中，用同一份組織調查問卷（Survey of Organizations）施測兩次。兩次施測之間，各組織的單位接受了不同的處理。Bowers (1973) 依處理的種類分組，比較各組從前測到後測的變化，看哪一種處理伴隨組織運作的改善。</p>
+  <p>比較的組別：</p>
+  <div class="scrollx"><table class="mt">
+    <tr><th style="width:17%">組別</th><th style="width:11%">性質</th><th>兩次施測之間做了什麼</th><th style="width:28%">前後測的變化</th></tr>
+    <tr><td style="text-align:left">調查回饋</td><td>實驗處理</td><td style="text-align:left">把調查結果交回單位，主管與成員一起討論、規劃行動</td><td style="text-align:left">多數指標顯著改善；組織氣候的指標中，唯一明顯改善的處理</td></tr>
+    <tr><td style="text-align:left">人際歷程諮詢</td><td>實驗處理</td><td style="text-align:left">顧問協助團體處理成員之間的互動與關係</td><td style="text-align:left">多數指標改善</td></tr>
+    <tr><td style="text-align:left">任務歷程諮詢</td><td>實驗處理</td><td style="text-align:left">顧問協助團體處理工作本身的流程與問題</td><td style="text-align:left">幾乎沒有變化</td></tr>
+    <tr><td style="text-align:left">實驗室訓練</td><td>實驗處理</td><td style="text-align:left">成員參加以人際互動為主的訓練團體</td><td style="text-align:left">下降</td></tr>
+    <tr><td style="text-align:left"><a href="#g-5">資料發回</a></td><td>對照處理</td><td style="text-align:left">只把結果交給單位，不安排討論與行動規劃</td><td style="text-align:left">作為對照，用來和調查回饋比較</td></tr>
+    <tr><td style="text-align:left">未處理</td><td>對照處理</td><td style="text-align:left">兩次施測之間沒有任何處理</td><td style="text-align:left">下降</td></tr>
+  </table></div>
+  <ul>
+    <li>調查回饋與資料發回都把結果交給單位，差別只在有沒有討論與行動規劃。</li>
+    <li>組織原本的氣候會影響各處理的效果。</li>
+    <li>這是對既有前後測資料的比較，處理不是隨機分派，結果屬於伴隨的改善，不能直接當成因果。</li>
+  </ul>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-5">資料發回</a>：只把調查結果交給單位，不安排討論；Bowers (1973) 的對照處理。</p>
+  <h2 id="s1-4">1.4 Church et al. (2012)：分享結果與採取行動</h2>
+  <p>Church et al. (2012) 分析一家跨國消費品公司 11 年的調查資料。每一年的問卷都請員工回答：主管是否和自己分享了上一次的調查結果、是否依結果採取了行動；研究者再依員工的回答分組，比較各組的態度。</p>
+  <ul>
+    <li>回答主管分享了結果、也採取了行動的員工，對公司與工作的態度最正向。</li>
+    <li>研究者也整理員工的開放題意見，了解調查之後沒有行動的原因。</li>
+  </ul>
+  <p>這項研究依員工自己的感受分組，屬於相關的證據：態度較正向的員工，也可能比較容易注意到主管的行動。研究的結果與 Bowers (1973) 一致：結果要經過分享、討論與行動，員工才看得到調查的作用。</p>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-6">行動規劃</a>：依調查結果選定要改善的項目，並寫出做法、負責人與時程。</p>
+  <h2 id="s1-5">1.5 有後續行動與沒有後續行動的比較</h2>
+  <p>調查之後有沒有討論與行動計畫，對後續的結果有沒有差別，下列研究直接做了比較。各研究的設計與限制一併列出。</p>
+  <div class="scrollx"><table class="mt">
+    <tr><th style="width:19%">研究</th><th style="width:27%">比較的對象</th><th>結果</th><th style="width:15%">設計</th></tr>
+    <tr><td style="text-align:left">Bowers (1973)</td><td style="text-align:left">23 家組織；調查回饋、其他組織發展方法、只發回資料、未處理</td><td style="text-align:left">調查回饋伴隨多數指標的改善；只發回資料屬於對照處理（<a href="#s1-3">1.3</a>）</td><td style="text-align:left">準實驗，非隨機分派</td></tr>
+    <tr><td style="text-align:left">Björklund et al. (2007)</td><td style="text-align:left">1,236 位員工，追蹤三年；沒有回饋、只有回饋、回饋並擬定行動計畫</td><td style="text-align:left">回饋並擬定行動計畫的組，在領導相關因素與組織承諾上的改善較多；三組的病假沒有差異</td><td style="text-align:left">縱貫回溯研究，非隨機分派</td></tr>
+    <tr><td style="text-align:left">Huebner &amp; Zacher (2022)</td><td style="text-align:left">德國一家大型公司的 3,091 個單位；有與沒有擬定行動計畫</td><td style="text-align:left">擬定行動計畫的單位，下一次調查的分數有改善，效果量小；前一年擬過計畫的主管，隔年較可能再擬</td><td style="text-align:left">單一公司的縱貫資料</td></tr>
+    <tr><td style="text-align:left">Church &amp; Oliver (2006)，引自 Huebner &amp; Zacher (2021)</td><td style="text-align:left">員工回答調查結果有沒有被用來採取行動</td><td style="text-align:left">回答有行動的群組，整體工作滿意度較高；職場意外的發生率低 50%，因意外損失的天數少 48%</td><td style="text-align:left">相關研究</td></tr>
+    <tr><td style="text-align:left">Church et al. (2012)</td><td style="text-align:left">一家跨國公司 11 年；主管有沒有分享結果、有沒有採取行動</td><td style="text-align:left">分享結果且有行動的員工態度最正向（<a href="#s1-4">1.4</a>）</td><td style="text-align:left">相關研究</td></tr>
+    <tr><td style="text-align:left">Rogelberg et al. (2000)</td><td style="text-align:left">194 位員工；願意與拒絕填答調查的員工</td><td style="text-align:left">拒絕填答的員工較常認為組織不會依調查資料採取行動，離職意圖較高、組織承諾較低</td><td style="text-align:left">相關研究</td></tr>
+  </table></div>
+  <p>業界的資料也呈現同樣的方向。Perceptyx (2026, p. 17) 整理該公司先前的研究：在沒有固定行動規劃做法的組織中，28% 的組織敬業度有提升；在主管建立並追蹤行動計畫的組織中，這個比例為 59%；在員工表示看到回饋帶來改變的組織中，為 69%。報告也指出，只放在系統裡、沒有執行的計畫，結果和沒有計畫相同。</p>
+  <div class="fig"><div class="scrollx"><svg viewBox="0 0 640 250" style="width:100%;height:auto;max-width:640px;display:block;margin:0 auto" role="img" aria-label="長條圖：沒有固定的行動規劃做法 28%，主管建立並追蹤行動計畫 59%，員工表示看到回饋帶來的改變 69%">
+    <title>行動計畫有執行、員工看得到改變的組織，敬業度較常提升</title>
+    <text x="0" y="20" font-size="15" font-weight="700" fill="#1C2F52">行動計畫有執行、員工看得到改變的組織，敬業度較常提升</text>
+    <text x="0" y="40" font-size="12" fill="#555">各情況中，敬業度有提升的組織所占的比例；資料：Perceptyx (2026, p. 17)，報告未列樣本數</text>
+    <text x="236" y="86" text-anchor="end" font-size="13.5" fill="#333">沒有固定的行動規劃做法</text>
+    <rect x="246" y="70" width="95" height="24" fill="#b9c6da"/><text x="349" y="87" font-size="14" font-weight="700" fill="#333">28%</text>
+    <text x="236" y="136" text-anchor="end" font-size="13.5" fill="#333">主管建立並追蹤行動計畫</text>
+    <rect x="246" y="120" width="201" height="24" fill="#b9c6da"/><text x="455" y="137" font-size="14" font-weight="700" fill="#333">59%</text>
+    <text x="236" y="186" text-anchor="end" font-size="13.5" fill="#333">員工表示看到回饋帶來的改變</text>
+    <rect x="246" y="170" width="235" height="24" fill="#1C2F52"/><text x="489" y="187" font-size="14" font-weight="700" fill="#1C2F52">69%</text>
+    <line x1="246" y1="60" x2="246" y2="204" stroke="#999" stroke-width="1"/>
+    <text x="0" y="236" font-size="12" fill="#555">供應商的客戶資料，三組為不同的組織，不是前後比較，不作因果推論</text>
+  </svg></div></div>
+  <p>綜合來看，有討論與行動計畫的單位，後續的改善較多，各研究的方向一致；有報告效果量的研究，效果量偏小（Huebner &amp; Zacher, 2022），多數研究則沒有報告效果量；多數研究也沒有隨機分派，無法排除表現較好的單位本來就比較會擬定計畫。Huebner 與 Zacher (2021) 的系統性回顧也指出，多數研究發現調查後的追蹤伴隨改善，但結果並不一致，會受到主管的參與、資源與組織情境影響。</p>
+  <h2 id="s1-6">1.6 主管開放性與組織沉默</h2>
+  <p>回饋會議要有人說話，討論才會產生行動。Detert 與 Burris (2007) 發現，員工感受到主管願意聽取意見、並會認真處理時（<a href="#g-9">主管開放性</a>），向主管提出<a href="#g-7">建言</a>的頻率較高；<a href="#g-10">心理安全感</a>是其中的中介，定義見<a href="../Topic04_抽樣與資料品質/Topic04_抽樣匿名與信任_課程網站.html" target="_blank" rel="noopener">Topic 04 單元四</a>。</p>
+  <p>Morrison 與 Milliken (2000) 描述相反的情況：員工普遍認為說了沒用，或說了會有風險時，就不再提出意見，形成<a href="#g-8">組織沉默</a>。調查之後沒有任何回應，員工學到的就是說了沒用，下一次調查的回收率與作答的坦白程度都會受影響。</p>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-7">建言</a>：員工主動向主管提出改善的想法、問題或意見；<a href="#g-8">組織沉默</a>：員工普遍認為說了沒用或有風險，因而不提出意見的集體現象；<a href="#g-9">主管開放性</a>：員工感受到主管願意聽取意見，並會認真處理。</p>
+  <h2 id="s1-7">1.7 缺乏後續行動的常見原因</h2>
+  <p>資料到行動的落差出現在哪一個環節，Topic 01–02 已經介紹（<a href="../../Slides/Topic01-02_課堂投影片.html" target="_blank" rel="noopener">Topic 01–02 投影片</a>）。業界報告列出的障礙，以及本主題的對應做法如下：</p>
+  <div class="scrollx"><table class="mt">
+    <tr><th style="width:21%">原因</th><th>依據</th><th style="width:24%">本主題的對應做法</th><th style="width:11%">小節</th></tr>
+    <tr><td style="text-align:left">高階主管的支持不足</td><td style="text-align:left">傾聽方案的前五大障礙中，高階主管支持占 33%（Perceptyx, 2022, p. 16）；成熟度最低的組織中，26% 認為領導者支持不足（Perceptyx, 2026, p. 12）</td><td style="text-align:left">溝通計畫、請 CEO 做的決定與全員信</td><td><a href="#s4-1">4.1</a>、<a href="#s4-2">4.2</a></td></tr>
+    <tr><td style="text-align:left">後續行動沒有落實</td><td style="text-align:left">後續行動占 33%（Perceptyx, 2022, p. 16）；資料到行動落差隨成熟度由 19% 升到 31%（Perceptyx, 2026, p. 12）</td><td style="text-align:left">行動計畫表、季度回報</td><td><a href="#s2-4">2.4</a>、<a href="#s4-6">4.6</a></td></tr>
+    <tr><td style="text-align:left">主管的能力與技巧不足</td><td style="text-align:left">主管的能力與技巧占 21%（Perceptyx, 2022, p. 16）</td><td style="text-align:left">工具包、引導腳本與事前演練</td><td><a href="#s2-1">2.1</a>、<a href="#s2-6">2.6</a></td></tr>
+    <tr><td style="text-align:left">主管認為問題不在自己的權限內</td><td style="text-align:left">心理培力的自主面向（Spreitzer, 1995）</td><td style="text-align:left">授權與往上回報的管道</td><td><a href="#s2-7">2.7</a>、<a href="#s3-6">3.6</a></td></tr>
+    <tr><td style="text-align:left">結果送到單位時已經過了很久</td><td style="text-align:left">超過 60% 的組織在收到回饋後四週內就能開始擬定行動計畫（Perceptyx, 2022, p. 5）</td><td style="text-align:left">時程表</td><td><a href="#s2-5">2.5</a></td></tr>
+    <tr><td style="text-align:left">做了改變，員工卻不知道和調查有關</td><td style="text-align:left">員工感受不到行動，常是溝通不足的結果（Qualtrics, 2026, p. 28）</td><td style="text-align:left">兩欄公告（You Said / We Did）、部門書面摘要</td><td><a href="#s4-3">4.3</a>、<a href="#s4-4">4.4</a></td></tr>
+  </table></div>
+  <p>Perceptyx 與 Qualtrics 為調查服務的供應商，報告以其客戶與受訪組織為樣本，適合用來了解實務的狀況，不作因果推論。</p>
+  <div class="key"><span class="lb">本單元要點</span>調查回饋把結果交回給家庭小組，由主管與成員一起討論並決定行動；Mann (1957) 以連鎖會議逐層發回。Bowers (1973) 中，只發回資料屬於對照處理，調查回饋伴隨多數指標的改善。Church et al. (2012) 中，認為主管分享結果且有行動的員工態度最正向。Björklund et al. (2007) 與 Huebner &amp; Zacher (2022) 中，擬定行動計畫的組或單位改善較多，效果量偏小，且多數研究沒有隨機分派。主管願意聽、會處理，員工才會提出意見。</div>
+  <div class="quiz">
+    <div class="qhead">自我檢測 1-1</div>
+    <div class="qbody">
+      <p>某公司的調查結果出爐後，人資把各單位的報告 PDF 寄給單位主管，請主管自行閱讀，沒有安排任何會議。依本單元的研究，下列評估何者最恰當？</p>
+      <label><input type="radio" name="q1" value="a"> 報告已經發給主管，員工可以向主管索取，透明度已經足夠</label><label><input type="radio" name="q1" value="b"> 這個做法接近 Bowers (1973) 的資料發回；應安排主管與部屬一起討論結果、決定行動，並讓員工看到後續的行動</label><label><input type="radio" name="q1" value="c"> 應該把報告直接寄給全體員工，取代主管的會議</label><label><input type="radio" name="q1" value="d"> 應該等明年的調查結果出來，比較兩年的差異後再開會</label>
+      <div class="tier">第二層：選出支持答案的理由</div>
+      <label><input type="radio" name="q1r" value="a"> 主管讀完報告，部門的狀況自然會改善</label><label><input type="radio" name="q1r" value="b"> Bowers (1973) 把只發回資料列為對照處理，伴隨多數指標顯著改善的是包含討論的調查回饋；Church et al. (2012) 中，認為主管分享結果且有行動的員工態度最正向</label><label><input type="radio" name="q1r" value="c"> 寄給全體員工的報告比會議更有效率</label>
+      <div class="tier">作答信心</div>
+      <div class="conf"><label><input type="radio" name="q1c" value="低"> 低</label><label><input type="radio" name="q1c" value="中"> 中</label><label><input type="radio" name="q1c" value="高"> 高</label></div>
+      <button onclick="checkQuiz2(this,'q1','b','b','正確。結果要經過討論與行動，員工才看得到調查的作用。','相關說明見 &lt;a href=&quot;#s1-3&quot;&gt;1.3&lt;/a&gt; 與 &lt;a href=&quot;#s1-4&quot;&gt;1.4&lt;/a&gt;。','提示：Bowers (1973) 的對照組做了什麼？')">檢查答案</button>
+      <div class="fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== U2 工具包 ==================== -->
+<section class="unit" id="u2">
+  <h1>單元二：主管培力與工具包</h1>
+  <div class="subtitle">工具包的內容；單位報告與匿名門檻；會議投影片範本；引導腳本；行動計畫表；時程表；事前演練；主管培力．主要依據：Spreitzer (1995)；Conger &amp; Kanungo (1988)；本課程整理的實務做法</div>
+  <h2 id="s2-1">2.1 工具包的用途</h2>
+  <p><a href="#g-14">主管工具包</a>（manager toolkit）是人資在結果公布前交給各單位主管的一組材料。各單位的主管經驗不同，有工具包時，每位主管用相同的方式說明結果、用相同的表格記錄行動，人資也能用同一套欄位彙整全公司的行動。</p>
+  <div class="scrollx"><table class="mt">
+    <tr><th style="width:22%">材料</th><th>內容</th><th style="width:26%">小節</th></tr>
+    <tr><td>單位報告</td><td style="text-align:left">本單位各構面的平均、與全公司的差距、開放題的主題摘要</td><td><a href="#s2-2">2.2</a></td></tr>
+    <tr><td>會議投影片範本</td><td style="text-align:left">版面與用語已統一，主管只填入本單位的數字</td><td><a href="#s2-3">2.3</a></td></tr>
+    <tr><td>引導腳本</td><td style="text-align:left">開場說法、每段的提問、冷場與情緒激動時的回應</td><td><a href="#s2-3">2.3</a></td></tr>
+    <tr><td>行動計畫表</td><td style="text-align:left">問題、行動、負責人、開始日期、追蹤方式</td><td><a href="#s2-4">2.4</a></td></tr>
+    <tr><td>時程表</td><td style="text-align:left">主管說明、部門會議、書面摘要、季度回報的期限</td><td><a href="#s2-5">2.5</a></td></tr>
+  </table></div>
+  <div class="basis"><div class="bh">依據</div><ul><li><span class="bt t2">業界報告</span>各業務單位敬業度分數的差異，至少 70% 可由主管解釋（Beck &amp; Harter, 2015）。調查後的行動因此以各單位主管為主體。</li><li><span class="bt t2">業界報告</span>沒有結構化行動規劃的組織，敬業度提升的比例為 28%；讓主管建立並追蹤行動計畫的組織為 59%；員工看到行為改變時為 69%（Perceptyx, 2026, p. 17）。</li><li><span class="bt t2">業界報告</span>能持續行動的組織，給主管清楚、簡單的下一步，並讓改變被員工看見（Perceptyx, 2026, p. 16）。</li></ul></div>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-14">主管工具包</a>：人資在結果公布前交給各單位主管的一組材料，讓每位主管用相同的方式說明結果。</p>
+  <h2 id="s2-2">2.2 單位報告與匿名門檻</h2>
+  <p><a href="#g-15">單位報告</a>是一個單位自己的結果，一般包括：</p>
+  <ul>
+    <li>填答人數與全公司的人數；量表的範圍與兩端的意義。</li>
+    <li>各構面的本單位平均、全公司平均與差距，依差距排序，主管可以直接看到表現較好與待改善的構面。圖表的畫法見 Topic 10，本主題不重講。</li>
+    <li>開放題的主題與則數。報告不附原文引述，避免從內容認出填答者。</li>
+  </ul>
+  <p>出報告的層級依<a href="#g-16">匿名門檻</a>決定（本課程為 5 人）：填答人數未滿門檻的單位不單獨出報告，人數併入上一層，該單位的主管使用上一層的報告。門檻在結果公布前就寫進工具包並公告，主管不能事後要求拆分。門檻的設定與差分洩漏的防範見<a href="../Topic04_抽樣與資料品質/Topic04_抽樣匿名與信任_課程網站.html" target="_blank" rel="noopener">Topic 04 單元五</a>。</p>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-15">單位報告</a>：一個單位的調查結果，包括各構面平均、與全公司的差距、開放題的主題摘要；<a href="#g-16">匿名門檻</a>：報表的最低顯示人數；本課程為 5 人，未滿 5 人的單位不單獨出報告（Topic 04）。</p>
+  <h2 id="s2-3">2.3 會議投影片範本與引導腳本</h2>
+  <p>會議投影片範本依會議的議程（<a href="#s3-2">3.2</a>）安排內容，通常包括會議目的與保密規則、本單位的重點結果（表現較好與待改善的構面各一到兩項）、討論的提問與行動計畫表；頁數依單位的需要增減，以會議中實際會用到的頁面為主。版面、配色與用語已由人資統一，主管只填入本單位的數字，避免各單位的說明方式不同。</p>
+  <p>引導腳本寫出每一段要說的話與提問。第一次帶會議的主管，最需要的是開場的說法，以及遇到冷場、有人情緒激動或追問填答者時的回應。單元三列出各段的說法，單元五以個案練習常見的狀況。</p>
+  <h2 id="s2-4">2.4 行動計畫表</h2>
+  <p><a href="#g-20">行動計畫表</a>的欄位沿用 Topic 11 行動方案的寫法（目標設定、執行意圖與 SMART，見<a href="../../Slides/Topic11_課堂投影片.html" target="_blank" rel="noopener">Topic 11 投影片</a>）。每個單位選一到兩項行動，不求多。</p>
+  <div class="scrollx"><table class="mt">
+    <tr><th style="width:18%">欄位</th><th>寫法</th></tr>
+    <tr><td>問題</td><td style="text-align:left">會議中討論出的具體情況，寫成可以觀察的事，不寫構面名稱</td></tr>
+    <tr><td>行動</td><td style="text-align:left">誰在什麼情況下做什麼；本單位可以自行決定的事（<a href="#s3-6">3.6</a>）</td></tr>
+    <tr><td>負責人</td><td style="text-align:left">一個人的職稱，不寫「全體」</td></tr>
+    <tr><td>開始日期</td><td style="text-align:left">具體的日期</td></tr>
+    <tr><td>追蹤方式</td><td style="text-align:left">多久回報一次、看什麼數字；追蹤問卷的時間</td></tr>
+  </table></div>
+  <div class="case"><div class="ch"><span class="ctag">個案示範</span>北辰科技研發部（虛構）｜韌體課的行動計畫表</div><div class="cb"><div class="scrollx"><table class="mt">
+    <tr><th>問題</th><th>行動</th><th>負責人</th><th>開始日期</th><th>追蹤方式</th></tr>
+    <tr><td style="text-align:left">小變更也要等經理同意，平均等兩天</td><td style="text-align:left">影響範圍在同一模組內的變更，改由課長核可；每週五在課會中列出本週核可的變更</td><td>韌體課課長</td><td>2027/01/04</td><td style="text-align:left">每季在部門會議回報核可件數；2027/03 追蹤問卷</td></tr>
+  </table></div></div></div>
+  <div class="basis"><div class="bh">依據</div><ul><li><span class="bt t2">業界報告</span>能帶來改善的組織，讓每位主管聚焦一個優先領域、兩項具體行動，並排定後續的追蹤對話（Perceptyx, 2026, p. 17；Topic 01 已介紹）。</li><li><span class="bt t3">顧問指南</span>與團隊一起選定一到兩個題目共同改善（Quantum Workplace, n.d.）；選兩到三項，在接下來 12 個月處理（Earl et al., 2006）。</li><li><span class="bt t1">學理</span>回饋並擬定行動計畫的組，領導相關因素與組織承諾的改善多於只有回饋的組（Björklund et al., 2007）；見{SL('1.5')}。</li><li><span class="bt t1">學理</span>具體的目標與執行意圖提高執行的機率（目標設定理論與執行意圖，見<a href="../../Slides/Topic11_課堂投影片.html" target="_blank" rel="noopener">Topic 11 投影片</a>）。</li></ul></div>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-20">行動計畫表</a>：記錄問題、行動、負責人、開始日期與追蹤方式的表格（欄位沿用 Topic 11）。</p>
+  <h2 id="s2-5">2.5 時程表</h2>
+  <p>時程以結果公布日為基準，前五週依週次排列，之後依月份排列（圖中 ≈ 為時間軸壓縮處）。</p>
+  <div class="fig"><div class="scrollx"><svg viewBox="0 0 744 336" style="width:100%;min-width:620px;height:auto;display:block;margin:0 auto" role="img" aria-label="時程圖：結果公布前一週工具包交給主管與事前演練；公布後兩週內上一層主管與各單位主管開會；四週內各單位召開小組會議；會後一週內發書面摘要；每季回報進度；行動開始後三到六個月發追蹤問卷">
+    <title>調查結果公布前後的時程</title>
+    <line x1="282" y1="34" x2="282" y2="322" stroke="#8E2B3C" stroke-width="1.6"/><text x="282" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8E2B3C">結果公布</text><line x1="234" y1="56" x2="234" y2="322" stroke="#ccd3de" stroke-dasharray="3 3"/><text x="234" y="50" text-anchor="middle" font-size="12" fill="#444">前 1 週</text><line x1="378" y1="56" x2="378" y2="322" stroke="#ccd3de" stroke-dasharray="3 3"/><text x="378" y="50" text-anchor="middle" font-size="12" fill="#444">2 週</text><line x1="474" y1="56" x2="474" y2="322" stroke="#ccd3de" stroke-dasharray="3 3"/><text x="474" y="50" text-anchor="middle" font-size="12" fill="#444">4 週</text><line x1="592" y1="56" x2="592" y2="322" stroke="#ccd3de" stroke-dasharray="3 3"/><text x="592" y="50" text-anchor="middle" font-size="12" fill="#444">3 個月</text><line x1="718" y1="56" x2="718" y2="322" stroke="#ccd3de" stroke-dasharray="3 3"/><text x="718" y="50" text-anchor="middle" font-size="12" fill="#444">6 個月</text><text x="557.0" y="51" text-anchor="middle" font-size="15" fill="#999">≈</text>
+    <text x="212" y="87" text-anchor="end" font-size="13" fill="#222">工具包交給主管、事前演練</text><text x="212" y="103" text-anchor="end" font-size="11.5" fill="#666">人資</text><rect x="234" y="76" width="48" height="18" rx="4" fill="#1C2F52"/><text x="212" y="127" text-anchor="end" font-size="13" fill="#222">上一層主管與各單位主管開會</text><text x="212" y="143" text-anchor="end" font-size="11.5" fill="#666">上一層主管</text><rect x="282" y="116" width="96" height="18" rx="4" fill="#1C2F52"/><text x="212" y="167" text-anchor="end" font-size="13" fill="#222">各單位小組會議、填行動計畫表</text><text x="212" y="183" text-anchor="end" font-size="11.5" fill="#666">單位主管</text><rect x="282" y="156" width="192" height="18" rx="4" fill="#1C2F52"/><text x="212" y="207" text-anchor="end" font-size="13" fill="#222">書面摘要發給成員、計畫表交人資</text><text x="212" y="223" text-anchor="end" font-size="11.5" fill="#666">單位主管</text><rect x="330" y="196" width="192" height="18" rx="4" fill="#dbe4f1"/><text x="426.0" y="209" text-anchor="middle" font-size="11.5" fill="#1C2F52">各單位會議後一週內</text><text x="212" y="247" text-anchor="end" font-size="13" fill="#222">部門會議回報進度</text><text x="212" y="263" text-anchor="end" font-size="11.5" fill="#666">各級主管</text><circle cx="592" cy="245" r="7" fill="#5b7bb0"/><circle cx="718" cy="245" r="7" fill="#5b7bb0"/><text x="655.0" y="249" text-anchor="middle" font-size="11.5" fill="#555">每季一次</text><text x="212" y="287" text-anchor="end" font-size="13" fill="#222">發追蹤問卷（單元六）</text><text x="212" y="303" text-anchor="end" font-size="11.5" fill="#666">人資</text><rect x="592" y="276" width="126" height="18" rx="4" fill="#5b7bb0"/><text x="655.0" y="308" text-anchor="middle" font-size="11" fill="#555">行動開始後 3–6 個月</text>
+  </svg></div></div>
+  <div class="basis"><div class="bh">依據</div><ul><li><span class="bt t2">業界報告</span>超過 60% 的組織在收到回饋後四週內就能開始擬定行動計畫；早期的文獻中，大型組織常要好幾個月（Perceptyx, 2022, p. 5）。</li><li><span class="bt t3">顧問指南</span>Gallup 的範例中，主管在收到結果後一週內召集團隊討論（Earl et al., 2006）。</li><li><span class="bt t4">本課程</span>結果公布後一個月內讓員工看到行動，時程見 Topic 01–02（<a href="../../Slides/Topic01-02_課堂投影片.html" target="_blank" rel="noopener">Topic 01–02 投影片</a>）。</li></ul></div>
+  <h2 id="s2-6">2.6 主管的事前演練</h2>
+  <p>第一次帶回饋會議的主管，常見的困難是聽到負面結果時急著解釋，或追問是誰填的。這類反應屬於 Topic 11 介紹的防衛反應（見<a href="../../Slides/Topic11_課堂投影片.html" target="_blank" rel="noopener">Topic 11 投影片</a>）。人資可以在結果公布前安排演練：兩人一組，一人扮演主管，一人扮演提出質疑的成員，依引導腳本練習開場與回應，再交換角色。主管本人的結果偏低時（例如主管支持），人資的業務夥伴可以陪同出席第一次會議。</p>
+  <div class="basis"><div class="bh">依據</div><ul><li><span class="bt t1">學理</span>行為示範訓練（看示範、自己演練、得到回饋）的統合分析顯示，這類訓練對學習成效的效果最大，對實際工作行為也有正向效果（Taylor et al., 2005）。</li><li><span class="bt t3">顧問指南</span>主管對結果採取防衛的態度時，團隊不太會提出有意義的討論（Quantum Workplace, n.d.）。</li></ul></div>
+  <h2 id="s2-7">2.7 主管培力：工具包之外</h2>
+  <p>工具包提供主管說明結果的材料，主管是否真的採取行動，還取決於主管本人的感受。Conger 與 Kanungo (1988) 把培力（empowerment）定義為提高成員自我效能的過程；Spreitzer (1995) 提出<a href="#g-11">心理培力</a>（psychological empowerment）的四個面向。用在調查後的行動時，公司與人資可以提供的支持如下：</p>
+  <div class="scrollx"><table class="mt">
+    <tr><th style="width:22%">面向</th><th style="width:34%">定義（Spreitzer, 1995）</th><th>調查後的行動中，公司與人資提供的支持</th></tr>
+    <tr><td>意義<br>meaning</td><td style="text-align:left">工作的目標與個人的價值相符</td><td style="text-align:left">CEO 全員信說明調查的用途；回饋會議列入主管的工作目標（<a href="#s4-2">4.2</a>）</td></tr>
+    <tr><td>能力<br>competence</td><td style="text-align:left">相信自己有能力完成工作</td><td style="text-align:left">工具包、引導腳本與事前演練（<a href="#s2-3">2.3</a>、<a href="#s2-6">2.6</a>）</td></tr>
+    <tr><td>自主<br>self-determination</td><td style="text-align:left">可以自己決定工作的做法</td><td style="text-align:left">明確授權：本單位可以自行決定的行動，不需再層層核可（<a href="#s3-6">3.6</a>）</td></tr>
+    <tr><td>影響<br>impact</td><td style="text-align:left">相信自己的工作能影響單位的結果</td><td style="text-align:left">往上回報的事項有回覆；季度回報與追蹤問卷讓主管看到行動的結果（<a href="#s4-6">4.6</a>）</td></tr>
+  </table></div>
+  <p>只發工具包、沒有授權與回覆，主管具備說明結果的能力，卻無法決定行動；這時回饋會議容易變成只說明、不行動，接近單元一的資料發回。</p>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-11">心理培力</a>：成員感受到工作有意義、有能力完成、可以自己決定做法、做了會有影響（Spreitzer, 1995）。</p>
+  <div class="key"><span class="lb">本單元要點</span>工具包讓每位主管用相同的方式說明結果、用相同的欄位記錄行動。單位報告依差距排序，未滿匿名門檻的單位併入上一層。行動計畫表每個單位一到兩項。時程表寫出每一步的期限與負責人；主管先演練再開會。培力除了工具包，還包括授權、意義與看得到結果。</div>
+  <div class="quiz">
+    <div class="qhead">自我檢測 2-1</div>
+    <div class="qbody">
+      <p>（個案：北辰科技研發部）北辰科技研發部的測試課只有 4 人填答。課長希望拿到測試課自己的單位報告，好在小組會議中說明。下列做法何者最恰當？</p>
+      <label><input type="radio" name="q2" value="a"> 提供測試課的報告，但刪除開放題，只留構面平均</label><label><input type="radio" name="q2" value="b"> 測試課不單獨出報告，人數併入研發部的報告；課長用研發部的結果帶小組會議</label><label><input type="radio" name="q2" value="c"> 提供報告，並請課長承諾不追問是誰填的</label><label><input type="radio" name="q2" value="d"> 請測試課的成員再填一次，人數湊滿 5 人再出報告</label>
+      <div class="tier">第二層：選出支持答案的理由</div>
+      <label><input type="radio" name="q2r" value="a"> 人數未滿匿名門檻時，構面平均也可能讓個人被辨識；工具包依門檻決定出報告的層級，門檻在結果公布前就公告</label><label><input type="radio" name="q2r" value="b"> 開放題比構面平均更容易認出填答者，刪除開放題就可以出報告</label><label><input type="radio" name="q2r" value="c"> 只要主管承諾不追問，匿名就不會失效</label>
+      <div class="tier">作答信心</div>
+      <div class="conf"><label><input type="radio" name="q2c" value="低"> 低</label><label><input type="radio" name="q2c" value="中"> 中</label><label><input type="radio" name="q2c" value="高"> 高</label></div>
+      <button onclick="checkQuiz2(this,'q2','b','a','正確。未滿 5 人的單位併入上一層。','相關說明見 &lt;a href=&quot;#s2-2&quot;&gt;2.2&lt;/a&gt;；門檻的設定見 Topic 04 單元五。','提示：4 個人的平均，能看出誰給了幾分嗎？')">檢查答案</button>
+      <div class="fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== U3 部門回饋會議 ==================== -->
+<section class="unit" id="u3">
+  <h1>單元三：部門回饋會議</h1>
+  <div class="subtitle">會議的層級安排；60 分鐘的議程；開場與保密規則；結果說明；1-2-4-All；提問的寫法；控制範圍；結尾．主要依據：Mann (1957)；Lipmanowicz &amp; McCandless (2014)；Detert &amp; Burris (2007)</div>
+  <h2 id="s3-1">3.1 會議的層級安排</h2>
+  <p>單位的人數多時，全部人一起開會，多數人不會發言。依連鎖會議的做法（<a href="#s1-2">1.2</a>）：上一層主管先和各單位主管開會，說明上一層的結果，並確認哪些事項由上一層處理；各單位主管再召開自己的小組會議。小組以一位主管與其直屬部屬為單位，人數以 15 人以下為宜。以下各節為單位主管召開的小組會議。</p>
+  <div class="case"><div class="ch"><span class="ctag">個案示範</span>北辰科技研發部（虛構）｜研發部的會議安排</div><div class="cb"><p style="margin:0">研發部 64 人。經理先和三位課長開會，說明研發部的結果，並確認跨課的事項由研發部處理；三位課長再各自召開小組會議。本單元其餘的個案示範，都以韌體課的小組會議為例。</p></div></div>
+  <h2 id="s3-2">3.2 60 分鐘的議程</h2>
+  <div class="agenda" role="img" aria-label="60 分鐘議程：開場 5 分、結果說明 10 分、理解原因 20 分、決定行動 15 分、結尾 10 分">
+    <div style="flex:5"><b>5 分</b>開場</div><div style="flex:10"><b>10 分</b>結果說明</div><div class="hot" style="flex:20"><b>20 分</b>理解原因</div><div class="hot" style="flex:15"><b>15 分</b>決定行動</div><div style="flex:10"><b>10 分</b>結尾</div>
+  </div>
+  <p style="color:var(--muted);font-size:14px;margin-top:2px">寬度依時間比例；深色為討論的時間，占 35 分鐘。</p>
+  <div class="scrollx"><table class="mt">
+    <tr><th style="width:16%">段落</th><th>內容</th><th style="width:22%">小節</th></tr>
+    <tr><td>開場</td><td style="text-align:left">會議目的；保密規則：不追問誰填了什麼，討論內容不記名</td><td><a href="#s3-3">3.3</a></td></tr>
+    <tr><td>結果說明</td><td style="text-align:left">表現較好與待改善的構面各一到兩項；選定一個討論重點</td><td><a href="#s3-4">3.4</a></td></tr>
+    <tr><td>理解原因</td><td style="text-align:left">1-2-4-All；提問放在工作的情況</td><td><a href="#s3-5">3.5</a></td></tr>
+    <tr><td>決定行動</td><td style="text-align:left">選一到兩項本單位可以處理的事項，填入行動計畫表；其餘往上回報</td><td><a href="#s3-6">3.6</a></td></tr>
+    <tr><td>結尾</td><td style="text-align:left">確認負責人與回報日期；說明書面摘要的時間</td><td><a href="#s3-7">3.7</a></td></tr>
+  </table></div>
+  <div class="basis"><div class="bh">依據</div><ul><li><span class="bt t3">顧問指南</span>Quantum Workplace (n.d.) 建議的會議議程依序為：目的、結果、討論、選定、規劃、執行，並建議安排一小時。</li><li><span class="bt t3">顧問指南</span>Gallup 的做法依序為：說明目的、發放並解釋結果、逐題討論、選定項目、提出行動並完成計畫、定期追蹤（Earl et al., 2006）。</li></ul></div>
+  <h2 id="s3-3">3.3 開場與保密規則</h2>
+  <p>開場說明會議的目的與規則：會議不追問誰填了什麼；討論的內容寫進摘要時不記名；會議的目的在決定行動，不在檢討個人。主管先表明自己也是結果的一部分，成員比較容易開口（<a href="#s1-6">1.6</a>）。</p>
+  <div class="say">
+    <div class="ok"><div class="h">建議的開場</div>這次我們單位的〔構面〕比全公司低。我想先聽大家的看法，分數低的原因，可能也和我的做法有關。今天不會問誰填了什麼，摘要也不會記名。</div>
+    <div class="no"><div class="h">避免的說法</div>追問來源：「分數這麼低，是誰給的？」<br>急著反駁：「我們單位其實已經做得很好了。」<br>把責任推給填答者：「可能大家填的時候心情不好。」</div>
+  </div>
+  <div class="basis"><div class="bh">依據</div><ul><li><span class="bt t1">學理</span>員工感受到主管願意聽、會處理時，提出建言的頻率較高（Detert &amp; Burris, 2007）；心理安全感見 Topic 04。</li><li><span class="bt t3">顧問指南</span>會議要先建立互相尊重與開放對話的基本規則；行動規劃常見的失敗，是主管自行指定項目，再要員工去修正（Earl et al., 2006）。</li></ul></div>
+  <div class="case"><div class="ch"><span class="ctag">個案示範</span>北辰科技研發部（虛構）｜韌體課課長的開場</div><div class="cb"><p style="margin:0">「這次研發部的工作自主比全公司低 0.47。我想先聽大家的看法，分數低的原因，可能也和我的做法有關。今天不會問誰填了什麼，摘要也不會記名。」</p></div></div>
+  <h2 id="s3-4">3.4 結果說明</h2>
+  <p>只說重點，不逐題念分數。從單位報告中挑出表現較好與待改善的構面各一到兩項；與全公司差距最大的待改善構面，列為這次的討論重點。開放題中最常被提到的主題，可以作為討論的起點。</p>
+  <div class="case"><div class="ch"><span class="ctag">個案示範</span>北辰科技研發部（虛構）｜韌體課的結果說明</div><div class="cb"><p style="margin:0">研發部的單位報告中，表現較好的是同事合作與主管支持，待改善的是工作自主與工作負荷合理。工作自主的差距最大（−0.47），列為討論重點；開放題最常被提到的是簽核層級多，作為討論的起點。</p></div></div>
+  <h2 id="s3-5">3.5 理解原因：1-2-4-All 與提問的寫法</h2>
+  <p>理解原因的 20 分鐘用<a href="#g-18">1-2-4-All</a>進行（Lipmanowicz &amp; McCandless, 2014）：</p>
+  <ol>
+    <li>每人先自己寫下看法，1 分鐘</li>
+    <li>兩人交換想法，2 分鐘</li>
+    <li>四人整合，挑出最重要的一到兩點，4 分鐘</li>
+    <li>各組向全組分享，主管把重點寫在白板上，其餘時間討論</li>
+  </ol>
+  <p>先寫再說的順序，讓不習慣在主管面前發言的人也有意見可以分享；小組整合後再報告，意見代表小組，不代表個人。</p>
+  <div class="basis"><div class="bh">依據</div><ul><li><span class="bt t3">顧問指南</span>1-2-4-All 為 Liberating Structures 的討論方式之一，用於讓團隊中每個人都參與，並在短時間內整理出共同的想法（Lipmanowicz &amp; McCandless, 2014）。</li></ul></div>
+  <p>提問的寫法會影響回答。把焦點放在工作的情況，不放在填答的人：</p>
+  <div class="say">
+    <div class="ok"><div class="h">建議的提問</div>〔構面〕的分數，反映了哪些工作上的情況？<br>可以從最近一次遇到的具體事情講起。<br>如果可以改一件事，你會先改哪一件？</div>
+    <div class="no"><div class="h">避免的提問</div>為什麼大家給低分？<br>有沒有人可以代表大家說明一下？<br>大家同意這個分數嗎？</div>
+  </div>
+  <p>冷場的時候，請成員從一件具體的事講起，或先回到兩人一組的討論，不要點名要求發言。</p>
+  <div class="case"><div class="ch"><span class="ctag">個案示範</span>北辰科技研發部（虛構）｜韌體課的提問</div><div class="cb"><p style="margin:0">「工作自主的分數，反映了哪些工作上的情況？可以從最近一次需要等主管同意才能動手的事講起。」</p></div></div>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-18">1-2-4-All</a>：先一人思考，再兩人、四人討論，最後全組分享的討論方式；<a href="#g-17">引導</a>：會議主持人安排討論的順序與提問，讓成員表達意見並形成決定。</p>
+  <h2 id="s3-6">3.6 決定行動與控制範圍</h2>
+  <p>從討論出的原因中，挑一到兩項本單位可以自行處理的事項，填入行動計畫表（<a href="#s2-4">2.4</a>）。判斷的依據是<a href="#g-19">控制範圍</a>：</p>
+  <div class="fig"><div class="scrollx"><svg viewBox="0 0 640 300" style="width:100%;height:auto;max-width:640px;display:block;margin:0 auto" role="img" aria-label="控制範圍的同心圓：中心為本單位可以處理，中間為需要上一層處理，外圈為需要公司處理">
+    <title>控制範圍：本單位、上一層、公司</title>
+    <circle cx="160" cy="150" r="140" fill="#e9eef6" stroke="#1C2F52" stroke-width="1.5"/>
+    <circle cx="160" cy="150" r="95" fill="#c9d6ea" stroke="#1C2F52" stroke-width="1.5"/>
+    <circle cx="160" cy="150" r="50" fill="#1C2F52"/>
+    <text x="160" y="146" text-anchor="middle" font-size="14" fill="#fff" style="stroke:none" font-weight="700">本單位</text>
+    <text x="160" y="164" text-anchor="middle" font-size="12" fill="#fff" style="stroke:none">自行決定</text>
+    <text x="160" y="80" text-anchor="middle" font-size="13" fill="#1C2F52" font-weight="700">上一層</text>
+    <text x="160" y="32" text-anchor="middle" font-size="13" fill="#1C2F52" font-weight="700">公司</text>
+    <text x="330" y="100" font-size="14" fill="#1C2F52" font-weight="700">本單位可以處理</text><text x="330" y="120" font-size="13" fill="#333">→ 填入本單位的行動計畫表</text>
+    <text x="330" y="160" font-size="14" fill="#1C2F52" font-weight="700">需要上一層處理</text><text x="330" y="180" font-size="13" fill="#333">→ 單位主管帶回上一層的會議</text>
+    <text x="330" y="220" font-size="14" fill="#1C2F52" font-weight="700">需要公司處理</text><text x="330" y="240" font-size="13" fill="#333">→ 轉給人資，摘要中回應去向</text>
+  </svg></div></div>
+  <div class="scrollx"><table class="mt">
+    <tr><th style="width:24%">層級</th><th>判斷方式</th><th style="width:30%">處理方式</th></tr>
+    <tr><td>本單位可以處理</td><td style="text-align:left">單位主管有權決定，不需要其他單位配合</td><td style="text-align:left">填入本單位的行動計畫表</td></tr>
+    <tr><td>需要上一層處理</td><td style="text-align:left">涉及其他單位，或超出單位主管的核可權限</td><td style="text-align:left">單位主管帶回上一層的會議</td></tr>
+    <tr><td>需要公司處理</td><td style="text-align:left">涉及全公司的制度，例如薪酬、簽核規定</td><td style="text-align:left">轉給人資，並在摘要中回應去向（<a href="#s4-5">4.5</a>）</td></tr>
+  </table></div>
+  <div class="basis"><div class="bh">依據</div><ul><li><span class="bt t1">學理</span>可以自己決定做法，屬於心理培力的自主面向（Spreitzer, 1995）；本單位可以決定的事，由本單位決定。</li><li><span class="bt t1">學理</span>德國一家大型公司三年、每年超過 5,600 個單位的資料中，單位較能在自己範圍內處理的題目，較常被選為行動規劃的主題（Huebner &amp; Zacher, 2023）。</li><li><span class="bt t3">顧問指南</span>行動規劃要公平，並由團隊自己提出（Earl et al., 2006）。</li></ul></div>
+  <div class="case"><div class="ch"><span class="ctag">個案示範</span>北辰科技研發部（虛構）｜韌體課討論出的事項</div><div class="cb"><div class="scrollx"><table class="mt">
+    <tr><th style="width:24%">層級</th><th>事項</th></tr>
+    <tr><td>韌體課可以處理</td><td style="text-align:left">同一模組內的小變更由課長核可；課會固定討論本週的優先順序</td></tr>
+    <tr><td>需要研發部處理</td><td style="text-align:left">跨課的規格變更流程；工具採購的核可層級</td></tr>
+    <tr><td>需要公司處理</td><td style="text-align:left">研發人員的加給；全公司的簽核制度</td></tr>
+  </table></div></div></div>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-19">控制範圍</a>：本單位可以自行決定與執行的事項；超出範圍的事項往上回報。</p>
+  <h2 id="s3-7">3.7 結尾</h2>
+  <p>結尾確認每項行動的負責人與下一次回報的日期，並說明會後一週內會發書面摘要。往上回報的事項也在結尾唸一次，讓成員知道這些意見會被帶到哪裡。</p>
+  <div class="key"><span class="lb">本單元要點</span>會議依連鎖會議逐層進行；60 分鐘中 35 分鐘用於討論。開場說明保密規則，主管先表明自己也是結果的一部分。結果只說重點；1-2-4-All 讓每個人先寫再說；提問放在工作的情況。依控制範圍決定一到兩項行動，其餘往上回報。</div>
+  <div class="quiz">
+    <div class="qhead">自我檢測 3-1</div>
+    <div class="qbody">
+      <p>（個案：北辰科技研發部）研發部韌體課的小組會議進行到理解原因的階段。下列哪一個提問，最可能得到具體、可以處理的答案？</p>
+      <label><input type="radio" name="q3" value="a"> 為什麼大家在工作自主這一題給了低分？</label><label><input type="radio" name="q3" value="b"> 工作自主的分數，反映了哪些工作上的情況？可以從最近一次需要等主管同意才能動手的事講起</label><label><input type="radio" name="q3" value="c"> 工作自主的分數比全公司低 0.47，大家同意這個結果嗎？</label><label><input type="radio" name="q3" value="d"> 有沒有人可以代表大家說明一下給低分的原因？</label>
+      <div class="tier">第二層：選出支持答案的理由</div>
+      <label><input type="radio" name="q3r" value="a"> 問「為什麼給低分」會把焦點放在填答的人；問「反映了哪些情況」把焦點放在工作，並用一件具體的事開始，成員比較容易回答</label><label><input type="radio" name="q3r" value="b"> 問題越短，成員越容易回答</label><label><input type="radio" name="q3r" value="c"> 先確認大家是否同意分數，才能進入討論</label>
+      <div class="tier">作答信心</div>
+      <div class="conf"><label><input type="radio" name="q3c" value="低"> 低</label><label><input type="radio" name="q3c" value="中"> 中</label><label><input type="radio" name="q3c" value="高"> 高</label></div>
+      <button onclick="checkQuiz2(this,'q3','b','a','正確。提問把焦點放在工作情況，不放在填答的人。','相關說明見 &lt;a href=&quot;#s3-5&quot;&gt;3.5&lt;/a&gt;。','提示：哪一個問題聽起來像在找是誰給的低分？')">檢查答案</button>
+      <div class="fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== U4 溝通計畫 ==================== -->
+<section class="unit" id="u4">
+  <h1>單元四：給 CEO 的溝通計畫與全員溝通</h1>
+  <div class="subtitle">全公司的溝通計畫；請 CEO 做的決定；兩欄公告；部門書面摘要；未採納意見的回應；季度回報與追蹤問卷．主要依據：Morrison &amp; Milliken (2000)；Church et al. (2012)</div>
+  <h2 id="s4-1">4.1 全公司的溝通計畫</h2>
+  <p>調查結果要送到不同的對象，每個對象要知道的事、適合的管道與時間都不同。人資把這些安排整理成一張<a href="#g-13">溝通計畫</a>，和行動企劃一起提給 CEO。一般的安排如下：</p>
+  <div class="scrollx"><table class="mt">
+    <tr><th style="width:15%">對象</th><th>要知道的事</th><th style="width:19%">管道</th><th style="width:16%">時間</th><th style="width:11%">負責</th></tr>
+    <tr><td>CEO 與高階主管</td><td style="text-align:left">全公司的重點發現、公司層級的行動、需要 CEO 做的決定</td><td style="text-align:left">一頁行動企劃與經營會議</td><td style="text-align:left">結果公布前兩週</td><td>人資長</td></tr>
+    <tr><td>各單位主管</td><td style="text-align:left">單位報告、主管工具包、各步驟的期限</td><td style="text-align:left">工具包與主管說明會</td><td style="text-align:left">結果公布前一週</td><td>人資</td></tr>
+    <tr><td>全體員工</td><td style="text-align:left">全公司的結果摘要、CEO 的承諾、後續的時程</td><td style="text-align:left">CEO 全員信</td><td style="text-align:left">結果公布當週</td><td>CEO</td></tr>
+    <tr><td>各單位成員</td><td style="text-align:left">本單位的結果與選定的行動</td><td style="text-align:left">小組會議與書面摘要</td><td style="text-align:left">結果公布後四週內</td><td>單位主管</td></tr>
+    <tr><td>全體員工</td><td style="text-align:left">各項意見的處理結果</td><td style="text-align:left">兩欄公告（You Said / We Did，<a href="#s4-3">4.3</a>）</td><td style="text-align:left">結果公布後兩個月</td><td>人資</td></tr>
+    <tr><td>全體員工</td><td style="text-align:left">行動的進度</td><td style="text-align:left">季度更新與追蹤問卷</td><td style="text-align:left">每季</td><td>人資、各單位</td></tr>
+  </table></div>
+  <div class="tl" role="img" aria-label="溝通計畫的時間軸">
+    <div class="ev"><b>公布前兩週</b>行動企劃與溝通計畫提給 CEO<br><span class="who">人資長</span></div>
+    <div class="ev"><b>公布前一週</b>工具包、主管說明會<br><span class="who">人資</span></div>
+    <div class="ev"><b>公布當週</b>CEO 全員信<br><span class="who">CEO</span></div>
+    <div class="ev"><b>公布後四週內</b>小組會議、書面摘要<br><span class="who">單位主管</span></div>
+    <div class="ev"><b>公布後兩個月</b>兩欄公告（You Said / We Did）<br><span class="who">人資</span></div>
+    <div class="ev"><b>每季</b>進度更新；三到六個月後追蹤問卷<br><span class="who">人資、各單位</span></div>
+  </div>
+  <ul>
+    <li>CEO 與主管先於員工拿到結果：員工問起時，主管已經知道結果，也知道後續的安排。</li>
+    <li>全體員工在結果公布當週就收到摘要，不等各單位的會議；單位的細節由各單位的會議說明。</li>
+    <li>每一列都有負責人與時間；CEO 核可的對象是整張計畫，包括各對象的管道與時程。</li>
+  </ul>
+  <div class="basis"><div class="bh">依據</div><ul><li><span class="bt t2">業界報告</span>高階主管的支持是傾聽方案最常見的障礙之一，占 33%（Perceptyx, 2022, p. 16）。</li><li><span class="bt t2">業界報告</span>清楚告訴員工收到了哪些意見、採取了哪些行動，可以建立公信力，讓傾聽與行動的循環持續（Perceptyx, 2026, p. 16）。</li><li><span class="bt t2">業界報告</span>員工感受不到行動，常是溝通不足的結果；有行動時，人資與主管要明確連結員工說了什麼與領導者做了什麼（Qualtrics, 2026, p. 28）。</li></ul></div>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-13">溝通計畫</a>：列出每個對象要知道的事、管道、時間與負責人的表格。</p>
+  <h2 id="s4-2">4.2 請 CEO 做的決定與全員信</h2>
+  <p>給 CEO 的行動企劃以一頁為原則，簡報的故事線、執行摘要與請求的決定已在 Topic 11 介紹（<a href="../../Slides/Topic11_課堂投影片.html" target="_blank" rel="noopener">Topic 11 投影片</a>），本主題不重講。與回饋會議有關的，是請 CEO 做的決定：</p>
+  <ul>
+    <li>核可公司層級的行動，也就是各單位往上回報、需要公司處理的事項（<a href="#s3-6">3.6</a>）。</li>
+    <li>在結果公布當週發出全員信，說明公司看到了什麼、承諾做什麼、何時再向員工報告。</li>
+    <li>把回饋會議與行動計畫列入各級主管當年度的工作目標，並給主管開會的時間。</li>
+    <li>每季的經營會議檢視一次各單位行動的進度。</li>
+  </ul>
+  <p>全員信的寫法依<a href="#g-12">資訊正義</a>（informational justice）的準則。Colquitt (2001) 把資訊正義定義為員工對說明的感受：說明是否坦白、是否完整、理由是否合理、是否及時，以及是否針對對方的需求。對照如下：</p>
+  <div class="scrollx"><table class="mt">
+    <tr><th style="width:16%">準則</th><th>全員信的寫法</th></tr>
+    <tr><td>坦白</td><td style="text-align:left">好的與不好的結果都寫；問題出在公司的制度時，由經營團隊承認責任</td></tr>
+    <tr><td>完整</td><td style="text-align:left">寫出要做的事、負責的單位與日期，也寫出暫時不做的事</td></tr>
+    <tr><td>合理</td><td style="text-align:left">暫時不做的事，說明原因與何時再決定</td></tr>
+    <tr><td>及時</td><td style="text-align:left">結果公布當週發出，不等各單位的會議</td></tr>
+    <tr><td>針對需求</td><td style="text-align:left">引用員工在開放題中最常提到的具體情況，不只寫構面名稱</td></tr>
+  </table></div>
+  <div class="cmp">
+    <div class="bad"><div class="h">缺乏誠意的寫法</div>感謝大家參與調查。整體結果大致良好，公司會持續努力，打造更好的工作環境。<br><span style="color:var(--muted);font-size:13.5px">沒有寫出結果、沒有承認問題、沒有行動與日期，員工無從判斷意見有沒有被讀到。</span></div>
+    <div class="good"><div class="h">符合準則的寫法</div>寫出做得好與需要改的項目、員工提到的具體情況、經營團隊的責任、要做與暫時不做的事及日期，以及下一次報告的時間。範例見下方的個案示範。</div>
+  </div>
+  <p>全員信只寫全公司層級的結果，不寫任何單位的分數；單位的結果留給各單位的會議。信由 CEO 具名，寫明下一次向員工報告的日期，並履行這個承諾。</p>
+  <div class="basis"><div class="bh">依據</div><ul><li><span class="bt t1">學理</span>資訊正義的準則：坦白、完整、合理、及時、針對對方的需求（Colquitt, 2001）。</li><li><span class="bt t2">業界報告</span>員工看到改變時，人資與主管要明確連結員工說了什麼與領導者做了什麼（Qualtrics, 2026, p. 28）。</li></ul></div>
+  <div class="case"><div class="ch"><span class="ctag">個案示範</span>北辰科技（虛構）｜CEO 的全員信</div><div class="cb"><p style="margin:4px 0"><b>主旨：今年員工調查的結果，以及我們接下來要做的事</b></p>
+    <p style="margin:4px 0">各位同仁：</p>
+    <p style="margin:4px 0">今年的員工調查共有 1,240 位同仁填答。謝謝每一位花時間作答的同仁，也謝謝在開放題寫下具體例子的同仁，這些例子讓經營團隊清楚看到問題發生在哪裡。</p>
+    <p style="margin:4px 0">先說做得好的地方：同事合作是六個構面中分數最高的，許多同仁提到跨部門的同事願意幫忙。</p>
+    <p style="margin:4px 0">再說需要改的地方：工作自主與工作負荷的分數最低。最常被提到的情況是小變更也要層層等候核可，工作常常停下來等簽名。這套簽核規定是經營團隊訂的，問題的責任在我們，不在各部門的主管。</p>
+    <p style="margin:4px 0">接下來要做的事：</p>
+    <ol style="margin:2px 0 6px 22px">
+      <li>2027 年 1 月起，同一模組或同一產線內的小變更，改由課長核可。經營團隊已經通過這項調整，細節由人資在 12 月底公告。</li>
+      <li>接下來四週，各部門會召開小組會議，由各部門的同仁一起決定部門要改善的事。這些會議不會追問誰填了什麼。</li>
+      <li>研發同仁提到加給低於同業，我們也讀到了。人資會在 2027 年 3 月完成同業薪資調查；在調查完成之前，公司不會憑印象調整，以免調整的幅度不合理。調查的結果與公司的決定，會在 4 月的全員會議說明。</li>
+    </ol>
+    <p style="margin:4px 0">2027 年 4 月的全員會議，我會親自報告以上每一項的進度，包括沒有做到的部分與原因。</p>
+    <p style="margin:4px 0;text-align:right">執行長　〇〇〇</p></div></div>
+  <h2 id="s4-3">4.3 全公司的兩欄公告（You Said / We Did）</h2>
+  <p>全公司層級的意見與行動，可以用<a href="#g-21">兩欄公告</a>（You Said / We Did）呈現：左欄寫調查中員工提出的主要意見，右欄寫對應的行動、負責單位、時間與目前的狀態。兩欄並列，讓員工直接看到意見與行動的對應。</p>
+  <ul>
+    <li>右欄寫具體的行動與時間，不寫「持續關注」「研議中」。</li>
+    <li>每一項標出狀態，例如已開始、規劃中、今年不調整；狀態改變時更新同一份公告，而不是另發新的公告。</li>
+    <li>今年不會處理的事項也列出，並寫明原因與下一次說明的時間（<a href="#s4-5">4.5</a>）。</li>
+  </ul>
+  <div class="ysw" aria-label="兩欄公告的格式">
+    <div class="hd">你們提出的意見</div><div></div><div class="hd h2">我們的行動</div>
+    <div class="said">〔員工在調查中提出的情況〕</div><div class="arr">→</div><div class="did"><span class="st go">狀態</span><br>〔行動〕；〔負責單位〕；〔開始日期〕</div>
+  </div>
+  <div class="basis"><div class="bh">依據</div><ul><li><span class="bt t4">公部門實例</span>蘇格蘭的醫療與社福員工調查（iMatter）中，各團隊的行動計畫提出希望有雙向回饋與 You Said / We Did 的定期更新，讓員工看到結果與決定的理由，並以看得見的追蹤表完成閉環（Scottish Government, 2026）。</li><li><span class="bt t2">業界報告</span>員工感受不到行動，常是溝通不足的結果；有行動時，要明確連結員工說了什麼與領導者做了什麼（Qualtrics, 2026, p. 28）。</li></ul></div>
+  <div class="case"><div class="ch"><span class="ctag">個案示範</span>北辰科技（虛構）｜全公司的兩欄公告</div><div class="cb"><div class="ysw">
+    <div class="hd">你們提出的意見</div><div></div><div class="hd h2">我們的行動</div>
+    <div class="said">小變更也要等主管同意，工作常停下來等簽核（研發部、生產部）</div><div class="arr">→</div>
+    <div class="did"><span class="st go">2027/01 已開始</span><br>同一模組或同一產線內的小變更由課長核可；人資每季公布各部門的核可天數</div>
+    <div class="said">工具與軟體的採購流程長</div><div class="arr">→</div>
+    <div class="did"><span class="st plan">2027/02 開始</span><br>金額 5 萬元以下的軟體授權由部門經理核可；採購部負責</div>
+    <div class="said">研發人員的加給低於同業</div><div class="arr">→</div>
+    <div class="did"><span class="st no">今年不調整</span><br>人資 2027/03 完成同業薪資調查，結果與公司的決定在 2027/04 的全員會議說明</div>
+  </div></div></div>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-21">兩欄公告</a>：左欄寫員工提出的意見，右欄寫對應的行動、負責單位與時間的公告格式。</p>
+  <h2 id="s4-4">4.4 部門的書面摘要</h2>
+  <p>小組會議後一週內，單位主管把摘要以書面發給全體成員，內容包括：會議討論的重點（不記名）、選定的行動與負責人、開始日期與回報日期、往上回報的事項。沒有參加會議的成員，也能從摘要知道會議的決定。</p>
+  <h2 id="s4-5">4.5 未採納意見的回應</h2>
+  <p>超出控制範圍或決定不採納的意見，也要寫進摘要並說明原因，寫法例如「超出部門權限，已於〔日期〕轉給人資，人資將於〔日期〕回覆」。意見沒有任何回應時，員工會認為說了沒用（Morrison &amp; Milliken, 2000），下一次就不再提出。讓提出意見的人知道處理的結果，稱為<a href="#g-22">閉環溝通</a>（closing the loop）。</p>
+  <div class="basis"><div class="bh">依據</div><ul><li><span class="bt t1">學理</span>拒絕填答調查的員工，較常認為組織不會依調查資料採取行動（Rogelberg et al., 2000）。</li><li><span class="bt t1">學理</span>員工認為說了沒用時，會停止提出意見（Morrison &amp; Milliken, 2000）；不採納的決定附上合理的理由，屬於資訊正義的準則（Colquitt, 2001）。</li></ul></div>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-22">閉環溝通</a>：讓提出意見的人知道意見的處理結果，包括沒有採納的原因。</p>
+  <h2 id="s4-6">4.6 季度回報與追蹤問卷</h2>
+  <p>追蹤分兩層：</p>
+  <ul>
+    <li>每季在部門會議回報行動的進度：做了什麼、遇到什麼困難、下一季要調整什麼。</li>
+    <li>行動開始後三到六個月，發一份簡短的<a href="#g-24">追蹤問卷</a>，確認員工是否看到改變。追蹤問卷屬於 Topic 01 介紹過的<a href="#g-23">脈動調查</a>（<a href="../Topic01_課程導論與典範轉移/Topic01_課程導論與典範轉移_課程網站.html" target="_blank" rel="noopener">Topic 01 網站</a>），題目少、週期短，只問與行動有關的事項。</li>
+  </ul>
+  <p>Church et al. (2012) 的問卷每年都問員工主管是否分享結果、是否採取行動（<a href="#s1-4">1.4</a>）；追蹤問卷也可以用同樣的方式，直接問員工是否看到後續的處理。題目設計與建立方式見<a href="#u6" onclick="goUnit('u6');return false;">單元六</a>。</p>
+  <div class="basis"><div class="bh">依據</div><ul><li><span class="bt t1">學理</span>認為主管分享結果且有行動的員工，態度最正向（Church et al., 2012）；前一年擬過行動計畫的主管，隔年較可能再擬（Huebner &amp; Zacher, 2022）。</li><li><span class="bt t2">業界報告</span>能帶來改善的組織，會排定後續的追蹤對話（Perceptyx, 2026, p. 17）。</li><li><span class="bt t3">顧問指南</span>行動計畫要寫出追蹤的時間與日期，並定期追蹤（Earl et al., 2006）。</li></ul></div>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-24">追蹤問卷</a>：行動開始後三到六個月，確認員工是否看到改變的簡短問卷；<a href="#g-23">脈動調查</a>：題目少、週期短的調查（Topic 01）。</p>
+  <div class="key"><span class="lb">本單元要點</span>溝通計畫寫出每個對象要知道的事、管道、時間與負責人，連同行動企劃提給 CEO；CEO 核可公司層級的行動、發全員信，並把回饋會議列入主管的目標。全公司用兩欄公告，右欄寫具體的行動與時間；部門在一週內發書面摘要；未採納或超出權限的意見也要回應去向與原因。進度每季回報，三到六個月後用追蹤問卷確認員工是否看到改變。</div>
+  <div class="quiz">
+    <div class="qhead">自我檢測 4-1</div>
+    <div class="qbody">
+      <p>（個案：北辰科技研發部）研發部的小組會議中，成員提出「研發人員的加給低於同業」。這件事要由公司的薪酬制度處理，研發部無法自行決定。會議後的書面摘要應該怎麼寫？</p>
+      <label><input type="radio" name="q4" value="a"> 不寫，避免讓員工期待加薪</label><label><input type="radio" name="q4" value="b"> 寫出這項意見，註明「超出部門權限，已由經理於某月某日轉給人資」，並說明人資回覆的時間</label><label><input type="radio" name="q4" value="c"> 寫「公司會研究調整」，不提供日期</label><label><input type="radio" name="q4" value="d"> 列為研發部的行動項目，由課長負責</label>
+      <div class="tier">第二層：選出支持答案的理由</div>
+      <label><input type="radio" name="q4r" value="a"> 意見沒有出現在摘要中，員工會認為說了沒用；寫出處理的去向與時間，讓提出意見的人知道結果，包括不在部門權限內的原因</label><label><input type="radio" name="q4r" value="b"> 書面摘要只能寫部門可以處理的事</label><label><input type="radio" name="q4r" value="c"> 薪資的問題不應該在回饋會議中討論</label>
+      <div class="tier">作答信心</div>
+      <div class="conf"><label><input type="radio" name="q4c" value="低"> 低</label><label><input type="radio" name="q4c" value="中"> 中</label><label><input type="radio" name="q4c" value="高"> 高</label></div>
+      <button onclick="checkQuiz2(this,'q4','b','a','正確。沒有採納或超出權限的意見，也要回應去向與原因。','相關說明見 &lt;a href=&quot;#s3-6&quot;&gt;3.6&lt;/a&gt; 與 &lt;a href=&quot;#s4-5&quot;&gt;4.5&lt;/a&gt;。','提示：Morrison 與 Milliken (2000) 認為員工什麼時候會不再說話？')">檢查答案</button>
+      <div class="fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== U5 情境演練 ==================== -->
+<section class="unit" id="u5">
+  <h1>單元五：情境演練</h1>
+  <div class="subtitle">以個案練習回饋會議中常見的狀況．依據：單元一至四</div>
+  <p>本單元全部為個案演練：情境都發生在北辰科技研發部韌體課的小組會議或會後。先寫下自己的回應，再看建議的回應。建議的回應不是唯一的答案，每則回應後面列出所依據的一般原則。</p>
+  <div class="scn"><div class="h">情境一：追問填答者</div><p style="margin:0">結果說明之後，一位資深工程師說：「工作自主這麼低，應該是新進的那幾個人給的吧？」</p><button type="button" onclick="toggleAns(this)" aria-expanded="false">看建議的回應</button><div class="ansbox">課長：「這次的結果不會分是誰填的，我們也不去猜。不管是誰的看法，背後應該都有實際的狀況，我們把時間用在找出那些狀況。」接著進入 1-2-4-All。依據：保密規則（<a href="#s3-3">3.3</a>）；猜測填答者會降低心理安全感（<a href="#s1-5">1.5</a>）。</div></div>
+  <div class="scn"><div class="h">情境二：主管急著解釋</div><p style="margin:0">一位組員提到「小變更也要等經理同意」，課長立刻回答：「那是公司規定，我也沒辦法。」會議室安靜下來。</p><button type="button" onclick="toggleAns(this)" aria-expanded="false">看建議的回應</button><div class="ansbox">課長可以改為：「這一點我記下來。等經理同意平均要等多久？哪些變更其實不需要經理看？」先了解情況，再依控制範圍判斷：本課可以處理的部分填入行動計畫表，需要研發部或公司處理的部分往上回報。依據：避免的說法（<a href="#s3-3">3.3</a>）；控制範圍（<a href="#s3-6">3.6</a>）；防衛反應見 Topic 11。</div></div>
+  <div class="scn"><div class="h">情境三：全場沉默</div><p style="margin:0">課長問完「工作自主的分數反映了哪些情況」，超過一分鐘沒有人說話。</p><button type="button" onclick="toggleAns(this)" aria-expanded="false">看建議的回應</button><div class="ansbox">不點名，改為：「先請大家各自寫下一件最近需要等同意才能動手的事，寫好之後兩人一組交換。」從個人書寫開始，回到 1-2-4-All 的順序。依據：<a href="#s3-5">3.5</a>。</div></div>
+  <div class="scn"><div class="h">情境四：超出部門權限的要求</div><p style="margin:0">一位組員說：「其實大家最在意的是加給，同業都比我們高。」其他人點頭。</p><button type="button" onclick="toggleAns(this)" aria-expanded="false">看建議的回應</button><div class="ansbox">課長：「這一項研發部沒有辦法自己決定，我會請經理帶給人資，摘要裡會寫轉給誰、什麼時候回覆。今天我們先決定一到兩件本課可以做的事。」依據：控制範圍（<a href="#s3-6">3.6</a>）；未採納意見的回應（<a href="#s4-5">4.5</a>）。</div></div>
+  <div class="scn"><div class="h">情境五：兩個月沒有進度</div><p style="margin:0">小組會議後兩個月，選定的行動還沒有開始，組員開始說「又是開開會而已」。</p><button type="button" onclick="toggleAns(this)" aria-expanded="false">看建議的回應</button><div class="ansbox">課長在下一次部門會議主動說明：原定的做法遇到什麼困難、調整後的做法與新的開始日期，並更新行動計畫表。沒有進度也要回報，不等員工來問。依據：季度回報（<a href="#s4-6">4.6</a>）；Church et al. (2012) 中，員工對行動的感受與態度相關（<a href="#s1-4">1.4</a>）。</div></div>
+  <div class="key"><span class="lb">本單元要點</span>各情境依據的一般原則：不追問填答者；先了解情況再解釋；冷場時從個人書寫開始；超出權限的意見說明去向；沒有進度也主動回報。</div>
+</section>
+
+<!-- ==================== U6 Apps Script ==================== -->
+<section class="unit" id="u6">
+  <h1>單元六：用 Google Apps Script 建立自動化追蹤問卷</h1>
+  <div class="subtitle">為什麼用程式建立問卷；追蹤問卷的題目設計；範本表單與提示詞；程式碼的內容；執行步驟；表單的檢查；下一季重複使用．主要依據：Google (n.d.)</div>
+  <h2 id="s6-1">6.1 為什麼用程式建立問卷</h2>
+  <p><a href="#g-25">Google Apps Script</a> 是 Google 提供的雲端程式環境，可以用程式操作 Google 表單、試算表與雲端硬碟，不需要安裝任何軟體。追蹤問卷每季或每半年發一次，用程式建立有兩個好處：題目文字與量表每次都相同，不會因為手動輸入而前後不一致；下一次只要改季別，重新執行即可。</p>
+  <p>程式不需要自己寫。用 ChatGPT、Claude 或 Gemini 產生程式，自己負責檢查題目與設定。</p>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-25">Google Apps Script</a>：Google 提供的雲端程式環境，可以用程式操作表單、試算表與雲端硬碟。</p>
+  <h2 id="s6-2">6.2 追蹤問卷的題目設計</h2>
+  <p>追蹤問卷只問與行動有關的事項，題數以 4 到 6 題為宜：</p>
+  <ul>
+    <li>前幾題確認員工是否看到後續的處理：主管是否討論了結果、是否知道選定的行動、行動是否已經開始（<a href="#s4-6">4.6</a>）。</li>
+    <li>一題對應會議中能否放心表達意見（<a href="#s1-6">1.6</a>）。</li>
+    <li>一到兩題對應行動要改善的構面，寫成員工可以直接觀察的情況。</li>
+    <li>最後一題為開放題，非必答。</li>
+  </ul>
+  <p>量表與年度調查一致，方便和年度調查的結果對照。</p>
+  <div class="case"><div class="ch"><span class="ctag">個案示範</span>北辰科技研發部（虛構）｜研發部的追蹤問卷題目</div><div class="cb"><p style="margin:0 0 6px">研發部在行動開始後約三個月（2027/03）發出追蹤問卷。前五題為 1 到 5 分，1 ＝ 非常不同意，5 ＝ 非常同意：</p>
+  <ol style="margin:0 0 4px 22px">
+    <li>課長有在小組會議中和我們討論調查結果</li>
+    <li>我知道部門選定要改善的項目</li>
+    <li>部門選定的行動已經開始執行</li>
+    <li>在小組會議中，我可以放心說出不同的意見</li>
+    <li>和半年前相比，我在工作上可以自己決定做法的程度提高了</li>
+    <li>（開放題）還有什麼希望主管知道的事？</li>
+  </ol></div></div>
+  <h2 id="s6-3">6.3 範本表單與提示詞</h2>
+  <p>Apps Script 可以加入題目、區段標題、題目說明與送出後的訊息，但沒有設定主題色、字型與頁首圖片的功能。外觀先在表單編輯器做成一份範本表單，程式每次複製範本再加入題目，每一季的表單外觀都相同。</p>
+  <p>範本表單的做法：</p>
+  <ol>
+    <li>到 forms.google.com 建立空白表單，標題寫成「○○部｜追蹤問卷範本」，不加題目。</li>
+    <li>按右上角的調色盤圖示（自訂主題），在「頁首」選擇圖片，按「上傳」。頁首圖的大小為 1600 × 400 像素，文字放在中間，手機畫面會裁掉左右兩側。頁首圖可以用簡報軟體製作，也可以請 Gemini 等 AI 產生；AI 生成的中文字常有錯字，文字最好自己加。</li>
+    <li>選好頁首圖後，Google 會自動換成建議的主題色。要用組織的顏色時，在「顏色」選回原本的顏色，或按「＋」輸入色碼。背景選最淺的一階，題目比較清楚。</li>
+    <li>記下範本表單的 ID：編輯網址中 /d/ 與 /edit 之間的字串。</li>
+  </ol>
+  <p>版面的安排：</p>
+  <ul>
+    <li>用區段標題把題目分組，例如「後續的處理」與「部門的情況」。</li>
+    <li>量表題一題一個量表，不用矩陣題。矩陣題在手機上要左右滑動，也比較容易每題都選同一個分數。</li>
+    <li>題目說明寫量表兩端的意思；送出後的確認訊息寫結果會在何時、用什麼方式說明。</li>
+    <li>裝飾性的圖片放少，題數少比頁面漂亮更能提高填答意願。</li>
+  </ul>
+  <p>提示詞要寫清楚：函式名稱、季別與範本 ID 的設定、表單標題與說明、區段標題、每一題的文字、題型與量表兩端的標籤、每題是否必答、不收集電子郵件、確認訊息、發布表單，以及執行後印出編輯網址與填答網址。題目文字一字不改地貼進提示詞，AI 才不會自行改寫題目。</p>
+  <div class="case"><div class="ch"><span class="ctag">個案示範</span>北辰科技研發部（虛構）｜研發部的範本表單</div><div class="cb"><p style="margin:0">頁首為深藍底、置中的白字「北辰科技研發部」與「行動追蹤問卷」，不放人物照片；主題色為深藍（#1C2F52），背景用最淺的一階。範本表單只有標題，題目由程式加入。</p></div></div>
+  <div class="case"><div class="ch"><span class="ctag">個案示範</span>北辰科技研發部（虛構）｜研發部的提示詞</div><div class="cb"><div class="codewrap prompt"><button class="copybtn" onclick="copyCode(this)">複製</button><pre>請寫一段 Google Apps Script，函式名稱用 createFollowUpForm：
+1. 程式開頭放兩個設定：QUARTER = '2027/03'（季別，下一季只改這一行）；TEMPLATE_ID = '貼上範本表單的 ID'。下面加一段「改題紀錄」的註解。
+2. 用 DriveApp 複製範本表單，再用 FormApp 開啟複本。表單標題：北辰科技研發部｜行動追蹤問卷（季別）
+3. 表單說明：本問卷不記名，結果只以部門整體呈現。約需 2 分鐘。
+4. 區段標題「後續的處理」，說明寫「1 ＝ 非常不同意，5 ＝ 非常同意」。下列 3 題為 1 到 5 分的線性刻度題，1 標示「非常不同意」，5 標示「非常同意」，全部必答：
+   - 課長有在小組會議中和我們討論調查結果
+   - 我知道部門選定要改善的項目
+   - 部門選定的行動已經開始執行
+5. 區段標題「部門的情況」，說明同上。下列 2 題的題型與設定同上：
+   - 在小組會議中，我可以放心說出不同的意見
+   - 和半年前相比，我在工作上可以自己決定做法的程度提高了
+6. 最後一題為段落文字的開放題，非必答，題目說明寫「非必答」：還有什麼希望主管知道的事？
+7. 不收集電子郵件地址。
+8. 送出後的確認訊息：謝謝你的填答。結果會在下一次部門會議報告。
+9. 複製出來的表單預設未發布，最後用 setPublished(true) 發布。
+10. 執行完成後，用 Logger.log 印出編輯網址與填答網址。
+請只給程式碼，以及在 script.google.com 執行的步驟。</pre></div><p style="margin:6px 0 0">用在自己的組織時，換掉範本 ID、標題、說明、區段標題與題目，其餘的寫法保留。</p></div></div>
+  <h2 id="s6-4">6.4 程式碼的內容</h2>
+  <p>各家 AI 的寫法略有不同，功能相同即可。程式中常見的寫法與作用：</p>
+  <div class="scrollx"><table class="mt">
+    <tr><th style="width:38%">程式中的寫法</th><th>作用</th></tr>
+    <tr><td style="text-align:left">DriveApp.getFileById(…).makeCopy(…)</td><td style="text-align:left">複製範本表單，括號內依序是範本 ID 與新表單的名稱；複本存在自己的雲端硬碟</td></tr>
+    <tr><td style="text-align:left">FormApp.openById(…)</td><td style="text-align:left">開啟複本，之後的設定都加在複本上</td></tr>
+    <tr><td style="text-align:left">setDescription(…)</td><td style="text-align:left">表單說明，顯示在標題下方</td></tr>
+    <tr><td style="text-align:left">setCollectEmail(false)</td><td style="text-align:left">不收集填答者的電子郵件地址</td></tr>
+    <tr><td style="text-align:left">addSectionHeaderItem()、setHelpText(…)</td><td style="text-align:left">新增區段標題，以及標題或題目下方的灰色說明</td></tr>
+    <tr><td style="text-align:left">addScaleItem()、setBounds(1, 5)、setLabels(…)</td><td style="text-align:left">新增線性刻度題，範圍 1 到 5，兩端的標籤</td></tr>
+    <tr><td style="text-align:left">setRequired(true)</td><td style="text-align:left">設為必答</td></tr>
+    <tr><td style="text-align:left">addParagraphTextItem()</td><td style="text-align:left">新增段落文字題（開放題）</td></tr>
+    <tr><td style="text-align:left">setConfirmationMessage(…)</td><td style="text-align:left">送出後顯示的訊息</td></tr>
+    <tr><td style="text-align:left">setPublished(true)</td><td style="text-align:left">發布表單；複製出來的表單預設未發布，沒有這一行，填答網址打不開</td></tr>
+    <tr><td style="text-align:left">Logger.log(…)</td><td style="text-align:left">把編輯網址與填答網址印在執行記錄</td></tr>
+  </table></div>
+  <p>先檢查：範本 ID 是否已經換成自己的、表單標題、題目文字是否和提示詞完全一致、量表範圍是否正確，以及最後有沒有 setPublished(true)。</p>
+  <div class="case"><div class="ch"><span class="ctag">個案示範</span>北辰科技研發部（虛構）｜AI 依研發部的提示詞產生的程式（2026/12/09 實際執行過）</div><div class="cb"><div class="codewrap"><button class="copybtn" onclick="copyCode(this)">複製</button><pre>// 下一季只改這一行
+const QUARTER = &#x27;2027/03&#x27;;
+// 範本表單的 ID：範本編輯網址中 /d/ 與 /edit 之間的字串
+const TEMPLATE_ID = &#x27;貼上範本表單的 ID&#x27;;
+// 改題紀錄
+// 2027/03：初版
+
+function createFollowUpForm() {
+  const title = &#x27;北辰科技研發部｜行動追蹤問卷（&#x27; + QUARTER + &#x27;）&#x27;;
+  const copy = DriveApp.getFileById(TEMPLATE_ID).makeCopy(title);
+  const form = FormApp.openById(copy.getId());
+  form.setTitle(title);
+  form.setDescription(&#x27;本問卷不記名，結果只以部門整體呈現。約需 2 分鐘。&#x27;);
+  form.setCollectEmail(false);
+  form.setConfirmationMessage(&#x27;謝謝你的填答。結果會在下一次部門會議報告。&#x27;);
+
+  addScale(form, &#x27;後續的處理&#x27;, [
+    &#x27;課長有在小組會議中和我們討論調查結果&#x27;,
+    &#x27;我知道部門選定要改善的項目&#x27;,
+    &#x27;部門選定的行動已經開始執行&#x27;
+  ]);
+  addScale(form, &#x27;部門的情況&#x27;, [
+    &#x27;在小組會議中，我可以放心說出不同的意見&#x27;,
+    &#x27;和半年前相比，我在工作上可以自己決定做法的程度提高了&#x27;
+  ]);
+  form.addParagraphTextItem().setTitle(&#x27;還有什麼希望主管知道的事？&#x27;).setHelpText(&#x27;非必答&#x27;);
+  // 複製出來的表單預設未發布，要發布後填答網址才能用
+  form.setPublished(true);
+
+  Logger.log(&#x27;編輯網址：&#x27; + form.getEditUrl());
+  Logger.log(&#x27;填答網址：&#x27; + form.getPublishedUrl());
+}
+
+function addScale(form, section, items) {
+  form.addSectionHeaderItem().setTitle(section)
+    .setHelpText(&#x27;1 ＝ 非常不同意，5 ＝ 非常同意&#x27;);
+  items.forEach(function (t) {
+    form.addScaleItem().setTitle(t).setBounds(1, 5)
+      .setLabels(&#x27;非常不同意&#x27;, &#x27;非常同意&#x27;).setRequired(true);
+  });
+}</pre></div></div></div>
+  <h2 id="s6-5">6.5 執行步驟</h2>
+  <ol>
+    <li>用瀏覽器開啟 script.google.com，登入自己的 Google 帳號，按「新專案」。</li>
+    <li>刪除編輯區中預設的內容，貼上 AI 給的程式碼，按儲存。</li>
+    <li>上方的函式選單選擇提示詞中指定的函式名稱，按「執行」。</li>
+    <li>第一次執行時會要求<a href="#g-27">授權</a>：
+      <ol type="a" style="margin:4px 0 0 22px">
+        <li>畫面出現「需要授權」，按「審查權限」。</li>
+        <li>選擇自己的帳號。個人帳號可能出現「Google 尚未驗證這個應用程式」，原因是程式由自己建立；確認是自己貼上的程式後，按「進階」，再選前往這個專案。學校帳號通常不會出現這個畫面。</li>
+        <li>畫面列出程式要存取的項目：表單，以及複製範本要用的雲端硬碟。確認後按「允許」。</li>
+      </ol></li>
+    <li>執行完成後，下方的<a href="#g-26">執行記錄</a>會出現兩個網址。編輯網址留給自己修改；填答網址發給員工。</li>
+  </ol>
+  <p>執行出現錯誤時，把執行記錄中的錯誤訊息整段貼回給 AI，請它修改程式。</p>
+  <p class="terms"><span class="lb2">名詞</span><a href="#g-26">執行記錄</a>：Apps Script 執行後顯示訊息的區塊；程式用 Logger.log 印出的內容出現在這裡；<a href="#g-27">授權</a>：第一次執行程式時，同意程式存取自己帳號中的表單或檔案。</p>
+  <h2 id="s6-6">6.6 表單的檢查</h2>
+  <p>打開編輯網址，逐項檢查（勾選後會記錄完成的項目數）：</p>
+  <div class="chk card">
+    <label><input type="checkbox" onchange="chkCount()"> 表單標題與說明和提示詞一致；頁首與主題色和範本相同</label><label><input type="checkbox" onchange="chkCount()"> 題數與題型和提示詞一致；題目文字沒有被改寫</label><label><input type="checkbox" onchange="chkCount()"> 線性刻度的範圍與兩端的標籤正確</label><label><input type="checkbox" onchange="chkCount()"> 必答與非必答的設定和提示詞一致</label><label><input type="checkbox" onchange="chkCount()"> 設定中的「收集電子郵件地址」為不收集</label><label><input type="checkbox" onchange="chkCount()"> 用「預覽」看過填答畫面，沒有送出測試答案</label><label><input type="checkbox" onchange="chkCount()"> 右上角顯示「已發布」；按開後，填答者是「知道連結的任何人」</label><label><input type="checkbox" onchange="chkCount()"> 填答網址以 /viewform 結尾；編輯網址只留給自己</label>
+    <p id="chkNote" style="margin:6px 0 0;color:var(--muted);font-size:14px">已完成 0／8 項。</p>
+  </div>
+  <p>說明寫「不記名」，設定就要真的不收集可辨識的資訊。「限制每人只能回覆一次」需要填答者登入 Google 帳號；表單不會因此記錄帳號，但員工可能因為要登入而擔心被辨識，追蹤問卷一般不開啟這個選項。學校或公司帳號建立的表單，填答者可能被限定為本機構的人，而且要先登入；發給員工前，按右上角「已發布」，確認填答者是「知道連結的任何人」，如果顯示只限本機構，在「管理」裡改掉，再按儲存。匿名與保密的區別見<a href="../Topic04_抽樣與資料品質/Topic04_抽樣匿名與信任_課程網站.html" target="_blank" rel="noopener">Topic 04 單元二</a>。</p>
+  <h2 id="s6-7">6.7 下一季重複使用</h2>
+  <p>下一次追蹤時，把程式開頭的 QUARTER 改成新的季別，例如 2027/06，重新執行，就會從範本複製一份外觀與題目都相同的新表單。題目要調整時，修改程式中的題目清單，並在程式開頭的「改題紀錄」寫明哪一季改了哪一題，跨季比較時才知道哪些題目可以直接比較。</p>
+  <h2 id="s6-8">6.8 進階練習（自由選做，不列入作業）</h2>
+  <p>依自己組的期末專題行動方案，依 6.2 的原則寫出 4 到 6 題追蹤問卷題目，依 6.3 做一份範本表單，再依 6.3 的寫法請 AI 產生程式，在自己的帳號建立表單，最後依 6.6 檢查。</p>
+  <div class="key"><span class="lb">本單元要點</span>追蹤問卷 4 到 6 題，先問員工是否看到後續的處理，再問行動要改善的事項。外觀在範本表單設定，Apps Script 複製範本再加入題目，題目、量表與外觀每次相同，下一次只改季別。程式由聊天 AI 產生，自己檢查標題、題目文字、量表範圍與必答設定；說明寫不記名時，確認不收集電子郵件；發出前確認表單已發布，填答者是「知道連結的任何人」。</div>
+  <div class="quiz">
+    <div class="qhead">自我檢測 6-1</div>
+    <div class="qbody">
+      <p>AI 產生的 Apps Script 建好了追蹤問卷。表單說明寫「本問卷不記名」，打開設定後，看到「收集電子郵件地址」是開啟的。下列做法何者最恰當？</p>
+      <label><input type="radio" name="q5" value="a"> 維持開啟，人資只看彙總結果，不會看個人的電子郵件</label><label><input type="radio" name="q5" value="b"> 關閉「收集電子郵件地址」，或在程式中加上不收集電子郵件的設定後重新建立，再確認一次設定</label><label><input type="radio" name="q5" value="c"> 把說明改成「本問卷記名」</label><label><input type="radio" name="q5" value="d"> 在說明中加上「電子郵件僅供抽獎使用」</label>
+      <div class="tier">第二層：選出支持答案的理由</div>
+      <label><input type="radio" name="q5r" value="a"> 說明寫不記名，設定就必須真的不收集可辨識的資訊；人資是否查看，填答者無從確認</label><label><input type="radio" name="q5r" value="b"> 追蹤問卷的題目很少，記名與否影響不大</label><label><input type="radio" name="q5r" value="c"> 電子郵件不屬於個人資料</label>
+      <div class="tier">作答信心</div>
+      <div class="conf"><label><input type="radio" name="q5c" value="低"> 低</label><label><input type="radio" name="q5c" value="中"> 中</label><label><input type="radio" name="q5c" value="高"> 高</label></div>
+      <button onclick="checkQuiz2(this,'q5','b','a','正確。匿名的承諾要和表單設定一致。','相關說明見 &lt;a href=&quot;#s6-6&quot;&gt;6.6&lt;/a&gt;。','提示：填答者看到需要填電子郵件時，會相信「不記名」嗎？')">檢查答案</button>
+      <div class="fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== U7 文獻 ==================== -->
+<section class="unit" id="u7">
+  <h1>單元七：參考文獻與名詞對照</h1>
+  <h2>參考文獻</h2>
+  <div class="refline">Björklund, C., Grahn, A., Jensen, I., &amp; Bergström, G. (2007). Does survey feedback enhance the psychosocial work environment and decrease sick leave? <i>European Journal of Work and Organizational Psychology, 16</i>(1), 76–93. <a href="https://doi.org/10.1080/13594320601112169" target="_blank" rel="noopener">https://doi.org/10.1080/13594320601112169</a></div><div class="refline">Bowers, D. G. (1973). OD techniques and their results in 23 organizations: The Michigan ICL study. <i>Journal of Applied Behavioral Science, 9</i>(1), 21–43. <a href="https://doi.org/10.1177/002188637300900103" target="_blank" rel="noopener">https://doi.org/10.1177/002188637300900103</a></div><div class="refline">Church, A. H., Golay, L. M., Rotolo, C. T., Tuller, M. D., Shull, A. C., &amp; Desrosiers, E. I. (2012). Without effort there can be no change: Reexamining the impact of survey feedback and action planning on employee attitudes. In A. B. Shani, W. A. Pasmore, &amp; R. W. Woodman (Eds.), <i>Research in organizational change and development</i> (Vol. 20, pp. 223–264). Emerald. <a href="https://doi.org/10.1108/S0897-3016(2012)0000020010" target="_blank" rel="noopener">https://doi.org/10.1108/S0897-3016(2012)0000020010</a></div><div class="refline">Colquitt, J. A. (2001). On the dimensionality of organizational justice: A construct validation of a measure. <i>Journal of Applied Psychology, 86</i>(3), 386–400. <a href="https://doi.org/10.1037/0021-9010.86.3.386" target="_blank" rel="noopener">https://doi.org/10.1037/0021-9010.86.3.386</a></div><div class="refline">Conger, J. A., &amp; Kanungo, R. N. (1988). The empowerment process: Integrating theory and practice. <i>Academy of Management Review, 13</i>(3), 471–482. <a href="https://doi.org/10.2307/258093" target="_blank" rel="noopener">https://doi.org/10.2307/258093</a></div><div class="refline">Detert, J. R., &amp; Burris, E. R. (2007). Leadership behavior and employee voice: Is the door really open? <i>Academy of Management Journal, 50</i>(4), 869–884. <a href="https://doi.org/10.5465/amj.2007.26279183" target="_blank" rel="noopener">https://doi.org/10.5465/amj.2007.26279183</a></div><div class="refline">Google. (n.d.). <i>Forms service</i>. Google Apps Script reference. <a href="https://developers.google.com/apps-script/reference/forms" target="_blank" rel="noopener">https://developers.google.com/apps-script/reference/forms</a></div><div class="refline">Huebner, L.-A., &amp; Zacher, H. (2021). Following up on employee surveys: A conceptual framework and systematic review. <i>Frontiers in Psychology, 12</i>, Article 801073. <a href="https://doi.org/10.3389/fpsyg.2021.801073" target="_blank" rel="noopener">https://doi.org/10.3389/fpsyg.2021.801073</a></div><div class="refline">Huebner, L.-A., &amp; Zacher, H. (2022). Effects of action planning after employee surveys. <i>Journal of Personnel Psychology, 21</i>(1), 23–36. <a href="https://doi.org/10.1027/1866-5888/a000285" target="_blank" rel="noopener">https://doi.org/10.1027/1866-5888/a000285</a></div><div class="refline">Huebner, L.-A., &amp; Zacher, H. (2023). The role of mean item ratings, topic distance, direct leadership, and voice climate in action planning after employee surveys. <i>Acta Psychologica, 238</i>, Article 103950. <a href="https://doi.org/10.1016/j.actpsy.2023.103950" target="_blank" rel="noopener">https://doi.org/10.1016/j.actpsy.2023.103950</a></div><div class="refline">Lipmanowicz, H., &amp; McCandless, K. (2014). <i>The surprising power of Liberating Structures: Simple rules to unleash a culture of innovation</i>. Liberating Structures Press.</div><div class="refline">Mann, F. C. (1957). Studying and creating change: A means to understanding social organization. In C. M. Arensberg et al. (Eds.), <i>Research in industrial human relations: A critical appraisal</i> (pp. 146–167). Harper &amp; Brothers.</div><div class="refline">Morrison, E. W., &amp; Milliken, F. J. (2000). Organizational silence: A barrier to change and development in a pluralistic world. <i>Academy of Management Review, 25</i>(4), 706–725. <a href="https://doi.org/10.2307/259200" target="_blank" rel="noopener">https://doi.org/10.2307/259200</a></div><div class="refline">Rogelberg, S. G., Luong, A., Sederburg, M. E., &amp; Cristol, D. S. (2000). Employee attitude surveys: Examining the attitudes of noncompliant employees. <i>Journal of Applied Psychology, 85</i>(2), 284–293. <a href="https://doi.org/10.1037/0021-9010.85.2.284" target="_blank" rel="noopener">https://doi.org/10.1037/0021-9010.85.2.284</a></div><div class="refline">Spreitzer, G. M. (1995). Psychological empowerment in the workplace: Dimensions, measurement, and validation. <i>Academy of Management Journal, 38</i>(5), 1442–1465. <a href="https://doi.org/10.2307/256865" target="_blank" rel="noopener">https://doi.org/10.2307/256865</a></div><div class="refline">Taylor, P. J., Russ-Eft, D. F., &amp; Chan, D. W. L. (2005). A meta-analytic review of behavior modeling training. <i>Journal of Applied Psychology, 90</i>(4), 692–709. <a href="https://doi.org/10.1037/0021-9010.90.4.692" target="_blank" rel="noopener">https://doi.org/10.1037/0021-9010.90.4.692</a></div>
+  <h2>業界與公部門資料來源</h2>
+  <div class="refline">Beck, R., &amp; Harter, J. (2015, April 21). Managers account for 70% of variance in employee engagement. <i>Gallup Business Journal</i>. <a href="https://news.gallup.com/businessjournal/182792/managers-account-variance-employee-engagement.aspx" target="_blank" rel="noopener">https://news.gallup.com/businessjournal/182792/managers-account-variance-employee-engagement.aspx</a></div><div class="refline">Earl, J., Lampe, M. D., &amp; Buksin, A. (2006, August 10). What to do with employee survey results. <i>Gallup Business Journal</i>. <a href="https://news.gallup.com/businessjournal/23956/what-to-do-with-employee-survey-results.aspx" target="_blank" rel="noopener">https://news.gallup.com/businessjournal/23956/what-to-do-with-employee-survey-results.aspx</a></div><div class="refline">Perceptyx. (2022). <i>The state of employee listening 2022</i>. Perceptyx, Inc. <a href="../Topic01_課程導論與典範轉移/Perceptyx_2022_State_of_Employee_Listening.pdf" target="_blank" rel="noopener">課程檔案（PDF）</a></div><div class="refline">Perceptyx. (2026). <i>The state of employee listening 2026</i>. Perceptyx, Inc. <a href="../Topic01_課程導論與典範轉移/Perceptyx_2026_State_of_Employee_Listening.pdf" target="_blank" rel="noopener">課程檔案（PDF）</a></div><div class="refline">Qualtrics. (2026). <i>Employee experience trends 2026</i>. Qualtrics. <a href="../Topic01_課程導論與典範轉移/Qualtrics_2026_Employee_Experience_Trends.pdf" target="_blank" rel="noopener">課程檔案（PDF）</a></div><div class="refline">Quantum Workplace. (n.d.). <i>How to meet with your team about survey results</i>. <a href="https://help.quantumworkplace.com/how-to-meet-with-your-team-about-survey-results" target="_blank" rel="noopener">https://help.quantumworkplace.com/how-to-meet-with-your-team-about-survey-results</a></div><div class="refline">Scottish Government. (2026). <i>iMatter health and social care staff experience survey 2026: Action plans</i>. <a href="https://www.gov.scot/publications/imatter-health-social-care-staff-experience-survey-2026/pages/15/" target="_blank" rel="noopener">https://www.gov.scot/publications/imatter-health-social-care-staff-experience-survey-2026/pages/15/</a></div>
+  <div class="note"><span class="lb">審查狀態</span>Björklund et al. (2007)、Bowers (1973)、Colquitt (2001)、Conger &amp; Kanungo (1988)、Detert &amp; Burris (2007)、Huebner &amp; Zacher (2021, 2022, 2023)、Morrison &amp; Milliken (2000)、Rogelberg et al. (2000)、Spreitzer (1995)、Taylor et al. (2005) 為同儕審查期刊論文；Church et al. (2012) 為學術叢書的專章；Mann (1957) 為專書的章節，無 DOI；Lipmanowicz &amp; McCandless (2014) 為實務專書；Church &amp; Oliver (2006) 為專書的章節，本網站未取得原文，內容轉引自 Huebner &amp; Zacher (2021)，因此不列入參考文獻；Google (n.d.) 為官方技術文件。業界與公部門資料來源未經同儕審查：Perceptyx、Qualtrics 與 Quantum Workplace 為調查服務的供應商，Gallup 為顧問公司，報告與指南以實務經驗與客戶資料為主，用於說明實務做法，不作因果推論。</div>
+  <div class="note"><span class="lb">數字來源</span>北辰科技為虛構公司。研發部工作自主 3.42（n ＝ 64）、全公司 3.89 與 Topic 12 教學影片的圖相同；其餘構面、開放題則數、行動與公告內容均為示意。</div>
+  <h2>專有名詞對照表</h2>
+  <div class="scrollx"><table class="mt glos"><tr><th>中文</th><th>英文</th><th>說明</th></tr><tr id='g-1'><td>調查回饋</td><td>survey feedback</td><td style='text-align:left'>把調查結果交回給填答的工作單位，由主管與成員一起討論結果、決定行動的做法</td></tr><tr id='g-2'><td>家庭小組</td><td>family group</td><td style='text-align:left'>一位主管與其直屬部屬組成的工作單位；調查回饋會議的基本單位</td></tr><tr id='g-3'><td>連鎖會議</td><td>interlocking conferences</td><td style='text-align:left'>結果由上而下逐層發回：上一層的部屬，在下一層會議擔任主管</td></tr><tr id='g-4'><td>組織發展</td><td>organization development (OD)</td><td style='text-align:left'>以行為科學的方法，有計畫地改善組織運作的做法</td></tr><tr id='g-5'><td>資料發回</td><td>data handback</td><td style='text-align:left'>只把調查結果交給單位，不安排討論；Bowers (1973) 的對照處理</td></tr><tr id='g-6'><td>行動規劃</td><td>action planning</td><td style='text-align:left'>依調查結果選定要改善的項目，並寫出做法、負責人與時程</td></tr><tr id='g-7'><td>建言</td><td>employee voice</td><td style='text-align:left'>員工主動向主管提出改善的想法、問題或意見</td></tr><tr id='g-8'><td>組織沉默</td><td>organizational silence</td><td style='text-align:left'>員工普遍認為說了沒用或有風險，因而不提出意見的集體現象</td></tr><tr id='g-9'><td>主管開放性</td><td>managerial openness</td><td style='text-align:left'>員工感受到主管願意聽取意見，並會認真處理</td></tr><tr id='g-10'><td>心理安全感</td><td>psychological safety</td><td style='text-align:left'>成員相信在團隊中說出問題或不同意見不會受罰（Topic 04）</td></tr><tr id='g-11'><td>心理培力</td><td>psychological empowerment</td><td style='text-align:left'>成員感受到工作有意義、有能力完成、可以自己決定做法、做了會有影響（Spreitzer, 1995）</td></tr><tr id='g-12'><td>資訊正義</td><td>informational justice</td><td style='text-align:left'>員工認為說明是否坦白、完整、合理、及時，並針對對方的需求（Colquitt, 2001）</td></tr><tr id='g-13'><td>溝通計畫</td><td>communication plan</td><td style='text-align:left'>列出每個對象要知道的事、管道、時間與負責人的表格</td></tr><tr id='g-14'><td>主管工具包</td><td>manager toolkit</td><td style='text-align:left'>人資在結果公布前交給各單位主管的一組材料，讓每位主管用相同的方式說明結果</td></tr><tr id='g-15'><td>單位報告</td><td>unit report</td><td style='text-align:left'>一個單位的調查結果，包括各構面平均、與全公司的差距、開放題的主題摘要</td></tr><tr id='g-16'><td>匿名門檻</td><td>anonymity threshold</td><td style='text-align:left'>報表的最低顯示人數；本課程為 5 人，未滿 5 人的單位不單獨出報告（Topic 04）</td></tr><tr id='g-17'><td>引導</td><td>facilitation</td><td style='text-align:left'>會議主持人安排討論的順序與提問，讓成員表達意見並形成決定</td></tr><tr id='g-18'><td>1-2-4-All</td><td>1-2-4-All</td><td style='text-align:left'>先一人思考，再兩人、四人討論，最後全組分享的討論方式</td></tr><tr id='g-19'><td>控制範圍</td><td>span of control</td><td style='text-align:left'>本單位可以自行決定與執行的事項；超出範圍的事項往上回報</td></tr><tr id='g-20'><td>行動計畫表</td><td>action plan template</td><td style='text-align:left'>記錄問題、行動、負責人、開始日期與追蹤方式的表格（欄位沿用 Topic 11）</td></tr><tr id='g-21'><td>兩欄公告</td><td>You Said / We Did</td><td style='text-align:left'>左欄寫員工提出的意見，右欄寫對應的行動、負責單位與時間的公告格式</td></tr><tr id='g-22'><td>閉環溝通</td><td>closing the loop</td><td style='text-align:left'>讓提出意見的人知道意見的處理結果，包括沒有採納的原因</td></tr><tr id='g-23'><td>脈動調查</td><td>pulse survey</td><td style='text-align:left'>題目少、週期短的調查（Topic 01）</td></tr><tr id='g-24'><td>追蹤問卷</td><td>follow-up survey</td><td style='text-align:left'>行動開始後三到六個月，確認員工是否看到改變的簡短問卷</td></tr><tr id='g-25'><td>Google Apps Script</td><td>Google Apps Script</td><td style='text-align:left'>Google 提供的雲端程式環境，可以用程式操作表單、試算表與雲端硬碟</td></tr><tr id='g-26'><td>執行記錄</td><td>execution log</td><td style='text-align:left'>Apps Script 執行後顯示訊息的區塊；程式用 Logger.log 印出的內容出現在這裡</td></tr><tr id='g-27'><td>授權</td><td>authorization</td><td style='text-align:left'>第一次執行程式時，同意程式存取自己帳號中的表單或檔案</td></tr></table></div>
+  <h2>相關主題</h2>
+  <ul>
+    <li><a href="../../Slides/Topic01-02_課堂投影片.html" target="_blank" rel="noopener">Topic 01–02 投影片</a>、<a href="../Topic01_課程導論與典範轉移/Topic01_課程導論與典範轉移_課程網站.html" target="_blank" rel="noopener">Topic 01 網站</a>：資料到行動落差、脈動調查</li>
+    <li><a href="../Topic04_抽樣與資料品質/Topic04_抽樣匿名與信任_課程網站.html" target="_blank" rel="noopener">Topic 04 抽樣、匿名與信任</a>：匿名與保密、心理安全感、匿名門檻</li>
+    <li><a href="../../Slides/Topic11_課堂投影片.html" target="_blank" rel="noopener">Topic 11 投影片</a>：行動方案的寫法、讀者的防衛反應</li>
+  </ul>
+</section>
+
+<footer class="site">本教學網站為單一 HTML 檔案。Topic 12：資料到行動落差：主管培力與內部溝通。案例為虛構公司，數字除研發部工作自主外均為示意；文獻附 DOI（專書、專書章節與技術文件除外）。供教學使用。</footer>
+</main>
+</div>
+<script>
+window.QUIZ_TOTAL = 5;
+function toggleAns(btn){
+  var box=btn.nextElementSibling, open=!box.classList.contains('show');
+  box.classList.toggle('show', open);
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if(!btn.dataset.l) btn.dataset.l = btn.textContent;
+  btn.textContent = open ? '收合' : btn.dataset.l;
+}
+function chkCount(){
+  var all=document.querySelectorAll('.chk input'), n=0;
+  all.forEach(function(c){ c.closest('label').classList.toggle('done', c.checked); if(c.checked) n++; });
+  document.getElementById('chkNote').textContent='已完成 '+n+'／'+all.length+' 項。'+(n===all.length?'全部項目都已檢查。':'');
+}
+document.querySelectorAll('#nav a').forEach(function(a){
+  a.addEventListener('click', function(){
+    document.querySelectorAll('#nav a').forEach(function(x){x.classList.remove('active');});
+    a.classList.add('active');
+    document.querySelectorAll('.unit').forEach(function(u){u.classList.remove('active');});
+    document.getElementById(a.dataset.u).classList.add('active');
+    window.scrollTo({top:0, behavior:'auto'});
+  });
+});
+function goUnit(u){ var a=document.querySelector('#nav a[data-u="'+u+'"]'); if(a) a.click(); }
+function goSec(id){
+  var el=document.getElementById(id); if(!el) return false;
+  var u=el.closest('.unit'); if(u && !u.classList.contains('active')) goUnit(u.id);
+  el.scrollIntoView({block:'start', behavior:'instant'});
+  if(history.replaceState) history.replaceState(null,'','#'+id);
+  return true;
+}
+document.addEventListener('click', function(e){
+  var a=e.target.closest && e.target.closest('a[href^="#s"],a[href^="#g-"]'); if(!a) return;
+  if(goSec(a.getAttribute('href').slice(1))) e.preventDefault();
+});
+if (location.hash) {
+  var hashTarget = document.querySelector('#nav a[data-u="' + location.hash.slice(1) + '"]');
+  if (hashTarget) hashTarget.click(); else goSec(location.hash.slice(1));
+}
+window.addEventListener('hashchange', function(){
+  var h=location.hash.slice(1), t=document.querySelector('#nav a[data-u="'+h+'"]');
+  if (t) t.click(); else goSec(h);
+});
+var quizLog={}, quizMeta={};
+function initQuizzes(){
+  document.querySelectorAll('.quiz .qbody').forEach(function(box){
+    var reasonTier=null, confTier=null;
+    box.querySelectorAll('.tier').forEach(function(t){
+      if(t.textContent.indexOf('第二層')===0) reasonTier=t;
+      else if(t.textContent.indexOf('作答信心')===0) confTier=t;
+    });
+    if(!reasonTier||!confTier) return;
+    var reasonEls=[], el=reasonTier.nextElementSibling;
+    while(el&&el!==confTier){ reasonEls.push(el); el=el.nextElementSibling; }
+    confTier.textContent='作答信心（高＝有把握到願意為答案辯護；中＝傾向正確但不確定；低＝接近猜測）';
+    var wrap=document.createElement('div'); wrap.className='tier2wrap'; wrap.style.display='none';
+    wrap.appendChild(reasonTier); reasonEls.forEach(function(e){wrap.appendChild(e);});
+    var btn2=document.createElement('button'); btn2.type='button'; btn2.textContent='確認理由';
+    var fb2=document.createElement('div'); fb2.className='fb';
+    wrap.appendChild(btn2); wrap.appendChild(fb2); box.appendChild(wrap);
+    btn2.addEventListener('click', function(){ checkReason(box, fb2); });
+  });
+}
+function checkQuiz2(btn,name,corrA,corrR,okMsg,reasonMsg,noMsg){
+  var box=btn.closest('.qbody'); box.dataset.qname=name;
+  quizMeta[name]={corrA:corrA,corrR:corrR,okMsg:okMsg,reasonMsg:reasonMsg};
+  var fb=box.querySelector('.fb');
+  var ans=box.querySelector('input[name="'+name+'"]:checked');
+  var conf=box.querySelector('input[name="'+name+'c"]:checked');
+  box.querySelectorAll('label').forEach(function(l){ if(!l.closest('.tier2wrap')&&!l.closest('.conf')) l.classList.remove('correct','wrong'); });
+  if(!ans||!conf){ fb.className='fb no'; fb.textContent='請先選擇答案並標示信心。'; return; }
+  var right=(ans.value===corrA);
+  if(!(name in quizLog)){ quizLog[name]={conf:conf.value,ansFirst:right,level:right?undefined:0}; renderCalib(); }
+  var first=quizLog[name], note='';
+  if(first.level===0&&first.conf==='高'){ note=' 首次作答為高信心但答錯，已記入校準面板。'; }
+  else if(first.ansFirst&&first.conf==='低'){ note=' 首次作答信心低但答對，理解可能比自己以為的更穩固。'; }
+  var link='（校準面板只記第一次作答，<a href="#u0" onclick="goUnit(\'u0\');return false;">前往檢視</a>）';
+  if(right){
+    ans.closest('label').classList.add('correct'); fb.className='fb ok';
+    fb.innerHTML='答案正確。請在下方確認理由。'+note+link;
+    var w=box.querySelector('.tier2wrap'); if(w) w.style.display='block';
+  } else {
+    ans.closest('label').classList.add('wrong'); fb.className='fb no';
+    fb.innerHTML=noMsg+' 可重新作答。'+note+link;
+  }
+}
+function checkReason(box,fb2){
+  var name=box.dataset.qname, meta=quizMeta[name]; if(!meta) return;
+  var rea=box.querySelector('input[name="'+name+'r"]:checked');
+  box.querySelectorAll('.tier2wrap label').forEach(function(l){ l.classList.remove('correct','wrong'); });
+  if(!rea){ fb2.className='fb no'; fb2.textContent='請先選擇一個理由。'; return; }
+  var right=(rea.value===meta.corrR), log=quizLog[name], note='';
+  if(log&&log.level===undefined){
+    log.level=right?2:1;
+    if(!right&&log.conf==='高'){ note=' 首次理由確認未通過且信心為高，該單元說明理由的段落可再複習。'; }
+    renderCalib();
+  }
+  if(right){ rea.closest('label').classList.add('correct'); fb2.className='fb ok'; fb2.innerHTML=meta.okMsg+note; }
+  else { rea.closest('label').classList.add('wrong'); fb2.className='fb mid'; fb2.innerHTML='這個理由不成立。'+meta.reasonMsg+' 可重新選擇（校準面板只記第一次）。'+note; }
+}
+function renderCalib(){
+  var counts={'高':[0,0,0],'中':[0,0,0],'低':[0,0,0]}, n=0, over=0, pending=0;
+  for(var k in quizLog){ var q=quizLog[k]; if(q.level===undefined){pending++;continue;} counts[q.conf][q.level]++; n++; if(q.conf==='高'&&q.level<2) over++; }
+  var map={'高':'h','中':'m','低':'l'};
+  for(var c in counts){ for(var i=0;i<3;i++){ var el=document.getElementById('cal-'+map[c]+'-'+i); if(el) el.textContent=counts[c][i]; } }
+  var noteEl=document.getElementById('calNote'); if(!noteEl) return;
+  if(n===0&&pending===0){ noteEl.textContent='尚未作答任何檢測題。'; return; }
+  var msg='已完整記錄 '+n+' 題（全站共 '+window.QUIZ_TOTAL+' 題）';
+  if(pending>0){ msg+='，另有 '+pending+' 題答對但尚未確認理由'; }
+  msg+='。';
+  if(over>0){ msg+='有 '+over+' 題屬高信心但未完全答對，對應單元可再複習。'; }
+  else if(n>0){ msg+='目前沒有高信心答錯的題目。'; }
+  noteEl.textContent=msg;
+}
+function copyCode(btn){
+  var txt=btn.parentElement.querySelector('pre').textContent;
+  function done(){ btn.textContent='已複製'; setTimeout(function(){btn.textContent='複製';},1600); }
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ btn.textContent='請手動選取'; }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(txt).then(done, fallback); } else { fallback(); }
+}
+initQuizzes();
+</script>
+<script>
+/* scrollhint-v1 */
+(function(){
+  var all=[].slice.call(document.querySelectorAll('.scrollx'));
+  function upd(sx){
+    if(!sx.clientWidth) return;                       // 所在單元未顯示
+    var w=sx.parentNode, max=sx.scrollWidth-sx.clientWidth, over=max>4;
+    w.classList.toggle('sx-over', over);
+    w.classList.toggle('sx-l', over && sx.scrollLeft>2);
+    w.classList.toggle('sx-r', over && sx.scrollLeft<max-2);
+  }
+  all.forEach(function(sx){
+    var w=document.createElement('div'); w.className='sxw';
+    sx.parentNode.insertBefore(w, sx); w.appendChild(sx);
+    var h=document.createElement('div'); h.className='sxhint'; h.textContent='← 左右滑動看完整內容 →';
+    w.parentNode.insertBefore(h, w.nextSibling);
+    sx.addEventListener('scroll', function(){ upd(sx); }, {passive:true});
+  });
+  function updAll(){ all.forEach(upd); }
+  window.sxUpdate=updAll;
+  if(window.ResizeObserver){ var ro=new ResizeObserver(function(es){ es.forEach(function(e){ upd(e.target); }); }); all.forEach(function(sx){ ro.observe(sx); }); }
+  window.addEventListener('resize', updAll); window.addEventListener('load', updAll);
+  window.addEventListener('hashchange', function(){ setTimeout(updAll, 0); });
+  document.addEventListener('click', function(){ setTimeout(updAll, 0); });
+  updAll();
+})();
+</script>
+</body>
+</html>
