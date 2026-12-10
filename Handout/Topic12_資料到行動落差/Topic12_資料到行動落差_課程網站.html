@@ -1075,10 +1075,10 @@ function addScale(form, section, items) {
   <h2 id="s6-6">6.6 表單的檢查</h2>
   <p>打開編輯網址，逐項檢查（勾選後會記錄完成的項目數）：</p>
   <div class="chk card">
-    <label><input type="checkbox" onchange="chkCount()"> 表單標題與說明和提示詞一致；頁首與主題色和範本相同</label><label><input type="checkbox" onchange="chkCount()"> 題數與題型和提示詞一致；題目文字沒有被改寫</label><label><input type="checkbox" onchange="chkCount()"> 線性刻度的範圍與兩端的標籤正確</label><label><input type="checkbox" onchange="chkCount()"> 必答與非必答的設定和提示詞一致</label><label><input type="checkbox" onchange="chkCount()"> 設定中的「收集電子郵件地址」為不收集</label><label><input type="checkbox" onchange="chkCount()"> 用「預覽」看過填答畫面，沒有送出測試答案</label><label><input type="checkbox" onchange="chkCount()"> 右上角顯示「已發布」；按開後，填答者是「知道連結的任何人」</label><label><input type="checkbox" onchange="chkCount()"> 填答網址以 /viewform 結尾；編輯網址只留給自己</label>
+    <label><input type="checkbox" onchange="chkCount()"> 表單標題與說明和提示詞一致；頁首與主題色和範本相同</label><label><input type="checkbox" onchange="chkCount()"> 題數與題型和提示詞一致；題目文字沒有被改寫</label><label><input type="checkbox" onchange="chkCount()"> 線性刻度的範圍與兩端的標籤正確</label><label><input type="checkbox" onchange="chkCount()"> 必答與非必答的設定和提示詞一致</label><label><input type="checkbox" onchange="chkCount()"> 設定中的「收集電子郵件地址」為不收集</label><label><input type="checkbox" onchange="chkCount()"> 用「預覽」看過填答畫面，沒有送出測試答案</label><label><input type="checkbox" onchange="chkCount()"> 右上角顯示「已發布」；按開後，作答者是「知道連結的使用者」</label><label><input type="checkbox" onchange="chkCount()"> 填答網址以 /viewform 結尾；編輯網址只留給自己</label>
     <p id="chkNote" style="margin:6px 0 0;color:var(--muted);font-size:14px">已完成 0／8 項。</p>
   </div>
-  <p>說明寫「不記名」，設定就要真的不收集可辨識的資訊。「限制每人只能回覆一次」需要填答者登入 Google 帳號；表單不會因此記錄帳號，但員工可能因為要登入而擔心被辨識，追蹤問卷一般不開啟這個選項。學校或公司帳號建立的表單，填答者可能被限定為本機構的人，而且要先登入；發給員工前，按右上角「已發布」，確認填答者是「知道連結的任何人」，如果顯示只限本機構，在「管理」裡改掉，再按儲存。匿名與保密的區別見<a href="../Topic04_抽樣與資料品質/Topic04_抽樣匿名與信任_課程網站.html" target="_blank" rel="noopener">Topic 04 單元二</a>。</p>
+  <p>說明寫「不記名」，設定就要真的不收集可辨識的資訊。「限制每人只能回覆一次」需要填答者登入 Google 帳號；表單不會因此記錄帳號，但員工可能因為要登入而擔心被辨識，追蹤問卷一般不開啟這個選項。學校或公司帳號建立的表單，填答者可能被限定為本機構的人，而且要先登入；發給員工前，按右上角「已發布」，確認作答者是「知道連結的使用者」；如果顯示只限本機構，按「管理」改成「知道連結的任何人」，按完成，再按儲存。匿名與保密的區別見<a href="../Topic04_抽樣與資料品質/Topic04_抽樣匿名與信任_課程網站.html" target="_blank" rel="noopener">Topic 04 單元二</a>。</p>
   <h2 id="s6-7">6.7 下一季重複使用</h2>
   <p>下一次追蹤時，把程式開頭的 QUARTER 改成新的季別，例如 2027/06，重新執行，就會從範本複製一份外觀與題目都相同的新表單。題目要調整時，修改程式中的題目清單，並在程式開頭的「改題紀錄」寫明哪一季改了哪一題，跨季比較時才知道哪些題目可以直接比較。</p>
   <h2 id="s6-8">6.8 進階練習（自由選做，不列入作業）</h2>
